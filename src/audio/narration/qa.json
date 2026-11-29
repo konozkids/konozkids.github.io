@@ -1,0 +1,55 @@
+{
+ "checked": 2114,
+ "approved": 2107,
+ "accuracy": 100,
+ "how": {
+  "orig": 1352,
+  "trim": 307,
+  "regen": 448,
+  "fixed_now": 33
+ },
+ "dropped": [
+  {
+   "rel": null,
+   "cer": 0.333,
+   "text": "69",
+   "heard": "دسا وستون"
+  },
+  {
+   "rel": null,
+   "cer": 0.667,
+   "text": "طار",
+   "heard": "باري"
+  },
+  {
+   "rel": null,
+   "cer": 0.5,
+   "text": "قل",
+   "heard": "حل"
+  },
+  {
+   "rel": null,
+   "cer": 0.167,
+   "text": "هذه دورة الماء!",
+   "heard": "هذه دورة النار."
+  },
+  {
+   "rel": null,
+   "cer": 0.4,
+   "text": "أنساه",
+   "heard": "أنسى"
+  },
+  {
+   "rel": null,
+   "cer": 0.5,
+   "text": "9",
+   "heard": "يسعى"
+  },
+  {
+   "rel": null,
+   "cer": 0.154,
+   "text": "متى نغسل أيدينا؟",
+   "heard": "متى نحصل أيدينا؟"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+verify-run: 2
+only: dropped
+tries: 12
+shards: 8
