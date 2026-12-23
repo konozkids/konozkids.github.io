@@ -68,7 +68,8 @@ jobs:
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$VER\"/" app/build.gradle
           echo "VER=$VER" >> $GITHUB_ENV
           chmod +x gradlew
-          ./gradlew --no-daemon -q assembleRelease bundleRelease
+          # مستودع Maven يرفض أحيانًا الطلبات الكثيرة (429)، فنعيد المحاولة بعد مهلة
+          for i in 1 2 3 4; do ./gradlew --no-daemon -q assembleRelease bundleRelease && break; [ $i = 4 ] && exit 1; echo "إعادة المحاولة $i بعد دقيقة..."; sleep 60; done
       - name: التوقيع
         run: |
           BT=$(ls -d ${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -1)
