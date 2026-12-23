@@ -471,6 +471,11 @@
     const wait = (ms, my) => new Promise((r) => setTimeout(() => r(my === token), ms));
     async function run(from) {
       K.audio.stop(); stop(); const my = ++token; st.playing = true; $('#qp', el).textContent = '⏸️ إيقاف';
+      if (from === 1 && x.n !== 1 && x.n !== 9 && files['001001']) { // البسملة بصوت الشيخ قبل السورة
+        mark(0); const b0 = new Audio(K.audio.base + files['001001']); audio = b0; b0.volume = (A.settings().voiceVol == null ? 1 : A.settings().voiceVol);
+        const ok0 = await new Promise((res) => { b0.onended = () => res(true); b0.onerror = () => res(true); b0.play().catch(() => res(false)); });
+        if (!ok0 || my !== token || !(await wait(300, my))) return;
+      }
       for (let a = from; a <= x.ayat.length; a++) {
         for (let r = 0; r < st.rep; r++) {
           mark(a); el.querySelector('.ayah.on') && el.querySelector('.ayah.on').scrollIntoView({ block: 'center', behavior: 'smooth' });

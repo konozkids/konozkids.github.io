@@ -7,6 +7,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'src/audio/quran');
 // الافتراضي: الفاتحة وجزء عمّ كاملًا (النبأ 78 إلى الناس 114). يقبل نطاقات مثل 1,78-114
 const SURAHS = (process.env.KONOZ_SURAHS || '1,78-114').split(',').flatMap((x) => { const [a, b] = x.split('-').map(Number); return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a]; });
+// البسملة في أول السور (غير الفاتحة) ليست جزءًا من الآية الأولى: تُزال بالمقارنة دون تشكيل
+const bare = (w) => w.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[ٱأإآ]/g, 'ا');
+const stripBasmala = (t) => { const w = t.split(/\s+/); return w.slice(0, 4).map(bare).join(' ') === 'بسم الله الرحمن الرحيم' ? w.slice(4).join(' ') : t; };
 const BASMALA = /^بِسْمِ\s+[ٱا]للَّهِ\s+[ٱا]لرَّحْمَٰنِ\s+[ٱا]لرَّحِيمِ\s*/;
 const EDITIONS = (process.env.KONOZ_EDITION || 'ar.hudhaify,ar.husary,ar.minshawi').split(',');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -23,7 +26,7 @@ async function main() {
       const d = await json(`https://api.alquran.cloud/v1/surah/${s}/${ed}`);
       const tx = await json(`https://api.alquran.cloud/v1/surah/${s}/quran-simple`);
       if (!tx || !tx.data || !tx.data.ayahs || (d && d.data && tx.data.ayahs.length !== d.data.ayahs.length)) { console.log('  ⚠️ تعذّر جلب نص السورة', s); fail = true; break; }
-      text[s] = { name: String(tx.data.name || '').replace(/^سُورَةُ\s*/, '').trim(), ayat: tx.data.ayahs.map((a, i) => { let t = String(a.text).trim(); if (i === 0 && s !== 1 && s !== 9) t = t.replace(BASMALA, '').trim(); return t; }) };
+      text[s] = { name: bare(String(tx.data.name || '').replace(/^سُورَةُ\s*/, '')).trim(), ayat: tx.data.ayahs.map((a, i) => { let t = String(a.text).trim(); if (i === 0 && s !== 1 && s !== 9) t = stripBasmala(t); return t; }) };
       if (!d || !d.data || !d.data.ayahs) { console.log('  ⚠️ تعذّر جلب السورة', s); fail = true; break; }
       for (const a of d.data.ayahs) {
         const k = String(s).padStart(3, '0') + String(a.numberInSurah).padStart(3, '0'); const raw = path.join(tmp, k + '.src.mp3');
