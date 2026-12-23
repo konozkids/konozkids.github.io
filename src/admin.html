@@ -8,6 +8,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
 <style>
   :root{--bg:#fff8ec;--card:#fff;--ink:#2b2340;--mut:#8a8199;--acc:#f0a03c;--ok:#27ae60;--bad:#e74c3c}
   *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
@@ -34,7 +35,7 @@
 <script>
 /* لوحة إدارة كنوز: تقرأ ملخّصات تقدّم العائلات ورسائلها من Firestore.
    لا توجد هنا أي كلمة سر أو مفتاح سري: الصلاحية تُمنح فقط لإيميل الإدارة في قواعد Firestore. */
-const CFG = { apiKey: 'AIzaSyAo5gQN66Dzo-OmPtafmYX_dWxhYVAdHK4', authDomain: 'portugues-com-said.firebaseapp.com', projectId: 'portugues-com-said', storageBucket: 'portugues-com-said.firebasestorage.app', messagingSenderId: '1010796813043', appId: '1:1010796813043:web:e3517943625980eb4a7586' };
+const CFG = window.KONOZ_FIREBASE;
 firebase.initializeApp(CFG); const auth = firebase.auth(), db = firebase.firestore();
 const $ = (s) => document.querySelector(s), app = $('#app');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -78,6 +79,8 @@ function render() {
     '<div class="tabs"><button class="btn ghost ' + (tab === 'kids' ? 'on' : '') + '" data-t="kids">👧 الأطفال</button><button class="btn ghost ' + (tab === 'msgs' ? 'on' : '') + '" data-t="msgs">✉️ الرسائل' + (unread ? ' <span class="tag new">' + unread + '</span>' : '') + '</button></div>';
   if (tab === 'kids') {
     const list = kids.filter((k) => !q || (k.name || '').includes(q)).sort((a, b) => (b.lastDay || '').localeCompare(a.lastDay || '') || (b.xp - a.xp));
+    const stale = FAMS.filter((f) => ts(f.updatedAt) && Date.now() - ts(f.updatedAt) > 730 * 86400000);
+    if (stale.length) html += '<div class="card row" style="justify-content:space-between"><span class="muted">' + stale.length + ' جهاز غير نشط منذ أكثر من سنتين (سياسة الخصوصية تَعِد بحذفها)</span><button class="btn ghost" id="clean">🧹 حذفها</button></div>';
     html += '<input id="q" placeholder="🔎 ابحث باسم الطفل" value="' + esc(q) + '" style="margin-bottom:10px">' + (list.length ? list.map((k) =>
       '<div class="card"><div class="kid"><div class="av">' + esc(k.avatar || '🙂') + '</div><div><b>' + esc(k.name) + '</b> <span class="muted">' + esc(k.age) + ' سنوات · ' + esc(k.level) + '</span>' +
       (k.fam.provider && k.fam.provider !== 'guest' ? '<span class="tag">🔗 ' + esc(k.fam.email || 'حساب') + '</span>' : '<span class="tag">بدون حساب</span>') +
@@ -100,6 +103,11 @@ function render() {
   document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; render(); });
   document.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { openId = openId === b.dataset.o ? null : b.dataset.o; render(); });
   const qi = $('#q'); if (qi) qi.oninput = () => { q = qi.value.trim(); const pos = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  const cb = $('#clean'); if (cb) cb.onclick = async () => {
+    const stale = FAMS.filter((f) => ts(f.updatedAt) && Date.now() - ts(f.updatedAt) > 730 * 86400000);
+    if (!confirm('حذف ' + stale.length + ' جهاز غير نشط نهائيًا؟')) return; cb.disabled = true;
+    for (const f of stale) { try { await db.collection('konoz_families').doc(f.id).delete(); await db.collection('konoz_inbox').doc(f.id).delete(); } catch (e) {} }
+  };
   const sb = $('#send'); if (sb) sb.onclick = async () => {
     const text = $('#r').value.trim(); if (!text) return; sb.disabled = true;
     const ref = db.collection('konoz_inbox').doc(openId);

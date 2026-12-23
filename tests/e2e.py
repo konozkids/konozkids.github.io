@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.screenshot(path='tests/shots/01-welcome.png')
     ok(pg.is_visible('text=لنبدأ المغامرة'), 'شاشة الترحيب')
     # إنشاء ملف حلا
-    pg.click('text=لنبدأ المغامرة'); pg.fill('#nm', 'حلا'); pg.screenshot(path='tests/shots/02-name.png'); pg.click('#nx')
+    pg.click('text=لنبدأ المغامرة'); pg.wait_for_timeout(200); pg.query_selector('#cok') and pg.click('#cok'); pg.fill('#nm', 'حلا'); pg.screenshot(path='tests/shots/02-name.png'); pg.click('#nx')
     pg.click('[data-a="8"]'); pg.screenshot(path='tests/shots/03-avatar.png'); pg.click('[data-v="🐱"]'); pg.wait_for_timeout(300)
     ok(pg.is_visible('text=رحلة الاستكشاف الأولى'), 'بدء الاختبار التشخيصي')
     pg.click('#go')

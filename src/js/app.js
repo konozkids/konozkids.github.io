@@ -172,14 +172,34 @@
       U.say('مرحبًا! أنا سِراج، فانوسك الصغير. سأرافقك في رحلة البحث عن كنوز المعرفة!') +
       '<button class="btn primary huge" data-go="create">🚀 لنبدأ المغامرة</button>' +
       (store.list().length ? '<button class="btn ghost" data-go="who">لدي ملف بالفعل</button>' : '') +
-      '<p class="muted small">لا إعلانات، لا مشتريات، ولا جمع لبياناتك. كل شيء محفوظ على هذا الجهاز فقط.</p></div>';
+      '<p class="muted small">لا إعلانات ولا مشتريات. التقدّم محفوظ على هذا الجهاز، ولا يُرسل ملخّصه إلا بموافقة ولي الأمر. <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>';
     wire(el);
   };
 
   /* ===== 2-3. إنشاء ملف الطفل: الاسم، العمر، الشخصية ===== */
   const AVATARS = ['🦁', '🐱', '🐼', '🦊', '🐰', '🐢', '🐧', '🦉', '🐨', '🐸', '🐵', '🐳'];
+  /* موافقة ولي الأمر: تُطلب مرة واحدة قبل أول ملف (مطلوبة لمتاجر التطبيقات ولقوانين حماية بيانات الأطفال) */
+  function consentHTML(first) {
+    return '<h2>👨‍👩‍👧 كلمة لولي الأمر</h2><div class="card small"><p>كنوز تطبيق مجاني بلا إعلانات ولا مشتريات. تقدّم الأطفال الكامل يبقى على هذا الجهاز.</p>' +
+      '<p><b>اختياري:</b> إرسال ملخّص صغير لإدارة كنوز (الاسم الأول، العمر، النقاط ونسب التقدّم وآخر نشاط) لمتابعة التطبيق وتحسينه، ولتفعيل الرسائل مع الإدارة. لا صور ولا مواقع ولا أرقام هواتف، ولا يُشارك مع أي جهة، ويمكنكم حذفه في أي وقت.</p>' +
+      '<p><a href="privacy.html" target="_blank" rel="noopener">اقرأ سياسة الخصوصية كاملة</a></p></div>' +
+      '<label class="toggle"><span><b>✅ أنا ولي الأمر، وأوافق على إرسال الملخّص</b><small>يمكن تغيير ذلك لاحقًا من ركن الوالدين</small></span><input type="checkbox" id="cs"><i></i></label>' +
+      '<button class="btn primary huge" id="cok">' + (first ? 'متابعة ←' : 'حفظ') + '</button>';
+  }
+  function saveConsent(ok) {
+    store.state.meta.consent = !!ok; store.state.meta.consentAt = Date.now(); store.state.meta.cloudOff = !ok; save();
+    if (ok && K.cloud) K.cloud.start(store);
+  }
+  A.askConsent = function () {
+    U.modal(consentHTML(false), (m, close) => { $('#cok', m).onclick = () => { saveConsent($('#cs', m).checked); close(); U.toast('تم الحفظ ✅'); }; });
+  };
   S.create = function (el, prm) {
-    const st = prm.st || { step: 1, name: '', age: null, avatar: null };
+    const st = prm.st || { step: store.state.meta.consent == null ? 0 : 1, name: '', age: null, avatar: null };
+    if (st.step === 0) {
+      el.innerHTML = '<div class="pane">' + consentHTML(true) + '</div>';
+      $('#cok', el).onclick = () => { saveConsent($('#cs', el).checked); st.step = 1; A.go('create', { st: st }, true); };
+      return;
+    }
     const steps = '<div class="steps">' + [1, 2, 3].map((i) => '<i class="' + (i <= st.step ? 'on' : '') + '"></i>').join('') + '</div>';
     if (st.step === 1) {
       el.innerHTML = '<div class="pane">' + (store.list().length ? backBtn() : '') + steps + U.say('ما اسمك الأول؟ اكتبه هنا، أو اطلب من أحد والديك المساعدة.') +
@@ -311,6 +331,7 @@
       '<div class="card week"><b>🎯 تحدي الأسبوع</b><p class="small">أكمل ' + wk.goal.lessons + ' دروس و' + wk.goal.reviews + ' مراجعات هذا الأسبوع (+' + K.config.points.weekly + ')</p>' +
       '<div class="row2"><span>📘 ' + Math.min(wk.lessons, wk.goal.lessons) + '/' + wk.goal.lessons + '</span><span>🔁 ' + Math.min(wk.reviews, wk.goal.reviews) + '/' + wk.goal.reviews + '</span>' + (wk.done ? '<span class="tag ok">مكتمل ✓</span>' : '') + '</div></div>' +
       knowCard(p) + backupNag() +
+      '<button class="card q-entry" ' + goAttr('quran') + '><span>📖</span><span><b>ركن القرآن</b><small>استمع وردّد واحفظ مع الشيخ آية بآية</small></span><span class="go">←</span></button>' +
       '<div class="grid two"><button class="card tile" ' + goAttr('map') + '>🗺️<b>خريطة المغامرات</b></button><button class="card tile" ' + goAttr('family') + '>👨‍👩‍👧<b>مسابقة عائلية</b></button></div></div>';
     // سراج يرحّب بالطفل بصوته مرة في كل جلسة، ويدلّه على الخطوة التالية (لمن لا يجيد القراءة)
     A._greeted = A._greeted || {};
@@ -365,10 +386,122 @@
     el.innerHTML = html + '</div>'; wire(el);
   };
 
+  /* ===== التقرير الأسبوعي للوالدين: ماذا تعلّم كل طفل هذا الأسبوع، مقارنةً بالأسبوع الماضي ===== */
+  function weekStats(p, from, to) {
+    const z = { days: 0, min: 0, lessons: 0, correct: 0, answers: 0, reviews: 0, xp: 0 };
+    Object.keys(p.log || {}).forEach((d) => { const t = new Date(d + 'T12:00:00').getTime(); if (t < from || t >= to) return; const L = p.log[d];
+      z.days++; z.min += Math.round((L.sec || 0) / 60); z.lessons += L.lessons || 0; z.correct += L.correct || 0; z.answers += L.answers || 0; z.reviews += L.reviews || 0; z.xp += L.xp || 0; });
+    z.acc = z.answers ? Math.round((100 * z.correct) / z.answers) : null; return z;
+  }
+  S.report = function (el) {
+    const t = now(), DAY = 86400000, kids = store.list();
+    const arrow = (a, b) => (a > b ? ' <span class="up">▲</span>' : a < b ? ' <span class="down">▼</span>' : '');
+    let txt = '📊 تقرير كنوز الأسبوعي\n';
+    const cards = kids.map((p) => {
+      const w = weekStats(p, t - 7 * DAY, t + DAY), pw = weekStats(p, t - 14 * DAY, t - 7 * DAY);
+      const secs = C.sections.map((s2) => { const ids = C.lessons.filter((L) => L.s === s2.id).flatMap((L) => L.q.map((q) => q.id)); const c = K.srs.counts(p, t, ids); return { s: s2, c: c, pct: secProgress(p, s2.id) }; });
+      const best = secs.slice().sort((a, b) => b.c.mastered - a.c.mastered)[0], need = secs.filter((x) => x.c.due).sort((a, b) => b.c.due - a.c.due)[0];
+      const memo = Object.keys(p.confirmed || {}).filter((k) => k.indexOf('surah') === 0).length;
+      const tip = !w.days ? 'لم يتعلّم هذا الأسبوع بعد. 10 دقائق يوميًا تصنع فرقًا كبيرًا!' : w.acc !== null && w.acc < 60 ? 'الإجابات الصحيحة أقل من 60٪: شجّعوه على مراجعة الدروس قبل المسابقات.' : need ? 'عنده ' + need.c.due + ' معلومة تنتظر المراجعة في «' + need.s.title + '».' : w.days >= 5 ? 'مواظبة رائعة! كافئوه بكلمة تشجيع 🌟' : 'جرّبوا جعل كنوز عادة يومية في وقت ثابت.';
+      txt += '\n' + p.avatar + ' ' + p.name + ': ' + w.days + ' أيام، ' + w.min + ' دقيقة، ' + w.lessons + ' دروس' + (w.acc !== null ? '، إجابات صحيحة ' + w.acc + '٪' : '') + '، سور محفوظة ' + memo + '\n';
+      return '<div class="card rep"><div class="rep-h"><span class="av">' + p.avatar + '</span><b>' + h(p.name) + '</b><small>' + h(K.levelInfo(p.xp).title) + '</small></div>' +
+        '<div class="rep-g"><span><b>' + w.days + '/7</b><small>أيام تعلّم' + arrow(w.days, pw.days) + '</small></span><span><b>' + w.min + '</b><small>دقيقة' + arrow(w.min, pw.min) + '</small></span>' +
+        '<span><b>' + w.lessons + '</b><small>دروس' + arrow(w.lessons, pw.lessons) + '</small></span><span><b>' + (w.acc === null ? '—' : w.acc + '٪') + '</b><small>إجابات صحيحة</small></span>' +
+        '<span><b>' + w.reviews + '</b><small>مراجعات</small></span><span><b>' + memo + '</b><small>سور محفوظة</small></span></div>' +
+        '<div class="rep-bars">' + secs.map((x) => '<div><small>' + x.s.icon + ' ' + h(x.s.title) + '</small><i><em style="width:' + x.pct + '%;background:' + x.s.color + '"></em></i><small>' + x.pct + '٪</small></div>').join('') + '</div>' +
+        (best && best.c.mastered ? '<p class="small">💪 أقوى قسم: <b>' + h(best.s.title) + '</b> (' + best.c.mastered + ' معلومة متقنة)</p>' : '') +
+        '<p class="small tip">💡 ' + h(tip) + '</p></div>';
+    }).join('');
+    el.innerHTML = '<div class="pane">' + backBtn() + '<h2>📊 التقرير الأسبوعي</h2><p class="muted small">آخر 7 أيام، والسهم يقارن بالأسبوع السابق. يُحسب على هذا الجهاز فقط.</p>' + cards +
+      '<button class="btn primary wide" id="shr">📤 مشاركة التقرير</button></div>';
+    $('#shr', el).onclick = () => { const data = { title: 'تقرير كنوز الأسبوعي', text: txt + '\nكنوز — كل يوم نكتشف كنزًا جديدًا' };
+      if (navigator.share) navigator.share(data).catch(() => {}); else { try { navigator.clipboard.writeText(data.text); U.toast('نُسخ التقرير ✅'); } catch (e) {} } };
+    wire(el);
+  };
+
+  /* ===== ركن القرآن: الاستماع والحفظ آية بآية (تلاوة بشرية فقط، ولا صوت آلي للقرآن أبدًا) ===== */
+  const QKEYS = { 1: 'surah-fatiha', 108: 'surah-kawthar', 112: 'surah-ikhlas', 113: 'surah-falaq', 114: 'surah-nas' };
+  const qKey = (n) => QKEYS[n] || 'surah-' + n;
+  function quranSurahs() {
+    const QT = K.quranText, files = (K.audio.quran && K.audio.quran.files) || {}, out = [];
+    const has = (n, c) => { for (let a = 1; a <= c; a++) if (!files[String(n).padStart(3, '0') + String(a).padStart(3, '0')]) return false; return c > 0; };
+    if (QT && QT.surahs) (QT.order || Object.keys(QT.surahs)).forEach((n) => { const S2 = QT.surahs[n]; if (S2 && has(n, S2.ayat.length)) out.push({ n: +n, name: S2.name, ayat: S2.ayat }); });
+    else C.lessons.forEach((L) => (L.cards || []).forEach((c) => { // قبل توليد نص جزء عمّ: السور الموجودة في الدروس
+      if (!c.quran || !c.ayat || !c.t) return; let s2 = out.find((x) => x.n === c.ayat.s);
+      if (!s2) out.push(s2 = { n: c.ayat.s, name: L.title.replace(/^سورة\s*/, ''), ayat: [] });
+      String(c.t).split(/﴿[^﴾]*﴾/).map((x) => x.trim()).filter(Boolean).forEach((t) => s2.ayat.push(t));
+    }));
+    return out.filter((x) => has(x.n, x.ayat.length));
+  }
+  const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+  S.quran = function (el) {
+    const p = P(), list = quranSurahs(); p.quran = p.quran || {};
+    const memo = list.filter((x) => p.confirmed[qKey(x.n)]).length;
+    el.innerHTML = '<div class="pane">' + backBtn() + '<div class="q-hero"><span>📖</span><div><h2>ركن القرآن</h2><small>استمع، ردّد، واحفظ آية بآية</small></div></div>' +
+      U.say('اختر سورة، واستمع إلى الشيخ وردّد خلفه. وعندما تحفظها، اطلب من والديك تأكيد حفظك لتربح جائزة!') +
+      (list.length ? '<div class="card q-stats"><span>📗 ' + list.length + ' سورة</span><span>🏅 حفظت ' + memo + '</span><span>🎧 ' + Object.keys(p.quran).length + ' استمعت إليها</span></div>' +
+        '<div class="q-list">' + list.map((x) => { const st = p.confirmed[qKey(x.n)] ? 'ok' : p.quran[x.n] ? 'heard' : '';
+          return '<button class="q-item ' + st + '" ' + goAttr('surah', { n: x.n }) + '><span class="q-num">' + arNum(x.n) + '</span><span><b>' + h(x.name) + '</b><small>' + x.ayat.length + ' آيات</small></span><span class="q-st">' + (st === 'ok' ? '🏅' : st === 'heard' ? '🎧' : '▶️') + '</span></button>'; }).join('') + '</div>'
+        : '<p class="muted center">⏳ التلاوات تُجهَّز الآن. عُد بعد قليل وأنت متصل بالإنترنت.</p>') +
+      '<p class="muted tiny center">' + h((K.audio.quran && K.audio.quran.name) || '') + (K.quranText && K.quranText.source ? ' · النص: ' + h(K.quranText.source) : '') + '</p></div>';
+    wire(el);
+  };
+  S.surah = function (el, prm) {
+    const p = P(), x = quranSurahs().find((y) => y.n === +prm.n); if (!x) return A.go('quran', {}, true);
+    const files = K.audio.quran.files, key = (a) => String(x.n).padStart(3, '0') + String(a).padStart(3, '0');
+    const st = { rep: prm.rep || 1, echo: !!prm.echo, hide: !!prm.hide, playing: false };
+    el.innerHTML = '<div class="pane">' + backBtn() + '<div class="q-hero"><span class="q-num big">' + arNum(x.n) + '</span><div><h2>سورة ' + h(x.name) + '</h2><small>' + x.ayat.length + ' آيات · ' + h(K.audio.quran.name || '') + '</small></div></div>' +
+      '<div class="card q-ctrl"><button class="btn primary" id="qp">▶️ استمع للسورة</button>' +
+      '<div class="seg" id="rep">' + [1, 3, 5].map((r) => '<button data-r="' + r + '" class="' + (st.rep === r ? 'on' : '') + '">' + (r === 1 ? 'مرة' : r + ' مرات') + '</button>').join('') + '</div>' +
+      '<label class="toggle"><span><b>🗣️ وقت للترديد</b><small>يسكت الشيخ بعد كل آية لتردّدها أنت</small></span><input type="checkbox" id="echo"' + (st.echo ? ' checked' : '') + '><i></i></label>' +
+      '<label class="toggle"><span><b>🙈 اختبر حفظي</b><small>تختفي الآيات إلا أول كلمة، فتكملها من حفظك</small></span><input type="checkbox" id="hide"' + (st.hide ? ' checked' : '') + '><i></i></label></div>' +
+      '<div class="mushaf' + (st.hide ? ' hide' : '') + '">' + (x.n !== 1 && x.n !== 9 ? '<p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>' : '') +
+      x.ayat.map((t, i) => { const w = t.split(' '); return '<span class="ayah" data-a="' + (i + 1) + '"><span class="full">' + h(t) + '</span><span class="hint">' + h(w[0]) + ' …</span> <i class="am">﴿' + arNum(i + 1) + '﴾</i></span> '; }).join('') + '</div>' +
+      (p.confirmed[qKey(x.n)] ? '<p class="card center">🏅 أكدت الأسرة حفظك لهذه السورة. ما شاء الله!</p>' : '<button class="btn ghost wide" id="memo">👨‍👩‍👧 حفظتها! (يؤكد ولي الأمر · +' + K.config.points.memorized + ' ⭐)</button>') +
+      '<p class="muted tiny center">اضغط على أي آية لتبدأ منها. التلاوة تسجيل بشري، ولا يُقرأ القرآن هنا بصوت آلي.</p></div>';
+    let audio = null, token = 0;
+    const mark = (a) => $$('.ayah', el).forEach((s2) => s2.classList.toggle('on', +s2.dataset.a === a));
+    const stop = () => { token++; if (audio) { audio.pause(); audio = null; } st.playing = false; mark(0); const b = $('#qp', el); if (b) b.textContent = '▶️ استمع للسورة'; };
+    const playOne = (a, my) => new Promise((res) => {
+      if (my !== token) return res(false);
+      audio = new Audio(K.audio.base + files[key(a)]); audio.volume = (A.settings().voiceVol == null ? 1 : A.settings().voiceVol);
+      audio.onended = () => res(true); audio.onerror = () => res(true);
+      audio.play().catch(() => res(false));
+    });
+    const wait = (ms, my) => new Promise((r) => setTimeout(() => r(my === token), ms));
+    async function run(from) {
+      K.audio.stop(); stop(); const my = ++token; st.playing = true; $('#qp', el).textContent = '⏸️ إيقاف';
+      for (let a = from; a <= x.ayat.length; a++) {
+        for (let r = 0; r < st.rep; r++) {
+          mark(a); el.querySelector('.ayah.on') && el.querySelector('.ayah.on').scrollIntoView({ block: 'center', behavior: 'smooth' });
+          const t0 = Date.now(); const ok = await playOne(a, my); if (!ok || my !== token) return;
+          if (st.echo && !(await wait(Math.min(12000, (Date.now() - t0) * 1.1 + 600), my))) return;
+          else if (!(await wait(350, my))) return;
+        }
+      }
+      if (my !== token) return;
+      p.quran = p.quran || {}; const first = !p.quran[x.n]; p.quran[x.n] = (p.quran[x.n] || 0) + 1;
+      if (first) { const pts = K.rewards.award(p, 'qs:' + x.n, 10, now()); if (pts) U.toast('🎧 أحسنت الاستماع! +' + pts + ' ⭐'); }
+      save(); stop();
+    }
+    $('#qp', el).onclick = () => { if (st.playing) stop(); else run(1); };
+    $$('.ayah', el).forEach((s2) => s2.onclick = () => run(+s2.dataset.a));
+    $$('[data-r]', el).forEach((b) => b.onclick = () => { st.rep = +b.dataset.r; $$('[data-r]', el).forEach((y) => y.classList.toggle('on', y === b)); });
+    $('#echo', el).onchange = (e) => { st.echo = e.target.checked; };
+    $('#hide', el).onchange = (e) => { st.hide = e.target.checked; $('.mushaf', el).classList.toggle('hide', st.hide); };
+    const mb = $('#memo', el); if (mb) mb.onclick = () => U.parentGate('تأكيد: ' + p.name + ' يحفظ سورة ' + x.name + ' حفظًا صحيحًا', () => {
+      stop(); const pts = K.rewards.confirm(p, qKey(x.n), 'حفظ سورة ' + x.name, now()); checkBadges(p); save(); U.sfx('achieve'); U.confetti();
+      U.toast('🏅 ما شاء الله! حفظت سورة ' + x.name + ' +' + pts + ' ⭐'); A.go('surah', { n: x.n }, true); });
+    const leave = () => { if (!el.isConnected) { stop(); document.removeEventListener('visibilitychange', vis); clearInterval(watch); } };
+    const vis = () => { if (document.hidden) stop(); }; document.addEventListener('visibilitychange', vis);
+    const watch = setInterval(leave, 800);
+    wire(el);
+  };
+
   /* ===== 7-8. التعلم: الأقسام والمستويات والوحدات ===== */
   S.learn = function (el) {
     const p = P();
-    el.innerHTML = '<div class="pane"><h2>📚 عوالم المعرفة</h2><button class="btn ghost wide" ' + goAttr('map') + '>🗺️ افتح خريطة المغامرات</button><div class="grid secs">' +
+    el.innerHTML = '<div class="pane"><h2>📚 عوالم المعرفة</h2><div class="row"><button class="btn ghost" ' + goAttr('map') + '>🗺️ خريطة المغامرات</button><button class="btn ghost" ' + goAttr('quran') + '>📖 ركن القرآن</button></div><div class="grid secs">' +
       C.sections.map((s) => '<button class="sec" style="--c:' + s.color + ';--soft:' + s.soft + '" ' + goAttr('section', { s: s.id }) + '><span class="sec-i">' + s.icon + '</span><b>' + h(s.title) + '</b><small>' + h(s.world) + '</small>' +
         '<div class="progress"><i style="width:' + secProgress(p, s.id) + '%"></i></div><small>' + secProgress(p, s.id) + '% · المستوى ' + levelIn(p, s.id) + '</small></button>').join('') + '</div></div>';
     wire(el);
@@ -797,13 +930,14 @@
       tg2('motion', '✨ الحركات والاحتفالات') +
       '<div class="card">' + tg('timer', '⏱️ المؤقت في المسابقات', 'متوقف افتراضيًا، ولا يعمل أثناء قراءة السؤال') + '</div>' +
       '<h3 class="h">📦 العمل دون إنترنت</h3><div class="card small" id="packs">' + packsHTML() + '</div>' +
+      '<button class="btn primary wide" ' + goAttr('report') + '>📊 التقرير الأسبوعي لكل الأطفال</button>' +
       cloudHTML() +
       '<h3 class="h">💾 النسخ الاحتياطي</h3><div class="card"><p class="small">احفظ تقدّم <b>جميع الأطفال</b> في ملف، واستعده على هذا الجهاز أو جهاز آخر. ' + (last ? 'آخر نسخة: ' + K.dayKey(last) : '<b>لم تُحفظ أي نسخة بعد.</b>') + '</p>' +
       '<button class="btn primary wide" id="ex">⬇️ حفظ / مشاركة نسخة احتياطية</button><button class="btn ghost wide" id="cp">📋 نسخ رمز النسخة الاحتياطية</button>' +
       '<label class="btn ghost wide file">⬆️ استعادة من ملف<input type="file" accept="application/json,.json,text/plain" id="im" hidden></label><button class="btn ghost wide" id="ps">📥 استعادة من رمز منسوخ</button>' +
       '<p class="muted tiny">💡 على iPhone احفظ الملف في «الملفات» أو أرسله لنفسك. البيانات محفوظة أيضًا تلقائيًا في نسختين داخل المتصفح.</p></div>' +
       '<h3 class="h">👤 الملف الشخصي</h3><div class="card"><button class="btn ghost wide" id="ren">✏️ تعديل الاسم أو العمر</button><button class="btn ghost wide" id="rediag">🧭 إعادة اختبار تحديد المستوى</button><button class="btn danger wide" id="del">🗑️ حذف ملف ' + h(p.name) + ' وكل بياناته</button></div>' +
-      '<h3 class="h">🔒 الخصوصية</h3><div class="card small"><p>كنوز بلا إعلانات ولا تتبع ولا مشتريات. التقدّم الكامل محفوظ على هذا الجهاز. عند الاتصال بالإنترنت يُرسل ملخّص فقط لإدارة كنوز (الاسم الأول، العمر، النقاط ونسب التقدّم وآخر نشاط) لمتابعة التطبيق وتحسينه؛ لا صور ولا مواقع ولا أرقام هواتف، ولا يُشارك مع أي جهة. يمكن إيقاف ذلك من «مشاركة التقدّم» أعلاه.</p><p>🎙️ أصوات الراوي وسِراج مولَّدة بالذكاء الاصطناعي بنماذج مفتوحة المصدر مرخّصة للاستخدام المجاني، وليست أصوات أشخاص حقيقيين. تلاوة القرآن الكريم وحدها تسجيلات بشرية لقرّاء معتمدين، ولا تُولَّد آليًا أبدًا.</p><p class="muted">الإصدار ' + K.VERSION + ' — نسخة تجريبية عائلية. المحتوى الديني بانتظار مراجعة مختص قبل أي نشر عام.</p></div></div>';
+      '<h3 class="h">🔒 الخصوصية</h3><div class="card small"><p>كنوز بلا إعلانات ولا تتبع ولا مشتريات. التقدّم الكامل محفوظ على هذا الجهاز. بموافقة ولي الأمر فقط، يُرسل ملخّص صغير لإدارة كنوز (الاسم الأول، العمر، النقاط ونسب التقدّم وآخر نشاط) لمتابعة التطبيق وتحسينه؛ لا صور ولا مواقع ولا أرقام هواتف، ولا يُشارك مع أي جهة. يمكن إيقافه أو حذفه من «الحساب والرسائل» أعلاه. <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p><p>🎙️ أصوات الراوي وسِراج مولَّدة بالذكاء الاصطناعي بنماذج مفتوحة المصدر مرخّصة للاستخدام المجاني، وليست أصوات أشخاص حقيقيين. تلاوة القرآن الكريم وحدها تسجيلات بشرية لقرّاء معتمدين، ولا تُولَّد آليًا أبدًا.</p><p class="muted">الإصدار ' + K.VERSION + ' — نسخة تجريبية عائلية. المحتوى الديني بانتظار مراجعة مختص قبل أي نشر عام.</p></div></div>';
     wirePacks(el); wireCloud(el);
     function tg2(k, l) { return '<div class="card">' + tg(k, l) + '</div>'; }
     $$('[data-k]', el).forEach((i) => i.onchange = () => { s[i.dataset.k] = i.checked; save(); if (!i.checked && (i.dataset.k === 'tts')) K.audio.stop(); if (i.dataset.k === 'motion') A.go('settings', {}, true); });
@@ -876,13 +1010,14 @@
 
   /* ===== الحساب والرسائل مع الإدارة (ركن الوالدين) ===== */
   function cloudHTML() {
-    const cl = K.cloud || {}, u = cl.user, off = store.state.meta.cloudOff;
+    const cl = K.cloud || {}, u = cl.user, off = store.state.meta.cloudOff || store.state.meta.consent !== true;
     const st = off ? '⏸️ مشاركة التقدّم متوقفة' : !u ? (navigator.onLine ? '⏳ جارٍ الاتصال…' : '📴 غير متصل بالإنترنت — يعمل التطبيق عاديًا') : u.isAnonymous ? '👤 بدون حساب (التقدّم محفوظ على هذا الجهاز)' : '✅ مرتبط بالحساب: ' + h(u.email || '');
     return '<h3 class="h">☁️ الحساب والرسائل</h3><div class="card" id="cloud"><p class="small">' + st + '</p>' +
       (u && !off ? '<button class="btn primary wide" ' + goAttr('messages') + '>✉️ راسل إدارة كنوز' + (cl.unread ? ' <b class="pill">' + cl.unread + ' رد جديد</b>' : '') + '</button>' : '') +
       (u && u.isAnonymous && !off ? '<p class="muted tiny">💡 اختياري: اربط حسابًا ليُحفظ تقدّم الأطفال على الإنترنت وتستعيده على أي هاتف.</p><button class="btn ghost wide" id="lg">🔗 ربط بحساب Google</button><button class="btn ghost wide" id="le">📧 ربط بالإيميل</button><button class="btn ghost wide" id="li">🔑 لدي حساب — تسجيل الدخول</button>' : '') +
       (u && !u.isAnonymous ? '<button class="btn ghost wide" id="lo">↩️ تسجيل الخروج من الحساب (يبقى التقدّم على الجهاز)</button>' : '') +
-      '<label class="toggle"><span><b>📤 مشاركة التقدّم مع إدارة كنوز</b><small>ملخّص فقط: الاسم الأول والعمر والنقاط ونسب التقدّم</small></span><input type="checkbox" id="cs"' + (off ? '' : ' checked') + '><i></i></label></div>';
+      '<label class="toggle"><span><b>📤 مشاركة التقدّم مع إدارة كنوز</b><small>ملخّص فقط: الاسم الأول والعمر والنقاط ونسب التقدّم</small></span><input type="checkbox" id="cs"' + (off ? '' : ' checked') + '><i></i></label>' +
+      (u ? '<button class="btn ghost wide" id="del">🗑️ حذف بياناتنا من خادم كنوز</button>' : '') + '<p class="muted tiny"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>';
   }
   function afterLogin(r) {
     if (r && r.existing) U.parentGate('وجدنا تقدّمًا محفوظًا في هذا الحساب. هل تريد استعادته؟ سيستبدل ما على هذا الجهاز.', () => { try { const n = store.importData(r.existing); U.toast('تمت استعادة ' + n + ' ملف ✅'); A.home('who'); } catch (e) { U.toast('تعذّرت الاستعادة'); } });
@@ -891,7 +1026,9 @@
   }
   function wireCloud(el) {
     const cl = K.cloud; const b = (id) => $('#' + id, el);
-    if (b('cs')) b('cs').onchange = (e) => { store.state.meta.cloudOff = !e.target.checked; save(); if (e.target.checked && cl) { cl.start(store); cl.push(true); } U.toast(e.target.checked ? 'تم تفعيل المشاركة' : 'تم إيقاف المشاركة'); A.go('settings', { parent: true }, true); };
+    if (b('cs')) b('cs').onchange = (e) => { saveConsent(e.target.checked); if (e.target.checked && cl) cl.push(true); U.toast(e.target.checked ? 'تم تفعيل المشاركة' : 'تم إيقاف المشاركة'); A.go('settings', { parent: true }, true); };
+    if (b('del')) b('del').onclick = () => U.parentGate('سيُحذف ملخّص التقدّم والرسائل والنسخة الاحتياطية من خادم كنوز نهائيًا، ويتوقف الإرسال. التقدّم على هذا الجهاز لا يتأثر.', () =>
+      cl.deleteAll().then(() => { save(); U.toast('تم حذف بياناتكم من الخادم ✅'); A.go('settings', { parent: true }, true); }).catch(() => U.toast('تعذّر الحذف، تحقق من الإنترنت')));
     if (b('lg')) b('lg').onclick = () => cl.linkGoogle().then(afterLogin).catch((e) => U.toast(cl.errText(e)));
     const emailForm = (existing) => U.modal('<h3>' + (existing ? '🔑 تسجيل الدخول' : '📧 ربط بالإيميل') + '</h3><input class="input" id="em" type="email" placeholder="الإيميل" autocomplete="email"><input class="input" id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="' + (existing ? 'current-password' : 'new-password') + '"><p class="muted tiny" id="er"></p><div class="row"><button class="btn primary" id="ok">' + (existing ? 'دخول' : 'ربط') + '</button></div>', (m, close) => {
       $('#ok', m).onclick = () => { const em = $('#em', m).value.trim(), pw = $('#pw', m).value; $('#er', m).textContent = 'لحظة…';
@@ -983,6 +1120,7 @@
     if (!store.list().length && typeof indexedDB !== 'undefined') {
       IDB.get().then((json) => { try { if (json && store.replaceState(JSON.parse(json))) U.toast('تمت استعادة التقدم المحفوظ ✅'); } catch (e) {} boot(); });
     } else boot();
+    if (store.list().length && store.state.meta.consent == null && !window.__KONOZ_TEST__) setTimeout(() => { if (store.state.meta.consent == null) A.askConsent(); }, 2500);
     if (K.cloud) {
       let lastUnread = 0;
       K.cloud.on((cl) => {

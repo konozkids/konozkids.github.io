@@ -284,3 +284,27 @@ textarea.code { min-height: 160px; font-size: .75rem; direction: ltr; text-align
 .msg p{margin:4px 0;white-space:pre-wrap}
 .msg small{color:#999;font-size:.75em}
 .pill{background:#e74c3c;color:#fff;border-radius:999px;padding:1px 8px;font-size:.8em;margin-inline-start:6px}
+/* ===== ركن القرآن ===== */
+.q-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:linear-gradient(135deg,#e9f7ef,#fdf6e3);border:2px solid #cde9d6;margin:12px 0}
+.q-entry>span:first-child{font-size:2.1rem}.q-entry b{display:block;font-size:1.1rem}.q-entry small{color:#5b7a66}.q-entry .go{margin-inline-start:auto;font-size:1.3rem;color:#2e7d4f}
+.q-hero{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.q-hero>span{font-size:2.6rem}.q-hero h2{margin:0}.q-hero small{color:#7b7290}
+.q-stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;font-weight:700}
+.q-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.q-item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #efe6d6;border-radius:18px;padding:10px 12px;text-align:start;font:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.05)}
+.q-item b{display:block}.q-item small{color:#8a8199}.q-item .q-st{margin-inline-start:auto}
+.q-item.ok{border-color:#7cc89a;background:#f1fbf4}.q-item.heard{border-color:#f5d28a}
+.q-num{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:#2e7d4f;color:#fff;font-weight:800;font-size:.95rem}
+.q-num.big{min-width:56px;height:56px;font-size:1.3rem}
+.q-ctrl{display:grid;gap:10px}
+.seg{display:flex;background:#f3eee6;border-radius:14px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.mushaf{background:#fffdf5;border:3px double #d8c49a;border-radius:20px;padding:18px 16px;margin:14px 0;font-family:"KFGQPC Uthmanic Script HAFS","Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;font-size:1.65rem;line-height:2.4;text-align:justify;color:#1f2a24}
+.basmala{text-align:center;margin:0 0 8px;color:#2e7d4f}
+.ayah{cursor:pointer;border-radius:10px;padding:2px 4px;transition:background .25s}.ayah.on{background:#fff0b3;box-shadow:0 0 0 3px #ffe07a}
+.ayah .am{font-style:normal;color:#b07a1a;font-size:.8em}
+.ayah .hint{display:none;color:#9b8f7a}.mushaf.hide .ayah .full{display:none}.mushaf.hide .ayah .hint{display:inline}
+/* ===== التقرير الأسبوعي ===== */
+.rep-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rep-h .av{font-size:2rem}.rep-h small{color:#8a8199;margin-inline-start:auto}
+.rep-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.rep-g span{background:#faf6ee;border-radius:14px;padding:8px 4px}.rep-g b{display:block;font-size:1.25rem}.rep-g small{color:#7b7290;font-size:.75rem}
+.rep .up{color:#27ae60}.rep .down{color:#e67e22}
+.rep-bars{display:grid;gap:5px;margin:12px 0}.rep-bars div{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:6px}.rep-bars i{display:block;height:8px;background:#f1ecf7;border-radius:8px;overflow:hidden}.rep-bars em{display:block;height:100%}
+.rep .tip{background:#fff7e0;border-radius:12px;padding:8px 10px}

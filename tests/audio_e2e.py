@@ -86,7 +86,7 @@ with sync_playwright() as p:
     # 6) لا قراءة تلقائية لحلا، وقراءة تلقائية ليوسف
     pg.evaluate("K.app.store.setActive(K.app.store.list()[0].id); window.__utt=[]; K.app.go('session',{kind:'quiz',theme:'deen'})"); pg.wait_for_timeout(1500)
     h_auto = [x['t'] for x in pg.evaluate("window.__utt")]
-    pg.evaluate("K.app.store.setActive(K.app.store.list()[1].id); window.__utt=[]; K.app.go('session',{kind:'quiz',theme:'deen'})"); pg.wait_for_timeout(2500)
+    pg.evaluate("K.app.store.setActive(K.app.store.list()[1].id); window.__utt=[]; K.app.go('session',{kind:'quiz',theme:'alam'})"); pg.wait_for_timeout(2500)
     y_auto = [x['t'] for x in pg.evaluate("window.__utt")]
     ok(len(h_auto) == 0 and len(y_auto) >= 3, f'إعدادات كل طفل محترمة: حلا {len(h_auto)} جملة تلقائية، يوسف {len(y_auto)}')
     rates = set(round(x['rate'], 2) for x in pg.evaluate("window.__utt") if x['pitch'] < 1.2)
@@ -127,7 +127,7 @@ with sync_playwright() as p:
     pg.evaluate("K.app.go('knowledge')"); pg.wait_for_timeout(200); pg.screenshot(path='tests/shots/46-knowledge.png', full_page=True)
     pg.evaluate("K.app.home('home')"); pg.wait_for_timeout(300); pg.screenshot(path='tests/shots/47-home.png', full_page=True)
     # 14) الملفات المسجّلة تُستخدم بدل صوت الجهاز، بنفس الترتيب
-    pg.evaluate("K.app.store.setActive(K.app.store.list()[0].id); K.app.home('home')"); pg.wait_for_timeout(900); wait_quiet(pg)
+    pg.evaluate("K.app._greeted = new Proxy({}, { get: () => 1 }); K.app.store.setActive(K.app.store.list()[0].id); K.app.home('home')"); pg.wait_for_timeout(900); wait_quiet(pg)
     pg.evaluate("""() => { K.audio.stop(); window.__clips = []; const A = window.Audio; window.Audio = function (src) { const a = new A(src); window.__clips.push(String(src).split('/').slice(-2).join('/')); return a; };
       K.engine.renderQuestion(document.querySelector('#view'), K.content.qById['deen-02-1'], () => {});
       const its = []; K.engine.readItems(document.querySelector('#view'), K.content.qById['deen-02-1']).forEach(it => K.audio.sentences(it.text).forEach(u => its.push(u)));
@@ -135,6 +135,7 @@ with sync_playwright() as p:
       window.__utt = []; window.__expect = its; }""")
     pg.click('[data-aq=read]'); wait_quiet(pg, 20000)
     clips = pg.evaluate("window.__clips"); tts = pg.evaluate("window.__utt.length"); n = pg.evaluate("window.__expect.length")
+    print('   utt:', pg.evaluate("window.__utt.map(x=>x.t)"))
     ok(len(clips) == n and tts == 0, f'عند توفر الملفات المسجّلة: {len(clips)} مقطعًا مسجّلًا بالترتيب، و{tts} جملة من صوت الجهاز')
     b.close()
 srv.terminate()

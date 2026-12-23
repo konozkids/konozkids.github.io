@@ -7,14 +7,14 @@
 (function () {
   'use strict';
   const K = window.K, CL = (K.cloud = { ready: false, user: null, inbox: null, unread: 0 });
-  const CFG = { apiKey: 'AIzaSyAo5gQN66Dzo-OmPtafmYX_dWxhYVAdHK4', authDomain: 'portugues-com-said.firebaseapp.com', projectId: 'portugues-com-said', storageBucket: 'portugues-com-said.firebasestorage.app', messagingSenderId: '1010796813043', appId: '1:1010796813043:web:e3517943625980eb4a7586' };
+  const CFG = window.KONOZ_FIREBASE;
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const FAM = 'konoz_families', INBOX = 'konoz_inbox', BACKUP = 'konoz_backups';
   let auth = null, db = null, store = null, pushT = null, listeners = [];
   const load = (f) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = SDK + f; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const emit = () => listeners.forEach((fn) => { try { fn(CL); } catch (e) {} });
   CL.on = (fn) => listeners.push(fn);
-  CL.enabled = () => !(store && store.state.meta.cloudOff);
+  CL.enabled = () => !!(store && store.state.meta.consent === true && !store.state.meta.cloudOff); // لا شيء يُرسل قبل موافقة ولي الأمر
 
   function summary() {
     const st = store.state, H = K.app.helpers;
@@ -81,6 +81,15 @@
     await auth.currentUser.linkWithCredential(cred); CL.push(true); return {};
   };
   CL.signOut = async function () { await auth.signOut(); };
+  CL.deleteAll = async function () {
+    if (!CL.user || !db) throw new Error('offline');
+    const uid = CL.user.uid;
+    await Promise.all([db.collection(FAM).doc(uid).delete(), db.collection(INBOX).doc(uid).delete(),
+      CL.user.isAnonymous ? Promise.resolve() : db.collection(BACKUP).doc(uid).delete()].map((p) => p.catch(() => {})));
+    store.state.meta.cloudOff = true; store.state.meta.consent = false;
+    try { await CL.user.delete(); } catch (e) { try { await auth.signOut(); } catch (x) {} }
+    CL.user = null; CL.inbox = null; CL.unread = 0;
+  };
   CL.errText = (e) => ({ 'auth/wrong-password': 'كلمة المرور غير صحيحة', 'auth/invalid-credential': 'الإيميل أو كلمة المرور غير صحيحة', 'auth/user-not-found': 'لا يوجد حساب بهذا الإيميل',
     'auth/email-already-in-use': 'هذا الإيميل مسجّل من قبل؛ اختر «لدي حساب»', 'auth/weak-password': 'كلمة المرور قصيرة (6 أحرف على الأقل)', 'auth/invalid-email': 'الإيميل غير صحيح',
     'auth/network-request-failed': 'لا يوجد اتصال بالإنترنت', 'auth/popup-closed-by-user': 'أُغلقت نافذة الدخول', 'auth/operation-not-allowed': 'هذا النوع من الدخول غير مفعّل بعد' })[e && e.code] || 'تعذّر الإكمال، حاول مرة أخرى';

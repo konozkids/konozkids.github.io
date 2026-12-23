@@ -21,6 +21,6 @@
       allow read: if konozAdmin() || (request.auth != null && request.auth.uid == uid);
       allow create, update: if (konozAdmin() || (request.auth != null && request.auth.uid == uid))
         && request.resource.data.items is list && request.resource.data.items.size() <= 100;
-      allow delete: if konozAdmin();
+      allow delete: if konozAdmin() || (request.auth != null && request.auth.uid == uid);
     }
     // ===== نهاية جزء كنوز =====

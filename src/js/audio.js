@@ -54,6 +54,9 @@
       parts.forEach((p, i) => { QI.ayah[p] = String(c.ayat.s).padStart(3, '0') + String(c.ayat.from + i).padStart(3, '0'); });
       QI.streams.push(' ' + parts.join(' ') + ' ');
     }));
+    const QT = K.quranText; // نص ركن القرآن (جزء عمّ) يدخل الحماية أيضًا
+    if (QT && QT.surahs) Object.keys(QT.surahs).forEach((n) => { const parts = QT.surahs[n].ayat.map(nq);
+      parts.forEach((p, i) => { if (!QI.ayah[p]) QI.ayah[p] = String(n).padStart(3, '0') + String(i + 1).padStart(3, '0'); }); QI.streams.push(' ' + parts.join(' ') + ' '); });
     return QI;
   }
   AU.quranOf = function (t) {

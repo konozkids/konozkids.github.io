@@ -1,23 +1,15 @@
-# تنزيل تلاوات القرآن (آية بآية) من مجمع الملك فهد وإضافة آيات السور المطلوبة إلى كنوز تلقائيًا. يدوي فقط.
+# ركن القرآن: تنزيل نص السور (Tanzil) والتلاوة البشرية آية بآية (الشيخ علي الحذيفي) للفاتحة وجزء عمّ.
+# يُشغَّل بتعديل tools/quran/trigger.txt أو يدويًا. لا يُولَّد أي صوت قرآني آليًا.
 name: konoz-quran
 on:
   push:
     paths: ['tools/quran/trigger.txt']
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'list = عرض ملفات التلاوات المتاحة | install = تنزيل وتثبيت'
-        required: true
-        default: list
-        type: choice
-        options: [list, install]
-      zip_url:
-        description: 'اختياري: رابط ملف zip «آيات» من القائمة (فارغ = اختيار تلقائي للحذيفي/حفص)'
-        required: false
       surahs:
-        description: 'أرقام السور المطلوبة'
+        description: 'أرقام السور (تقبل نطاقات مثل 1,78-114)'
         required: false
-        default: '1,108,112,113,114'
+        default: '1,78-114'
 permissions:
   contents: write
 concurrency:
@@ -26,26 +18,21 @@ concurrency:
 jobs:
   quran:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    defaults:
-      run:
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg unzip p7zip-full
-        if: ${{ inputs.mode != 'list' }}
-      - name: تنزيل تلاوة بشرية آية بآية (Islamic Network، ثم أرشيف المجمع احتياطًا)
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - name: تنزيل النص والتلاوة آية بآية
         env:
           KONOZ_SURAHS: ${{ inputs.surahs }}
         run: |
           [ -n "$KONOZ_SURAHS" ] || unset KONOZ_SURAHS
-          node tools/quran/islamicnetwork.mjs || node tools/quran/archive.mjs
-      - name: بناء التطبيق ونشره
-        if: ${{ inputs.mode != 'list' }}
+          node tools/quran/islamicnetwork.mjs
+      - name: فحص المحتوى ثم الحفظ
         run: |
+          node tools/audit/content-check.mjs
           git config user.name "konoz-bot"; git config user.email "konoz-bot@users.noreply.github.com"
-          git add -A src/audio
-          if git diff --cached --quiet; then echo "لا تغييرات"; else git commit -q -m "konoz: Quran recitations (KFGQPC)"; for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 6; done; fi
+          git add -A src/audio/quran src/content/quran.js
+          if git diff --cached --quiet; then echo "لا تغييرات"; else git commit -q -m "konoz: Quran corner — Juz Amma text and recitations"; for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 6; done; fi
