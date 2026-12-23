@@ -51,7 +51,7 @@ jobs:
           mkdir -p /tmp/app && cd /tmp/app
           npm init -y >/dev/null
           npm i -s @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 >/dev/null
-          cp -r "$GITHUB_WORKSPACE/dist" www
+          cp -r "$GITHUB_WORKSPACE/dist" www && rm -f www/admin.html   # لوحة الإدارة لا تُضمَّن في تطبيق الأطفال
           cat > capacitor.config.json <<JSON
           { "appId": "$APP_ID", "appName": "كنوز", "webDir": "www",
             "android": { "allowMixedContent": false, "backgroundColor": "#fff8ec" },

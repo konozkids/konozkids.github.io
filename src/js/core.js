@@ -63,6 +63,8 @@
   K.migrateProfile = function (p) {
     const base = newProfile(p.name || 'طفل', parseInt(p.age, 10) || 6, p.avatar, p.createdAt || Date.now());
     for (const k of Object.keys(base)) if (p[k] === undefined || p[k] === null) p[k] = base[k];
+    if (typeof p.avatar !== 'string' || p.avatar.length > 8 || /[<>"'&\w]/.test(p.avatar)) p.avatar = '🙂'; // أمان: رمز تعبيري فقط
+    if (typeof p.name !== 'string') p.name = 'طفل'; p.name = p.name.replace(/[<>"&]/g, '').slice(0, 20) || 'طفل';
     p.settings = Object.assign(K.defaultSettings(p.age), p.settings || {});
     p.equipped = Object.assign({ frame: 'none', theme: 'sunny' }, p.equipped || {});
     p.family = Object.assign({ games: 0, coopWins: 0 }, p.family || {});
@@ -126,6 +128,9 @@
           const base = newProfile(p.name, parseInt(p.age, 10) || 6, p.avatar, clock());
           const merged = K.migrateProfile(Object.assign(base, p, { name: cleanName(p.name), id: id }));
           merged.xp = Math.max(0, +merged.xp || 0); merged.coins = Math.max(0, +merged.coins || 0);
+          // أمان: الشخصية رمز تعبيري قصير فقط (ملف نسخة احتياطية معدَّل قد يحاول حقن كود)
+          if (typeof merged.avatar !== 'string' || merged.avatar.length > 8 || /[<>"'&\w]/.test(merged.avatar)) merged.avatar = '🙂';
+          merged.age = Math.min(14, Math.max(3, parseInt(merged.age, 10) || 6));
           out.profiles[id] = merged; out.order.push(id);
         }
         if (!out.order.length) throw new Error('empty');
