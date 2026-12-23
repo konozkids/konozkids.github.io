@@ -1,12 +1,12 @@
 {
- "checked": 2149,
- "approved": 2147,
+ "checked": 2199,
+ "approved": 2197,
  "accuracy": 100,
  "how": {
   "orig": 1352,
   "trim": 307,
-  "regen": 488,
-  "fixed_now": 40
+  "regen": 538,
+  "fixed_now": 50
  },
  "dropped": [
   {
