@@ -1,4 +1,4 @@
-verify-run: 3
+verify-run: 4
 only: dropped
 tries: 12
-shards: 10
+shards: 12
