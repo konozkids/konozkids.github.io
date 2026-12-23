@@ -29,7 +29,7 @@ jobs:
         with: { node-version: 20 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
-      - uses: android-actions/setup-android@v3
+      # Android SDK مثبّت مسبقًا على خوادم ubuntu-latest (ANDROID_HOME)
       - name: بناء نسخة الويب
         run: node tools/audit/content-check.mjs && node tools/build.mjs
       - name: مفتاح التوقيع (يُولَّد مرة واحدة ويُحفظ مشفّرًا)
@@ -71,7 +71,7 @@ jobs:
           ./gradlew --no-daemon -q assembleRelease bundleRelease
       - name: التوقيع
         run: |
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          BT=$(ls -d ${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/* | sort -V | tail -1)
           cd /tmp/app/android/app/build/outputs
           "$BT/zipalign" -f -p 4 apk/release/app-release-unsigned.apk /tmp/aligned.apk
           "$BT/apksigner" sign --ks /tmp/konoz.keystore --ks-key-alias konoz --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out "/tmp/konoz-$VER.apk" /tmp/aligned.apk
