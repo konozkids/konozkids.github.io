@@ -1014,7 +1014,7 @@
     const st = off ? '⏸️ مشاركة التقدّم متوقفة' : !u ? (navigator.onLine ? '⏳ جارٍ الاتصال…' : '📴 غير متصل بالإنترنت — يعمل التطبيق عاديًا') : u.isAnonymous ? '👤 بدون حساب (التقدّم محفوظ على هذا الجهاز)' : '✅ مرتبط بالحساب: ' + h(u.email || '');
     return '<h3 class="h">☁️ الحساب والرسائل</h3><div class="card" id="cloud"><p class="small">' + st + '</p>' +
       (u && !off ? '<button class="btn primary wide" ' + goAttr('messages') + '>✉️ راسل إدارة كنوز' + (cl.unread ? ' <b class="pill">' + cl.unread + ' رد جديد</b>' : '') + '</button>' : '') +
-      (u && u.isAnonymous && !off ? '<p class="muted tiny">💡 اختياري: اربط حسابًا ليُحفظ تقدّم الأطفال على الإنترنت وتستعيده على أي هاتف.</p><button class="btn ghost wide" id="lg">🔗 ربط بحساب Google</button><button class="btn ghost wide" id="le">📧 ربط بالإيميل</button><button class="btn ghost wide" id="li">🔑 لدي حساب — تسجيل الدخول</button>' : '') +
+      (u && u.isAnonymous && !off ? '<p class="muted tiny">💡 اختياري: اربط حسابًا ليُحفظ تقدّم الأطفال على الإنترنت وتستعيده على أي هاتف.</p>' + (window.Capacitor ? '' : '<button class="btn ghost wide" id="lg">🔗 ربط بحساب Google</button>') + '<button class="btn ghost wide" id="le">📧 ربط بالإيميل</button><button class="btn ghost wide" id="li">🔑 لدي حساب — تسجيل الدخول</button>' : '') +
       (u && !u.isAnonymous ? '<button class="btn ghost wide" id="lo">↩️ تسجيل الخروج من الحساب (يبقى التقدّم على الجهاز)</button>' : '') +
       '<label class="toggle"><span><b>📤 مشاركة التقدّم مع إدارة كنوز</b><small>ملخّص فقط: الاسم الأول والعمر والنقاط ونسب التقدّم</small></span><input type="checkbox" id="cs"' + (off ? '' : ' checked') + '><i></i></label>' +
       (u ? '<button class="btn ghost wide" id="del">🗑️ حذف بياناتنا من خادم كنوز</button>' : '') + '<p class="muted tiny"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>';
@@ -1132,7 +1132,12 @@
       K.cloud.start(store);
     }
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-    if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+    const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (NATIVE) { // تطبيق Android/iOS: كل الملفات داخل التطبيق، فلا حاجة لعامل الخدمة؛ زر الرجوع في الهاتف يرجع داخل التطبيق
+      const App = window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (App) App.addListener('backButton', () => { const m = document.querySelector('.modal'); if (m) { m.remove(); return; }
+        const b = document.querySelector('[data-act="back"], [data-act="quit"]'); if (b) b.click(); else if (hist.length) A.back(); else App.exitApp(); });
+    } else if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(() => { /* قد لا يُسمح في بعض الاستضافات */ });
     }
   }
