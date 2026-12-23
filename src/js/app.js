@@ -83,7 +83,7 @@
   A.home = function (tab) { U.stopSpeak(); if (A._qa) { A._qa.pause(); A._qa = null; } clearTimeout(A._showT); hist = []; cur = { name: tab || 'home', params: {} }; render(); };
 
   const TABS = [['home', '🏠', 'الرئيسية'], ['learn', '📚', 'التعلم'], ['play', '🎮', 'اللعب'], ['rewards', '🏆', 'الجوائز'], ['me', '🙂', 'ملفي']];
-  const FULL = { voices: 1, welcome: 1, create: 1, diag: 1, lesson: 1, session: 1, game: 1, story: 1, branch: 1, who: 1 };
+  const FULL = { duel: 1, voices: 1, welcome: 1, create: 1, diag: 1, lesson: 1, session: 1, game: 1, story: 1, branch: 1, who: 1 };
 
   function render() {
     const p = P();
@@ -102,7 +102,7 @@
     fn(view(), cur.params);
     const tb = $('[data-act=who]'); if (tb) tb.onclick = () => A.go('who');
   }
-  function tabOf(n) { return { section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
+  function tabOf(n) { return { arena: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
   function topBar(p) {
     const L = K.levelInfo(p.xp);
     return '<button class="who" data-act="who">' + U.avatarHTML(p, 40) + '<span><b>' + h(p.name) + '</b><small>' + h(L.title) + '</small></span></button>' +
@@ -736,6 +736,7 @@
     const tile = (go, e, t, sub) => '<button class="card tile" ' + go + '><span class="tile-e">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
     el.innerHTML = '<div class="pane"><h2>🎮 مدينة اللعب</h2>' +
       '<div class="grid two">' + tile(goAttr('session', { kind: 'daily' }), '🌞', 'تحدي اليوم', dcDone ? 'أنجزته اليوم ✓' : '5 أسئلة منوّعة') + tile(goAttr('session', { kind: 'qotd' }), '❓', 'سؤال اليوم') + '</div>' +
+      '<button class="card ar-entry" ' + goAttr('arena') + '><span>🏟️</span><span><b>ساحة التحدي</b><small>6 ألعاب جديدة · وحدك أو تحدٍّ بين لاعبَين</small></span><span class="go">←</span></button>' +
       '<h3 class="h">🧩 ألعاب الذكاء</h3><div class="grid two">' + tile(goAttr('game', { g: 'memory' }), '🃏', 'بطاقات الذاكرة') + tile(goAttr('game', { g: 'maze' }), '🌀', 'متاهة الكنز') +
       tile(goAttr('session', { kind: 'quiz', theme: 'pattern', label: '🔴 أكمل النمط' }), '🔴', 'أكمل النمط') + tile(goAttr('session', { kind: 'quiz', theme: 'math', label: '🔢 حساب سريع' }), '🔢', 'حساب سريع') + '</div>' +
       '<h3 class="h">🏆 المسابقات</h3><div class="grid two">' +

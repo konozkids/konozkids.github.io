@@ -7,7 +7,7 @@ export function loadK() {
   const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
   vm.runInContext('var K = {}; globalThis.K = K;', ctx);
   const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|app|cloud|firebase-config)\.js$/.test(f));
+  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|app|cloud|arena|firebase-config)\.js$/.test(f));
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), ctx, { filename: f });
   return ctx.K;
 }
@@ -30,7 +30,7 @@ export function buildCorpus() {
     .forEach((t) => N(t));
   for (let n = 0; n <= 160; n++) N(String(n));
   // ---- نصوص فقاعات سراج والتنبيهات الحرفية في الكود
-  const js = ['app.js', 'games.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('\n');
+  const js = ['app.js', 'games.js', 'arena.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('\n');
   const lit = "'((?:[^'\\\\]|\\\\.)*)'";
   for (const m of js.matchAll(new RegExp("U\\.say\\(\\s*" + lit + "(?:\\s*,\\s*(?:null|'[a-z]+'))?(?:\\s*,\\s*" + lit + ")?\\s*\\)", 'g'))) Sj(m[2] || m[1]);
   for (const m of js.matchAll(new RegExp(",\\s*null\\s*,\\s*" + lit + "\\s*\\)", 'g'))) Sj(m[1]); // نص النطق البديل دون اسم الطفل
@@ -72,6 +72,12 @@ export function buildCorpus() {
     s.forEach((x) => N(NAMES[x], 'thaka'));
     [[s[0], s[1]], [s[0], s[1], s[2]], [s[0], s[0], s[1]]].forEach((u) => N('النمط يتكرر: ' + u.map((x) => NAMES[x]).join('، '), 'thaka'));
   });
+  // ---- ساحة التحدي: الكلمات وعناوين القصص وجمل الأسئلة
+  if (C.arena) {
+    ['ما أول حرف في كلمة:', 'ركّب كلمة:', 'رتّب:', 'أين المختلف؟'].forEach((t) => N(t, 'arena'));
+    C.arena.words.forEach((w) => N(w[0], 'arena'));
+    C.arena.stories.forEach((s) => N(s[0], 'arena'));
+  }
   const units = [...map.values()];
   const chars = units.reduce((a, u) => a + [...u.text].length, 0);
   return { units, chars, K };
