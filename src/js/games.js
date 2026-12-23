@@ -15,7 +15,7 @@
     return U.shuffle(pool).slice(0, n).map((c) => {
       const wrong = U.shuffle(pool.filter((x) => x[0] !== c[0])).slice(0, 2);
       const o = [c[2]].concat(wrong.map((x) => x[2])), lab = [c[0]].concat(wrong.map((x) => x[0]));
-      return { id: 'flag-' + c[0], t: 'pic', q: 'أين علم ' + c[0] + '؟', o: o, lab: lab, a: 0, e: 'هذا علم ' + c[0] + '.', lv: 2, s: 'alam', gen: true };
+      return { id: 'flag-' + c[0], t: 'pic', q: 'أين علم ' + c[0] + '؟', o: o, lab: lab, nolab: true, a: 0, e: 'هذا علم ' + c[0] + '.', lv: 2, s: 'alam', gen: true };
     });
   };
   G.mathQs = function (n, band) {

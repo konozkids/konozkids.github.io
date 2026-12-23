@@ -34,6 +34,20 @@ def ok(c, ref_n, d):
     return c <= 0.15 or (n <= 8 and c <= 0.34)
 def trim(src, end, dst):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-t', f'{end + 0.3:.2f}', '-af', f'afade=t=out:st={max(0, end + 0.18):.2f}:d=0.12', '-ac', '1', '-b:a', '48k', dst], check=True)
+def carrier_cut(v, text, ref_n, key, a):
+    """للكلمات القصيرة جدًا: النموذج يتعثر في كلمة منفردة، فنولّدها داخل جملة حاملة ثم نقصّ الكلمة وحدها بتوقيت Whisper."""
+    w, m, cut = f'/tmp/vf/{key}.c{a}.wav', f'/tmp/vf/{key}.c{a}.mp3', f'/tmp/vf/{key}.c{a}.cut.mp3'
+    synth_for(v)('والآن نقول: ' + text.rstrip('.!؟?:') + '.', w); to_mp3(w, m, VOICES[v]['pitch'])
+    segs, _ = W.transcribe(m, language='ar', beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+    words = [x for sg in segs for x in (sg.words or [])]
+    best = None
+    for k in range(len(words)):
+        c = cer(ref_n, norm(''.join(x.word for x in words[k:])))
+        if best is None or c < best[0]: best = (c, k)
+    if not best: return None
+    st = max(0, words[best[1]].start - 0.06); en = words[-1].end + 0.3
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', m, '-ss', f'{st:.2f}', '-to', f'{en:.2f}', '-af', 'afade=t=in:d=0.03', '-ac', '1', '-b:a', '48k', cut], check=True)
+    return cut
 def evaluate(ref_n, path, tmp):
     c, cut, heard = score(ref_n, path)
     if cut is not None: trim(path, cut, tmp); path = tmp
@@ -51,6 +65,8 @@ for i, u in enumerate(units):
         vid = sir if u['role'] == 'siraj' else nar
         text = numbers_to_words(u['text']); text = text.strip() + ('.' if len(text.strip()) < 4 else '')
         plan = [(vid, 11), (vid, 23), (vid, 37), (nar, 51)] if TRIES <= 4 else [([vid, 'chatterbox/calm', nar][j % 3], 11 + 13 * j) for j in range(TRIES)]
+        short = len(ref_n.replace(' ', '')) <= 10
+        if short and TRIES > 4: plan = plan + [('carrier:' + vid, 101 + 7 * j) for j in range(6)]
         for a, (v, seed) in enumerate(plan):
             try:
                 import torch; torch.manual_seed(seed); random.seed(seed)
@@ -58,7 +74,11 @@ for i, u in enumerate(units):
                     import numpy as np; np.random.seed(seed)
                 except Exception: pass
                 w, m = f'/tmp/vf/{key}.{a}.wav', f'/tmp/vf/{key}.{a}.mp3'
-                synth_for(v)(text if a % 2 == 0 else text.rstrip('.!؟?:') + '.', w); to_mp3(w, m, VOICES[v]['pitch'])
+                if v.startswith('carrier:'):
+                    m = carrier_cut(v.split(':', 1)[1], text, ref_n, key, a)
+                    if not m: continue
+                else:
+                    synth_for(v)(text if a % 2 == 0 else text.rstrip('.!؟?:') + '.', w); to_mp3(w, m, VOICES[v]['pitch'])
                 c, heard, p = evaluate(ref_n, m, f'/tmp/vf/{key}.{a}.t.mp3')
                 if not best or c < best[0] or (best[3] in ('orig', 'trim') and not ok(best[0], ref_n, dur(best[2])) and ok(c, ref_n, dur(p))): best = (c, heard, p, 'regen')
                 if ok(c, ref_n, dur(p)): break

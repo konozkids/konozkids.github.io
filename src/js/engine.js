@@ -17,7 +17,7 @@
     const qt = U.$('.q-text', el);
     const isMath = q.id === 'gen-math';
     const items = [isMath ? { text: q.q, units: AU.mathUnits(q.q), el: qt, pause: 750 } : { text: q.q.replace('___', '...'), el: qt, pause: 750 }];
-    const optText = (b) => b.dataset.say || b.textContent;
+    const optText = (b) => b.dataset.say != null && b.dataset.say === '' && b.classList.contains('pic') ? '' : (b.dataset.say || b.textContent);
     if (q.t === 'order') {
       items.push({ text: 'رتّب هذه العناصر.', pause: 500 });
       U.$$('.chip', el).forEach((b, i) => items.push({ text: 'العنصر ' + AU.ordinal(i) + ': ' + optText(b), el: b, pause: 500 }));
@@ -25,7 +25,7 @@
       U.$$('[data-l]', el).forEach((b, i) => items.push({ text: (i ? '' : 'في الجهة الأولى: ') + optText(b), el: b, pause: 450 }));
       U.$$('[data-r]', el).forEach((b, i) => items.push({ text: (i ? '' : 'وفي الجهة الثانية: ') + optText(b), el: b, pause: 450 }));
     } else {
-      U.$$('.opt', el).forEach((b, i) => items.push({ text: 'الخيار ' + AU.ordinal(i) + ': ' + optText(b), el: b, pause: 550 }));
+      U.$$('.opt', el).forEach((b, i) => { const t = optText(b); items.push({ text: 'الخيار ' + AU.ordinal(i) + (t ? ': ' + t : ':'), el: b, pause: 550 }); });
     }
     return items;
   };
@@ -46,8 +46,10 @@
       body = '<div class="opts two">' + wrap('<button class="opt tf" data-v="1" data-say="صح">✅ صح</button>', 0) + wrap('<button class="opt tf" data-v="0" data-say="خطأ">❌ خطأ</button>', 1) + '</div>';
     } else if (q.t === 'pic') {
       const order = U.shuffle(q.o.map((_, i) => i));
-      body = '<div class="opts pics">' + order.map((i) => { const lab = (q.lab && q.lab[i]) || q.o[i];
-        return wrap('<button class="opt pic" data-i="' + i + '" data-say="' + U.esc(lab) + '" aria-label="' + U.esc(lab) + '"><span class="pic-e">' + U.esc(q.o[i]) + '</span>' + (q.lab ? '<small>' + U.esc(q.lab[i]) + '</small>' : '') + '</button>', i); }).join('') + '</div>';
+      // nolab: أسماء الصور تكشف الإجابة (الأعلام، العدّ، الأشكال)، فتُخفى ولا تُقرأ قبل الإجابة
+      body = '<div class="opts pics">' + order.map((i, pos) => { const lab = q.nolab ? '' : ((q.lab && q.lab[i]) || q.o[i]);
+        const btn = '<button class="opt pic" data-i="' + i + '" data-say="' + U.esc(lab) + '" aria-label="' + U.esc(lab || ('الخيار ' + AU.ordinal(pos))) + '"><span class="pic-e">' + U.esc(q.o[i]) + '</span>' + (q.lab && !q.nolab ? '<small>' + U.esc(q.lab[i]) + '</small>' : '') + '</button>';
+        return q.nolab ? '<div class="opt-wrap">' + btn + '</div>' : wrap(btn, i); }).join('') + '</div>';
     } else if (q.t === 'order') {
       let sh = U.shuffle(q.o.map((_, i) => i));
       if (sh.every((v, i) => v === i) && sh.length > 1) sh = sh.slice(1).concat(sh[0]);

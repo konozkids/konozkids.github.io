@@ -32,6 +32,7 @@ with sync_playwright() as p:
     pg.evaluate("""() => { const S = K.app.store; const h = S.createProfile('حلا', 8, '🐱'); h.diagDone = true; h.placement = {};
       const y = S.createProfile('يوسف', 6, '🦁'); y.diagDone = true; y.placement = {}; S.save(); }""")
     pg.reload(); pg.wait_for_timeout(500)
+    pg.evaluate("K.audio.manifest = {}")  # نختبر منطق الطابور بصوت الجهاز الوهمي؛ المقاطع المسجّلة لها اختبار التغطية
     st = pg.evaluate("K.app.store.list().map(p => [p.name, p.settings.autoRead, p.settings.rate])")
     ok(st[0][1] is False and st[1][1] is True, 'القراءة التلقائية حسب العمر لكل طفل ' + json.dumps(st, ensure_ascii=False))
     pg.mouse.click(5, 5)
