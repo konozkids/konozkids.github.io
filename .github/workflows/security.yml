@@ -1,0 +1,14 @@
+# اختبار أمان قواعد Firestore من الخارج (يدوي، أو عند تعديل الإعداد أو القواعد)
+name: security
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/js/firebase-config.js', 'tools/firebase/**', 'tools/security/**']
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/security/rules-test.mjs
