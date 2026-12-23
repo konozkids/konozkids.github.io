@@ -1,12 +1,25 @@
 {
- "checked": 2107,
- "approved": 2107,
+ "checked": 2149,
+ "approved": 2147,
  "accuracy": 100,
  "how": {
   "orig": 1352,
   "trim": 307,
-  "regen": 448,
-  "fixed_now": 0
+  "regen": 488,
+  "fixed_now": 40
  },
- "dropped": []
+ "dropped": [
+  {
+   "rel": null,
+   "cer": 0.5,
+   "text": "قل",
+   "heard": "حل"
+  },
+  {
+   "rel": null,
+   "cer": 0.154,
+   "text": "متى نغسل أيدينا؟",
+   "heard": "متى نحصل أيدينا؟"
+  }
+ ]
 }
