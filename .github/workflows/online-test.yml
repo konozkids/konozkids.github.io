@@ -20,7 +20,7 @@ jobs:
       - name: تشغيل الاختبارات على المحاكي
         run: |
           (cd dist && python3 -m http.server 8125 >/dev/null 2>&1 &)
-          cd tools/firebase/emu
+          cd tools/firebase/emu && cp ../firestore.rules rules.copy
           npx firebase emulators:exec --only firestore,auth --project demo-konoz "node rules.test.mjs && cd ../../.. && python3 tests/online_e2e.py"
       - uses: actions/upload-artifact@v4
         if: always()
