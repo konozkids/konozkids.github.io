@@ -3,7 +3,7 @@
   const K = (root.K = root.K || {});
   const DAY = 86400000;
 
-  K.VERSION = '0.6.0';
+  K.VERSION = '0.6.1';
   K.config = {
     // قيم النقاط — مركزية وقابلة للتعديل
     points: {
@@ -57,7 +57,7 @@
     };
   }
   K.defaultSettings = function (age) {
-    return { sound: true, motion: true, tts: true, autoRead: age <= 7, timer: false, rate: age <= 7 ? 0.85 : 0.95, voiceVol: 1, sfxVol: 0.6, voiceName: '', deviceFallback: true };
+    return { sound: true, motion: true, tts: true, autoRead: age <= 7, timer: false, rate: age <= 7 ? 0.78 : 0.86, rateV: 2, voiceVol: 1, sfxVol: 0.6, voiceName: '', deviceFallback: true };
   };
   /* ترقية البيانات القديمة دون فقدان أي تقدم: نضيف الحقول الجديدة فقط ولا نحذف شيئًا */
   K.migrateProfile = function (p) {
@@ -66,6 +66,7 @@
     if (typeof p.avatar !== 'string' || p.avatar.length > 8 || /[<>"'&\w]/.test(p.avatar)) p.avatar = '🙂'; // أمان: رمز تعبيري فقط
     if (typeof p.name !== 'string') p.name = 'طفل'; p.name = p.name.replace(/[<>"&]/g, '').slice(0, 20) || 'طفل';
     p.settings = Object.assign(K.defaultSettings(p.age), p.settings || {});
+    if (p.settings.rateV !== 2) { p.settings.rate = K.defaultSettings(p.age).rate; p.settings.rateV = 2; } // 0.6.1: الصوت كان سريعًا
     p.equipped = Object.assign({ frame: 'none', theme: 'sunny' }, p.equipped || {});
     p.family = Object.assign({ games: 0, coopWins: 0 }, p.family || {});
     p.badges = p.badges || {};

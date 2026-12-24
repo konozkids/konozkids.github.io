@@ -27,6 +27,7 @@
       L.q.forEach(function (q, i) {
         q.id = q.id || L.id + '-' + (i + 1);
         q.lesson = L.id; q.s = L.s; q.lv = q.lv || L.lv; q.d = q.d || L.lv;
+        if (L.story) q.ctx = { title: L.title, pages: (L.story.pages || []).map(function (pg) { return pg.t; }) }; // سؤال لا يُفهم إلا بعد قراءة القصة
         if (K.content.qById[q.id]) throw new Error('duplicate question id ' + q.id);
         K.content.qById[q.id] = q;
       });

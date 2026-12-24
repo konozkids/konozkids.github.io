@@ -44,7 +44,7 @@
   const secProgress = (p, s) => { const ls = lessonsOf(s); return ls.length ? Math.round((ls.filter((l) => done(p, l.id)).length / ls.length) * 100) : 0; };
   const lessonQids = () => new Set(Object.keys(C.qById));
   function poolFor(p, sections, n) { // أسئلة مناسبة لمستوى الطفل في كل قسم
-    const qs = Object.values(C.qById).filter((q) => (!sections || sections.indexOf(q.s) >= 0) && q.lv <= levelIn(p, q.s));
+    const qs = Object.values(C.qById).filter((q) => !q.ctx && (!sections || sections.indexOf(q.s) >= 0) && q.lv <= levelIn(p, q.s));
     return U.shuffle(qs).slice(0, n);
   }
   A.helpers = (p) => ({
@@ -309,7 +309,7 @@
     return !!(r && K.dayKey(r.lastAt || r.firstAt) === K.dayKey(now()));
   }
   function qotd(p) {
-    const d = K.dayKey(now()); const pool = Object.values(C.qById).filter((q) => q.lv <= p.band && q.t !== 'match' && q.t !== 'order');
+    const d = K.dayKey(now()); const pool = Object.values(C.qById).filter((q) => !q.ctx && q.lv <= p.band && q.t !== 'match' && q.t !== 'order');
     let hsh = 0; (d + p.id).split('').forEach((c) => hsh = (hsh * 31 + c.charCodeAt(0)) >>> 0);
     return pool[hsh % pool.length];
   }
@@ -594,7 +594,7 @@
     if (st.phase === 'quiz') {
       const viaShow = !!st.wasShow || false;
       K.engine.session(el, {
-        questions: U.shuffle(L.q), requeue: true,
+        questions: U.shuffle(L.q), requeue: true, inLesson: true,
         onAnswer: (q, ok) => { const r = K.rewards.answer(p, q.id, ok, now()); st.pts += r.points; save(); return r.points; },
         onQuit: () => { save(); A.back(); },
         onFinish: (res) => {

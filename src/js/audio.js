@@ -168,7 +168,7 @@
     (items || []).forEach((x) => {
       if (!x) return;
       const units = x.units || AU.sentences(x.text);
-      units.forEach((u, i) => { if (AU.clean(u)) exp.push(Object.assign({}, x, { text: u, units: null, pause: i === units.length - 1 ? x.pause : (x.pause === 0 ? 0 : 220) })); });
+      units.forEach((u, i) => { if (AU.clean(u)) exp.push(Object.assign({}, x, { text: u, units: null, pause: i === units.length - 1 ? x.pause : (x.pause === 0 ? 0 : 380) })); });
     });
     items = exp;
     if (!items.length) { if (opts.onDone) opts.onDone(true); return false; }
@@ -183,7 +183,7 @@
         if (my !== token) return;
         clearHighlight(it); if (it.onEnd) it.onEnd();
         curIdx++;
-        gapT = setTimeout(next, it.pause != null ? it.pause : 350);
+        gapT = setTimeout(next, Math.round((it.pause != null ? it.pause : 350) * 1.3)); // مهلة أطول بين الجمل ليستوعب الطفل
       });
     };
     AU._resume = () => { if (my !== token) return; speakOne(items[curIdx], my, () => { if (my !== token) return; clearHighlight(items[curIdx]); curIdx++; gapT = setTimeout(next, items[curIdx - 1].pause != null ? items[curIdx - 1].pause : 350); }); };
@@ -194,7 +194,7 @@
     let finished = false;
     const fin = () => { if (finished) return; finished = true; clearTimeout(watchdog); if (!paused) done(); };
     const text = AU.clean(it.text);
-    const rate = Math.max(0.5, Math.min(1.5, vol('rate', 0.9) || 0.9));
+    const rate = Math.max(0.6, Math.min(1.2, vol('rate', 0.85) || 0.85));
     if (!/[\u0621-\u064A0-9]/.test(it.text || '')) { watchdog = setTimeout(fin, 150); return; } // نقاط أو رموز فقط: لا شيء يُقرأ
     const qr = AU.quranOf(it.text);
     if (qr) { // تلاوة بشرية فقط، أو صمت — لا صوت جهاز ولا صوت مولّد للقرآن
@@ -214,7 +214,7 @@
     const file = AU.manifest[key];
     if (!file && AU.hasRecorded() && S().deviceFallback === false) { watchdog = setTimeout(fin, 150); return; } // «الأصوات المسجّلة فقط»
     if (file) { // ملف مسجّل مسبقًا: أعلى جودة، ويعمل دون إنترنت بعد تحميله
-      clipEl = new Audio(AU.base + file); clipEl.volume = vol('voiceVol', 1); clipEl.playbackRate = Math.max(0.6, Math.min(1.4, rate / 0.9)); clipEl.preservesPitch = true;
+      clipEl = new Audio(AU.base + file); clipEl.volume = vol('voiceVol', 1); clipEl.playbackRate = rate; // التسجيلات سريعة أصلًا: 1 = سرعتها الأصلية clipEl.preservesPitch = true;
       clipEl.onended = fin; clipEl.onerror = () => { clipEl = null; tts(text, it, rate, fin); };
       clipEl.play().catch(() => { clipEl = null; tts(text, it, rate, fin); });
       return;

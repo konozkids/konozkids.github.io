@@ -17,6 +17,7 @@
     const qt = U.$('.q-text', el);
     const isMath = q.id === 'gen-math';
     const items = [isMath ? { text: q.q, units: AU.mathUnits(q.q), el: qt, pause: 750 } : { text: q.q.replace('___', '...'), el: qt, pause: 750 }];
+    if (U.$('.q-ctx', el) && q.ctx) items.unshift({ text: q.ctx.title, el: U.$('.q-ctx summary', el), pause: 400 });
     const optText = (b) => b.dataset.say != null && b.dataset.say === '' && b.classList.contains('pic') ? '' : (b.dataset.say || b.textContent);
     if (q.t === 'order') {
       items.push({ text: 'رتّب هذه العناصر.', pause: 500 });
@@ -36,7 +37,8 @@
     let answered = false;
     const finish = (ok, idx) => { if (answered) return; answered = true; AU.stop(); done(ok, idx); };
     const wrap = (inner, i) => '<div class="opt-wrap">' + inner + '<button class="opt-say" data-oi="' + i + '" aria-label="استمع إلى هذا الخيار">🔊</button></div>';
-    const head = '<div class="q-head"><p class="q-text">' + U.esc(q.t === 'fill' ? q.q.replace('___', '<<B>>') : q.q).replace('&lt;&lt;B&gt;&gt;', '<span class="blank">؟</span>') + '</p></div>' +
+    const ctxCard = q.ctx && !q._inLesson ? '<details class="q-ctx" open><summary>📚 سؤال من قصة «' + U.esc(q.ctx.title) + '» — تذكّر القصة</summary><div class="q-ctx-t">' + q.ctx.pages.map((t) => '<p>' + U.esc(t) + '</p>').join('') + '</div><button class="aq" data-aq="story">🔊 <span>اسمع القصة</span></button></details>' : '';
+    const head = ctxCard + '<div class="q-head"><p class="q-text">' + U.esc(q.t === 'fill' ? q.q.replace('___', '<<B>>') : q.q).replace('&lt;&lt;B&gt;&gt;', '<span class="blank">؟</span>') + '</p></div>' +
       '<div class="q-audio"><button class="aq" data-aq="read" aria-label="اقرأ السؤال والخيارات">🔊 <span>استمع</span></button><button class="aq" data-aq="pause" aria-label="إيقاف مؤقت" disabled>⏸️</button></div>';
     let body = '';
     if (q.t === 'mcq' || q.t === 'fill') {
@@ -65,6 +67,8 @@
     el.innerHTML = head + body;
 
     /* ---- التحكم الصوتي ---- */
+    const storyBtn = U.$('[data-aq=story]', el);
+    if (storyBtn) storyBtn.onclick = (ev) => { ev.preventDefault(); AU.stop(); AU.play(U.$$('.q-ctx-t p', el).map((p, i) => ({ text: q.ctx.pages[i], el: p, pause: 450 }))); };
     const readBtn = U.$('[data-aq=read]', el), pauseBtn = U.$('[data-aq=pause]', el);
     const readAll = () => AU.play(E.readItems(el, q), { force: true });
     readBtn.onclick = () => { AU.unlock(); readAll(); };
@@ -152,7 +156,7 @@
       U.$('.sess-count', root).textContent = Math.min(idx + 1, queue.length) + ' / ' + queue.length;
       U.$('.sess-who', root).innerHTML = opts.header ? opts.header(q, idx) : '';
       fb.innerHTML = ''; fb.className = 'feedback';
-      E.renderQuestion(card, q, (ok, chosen) => {
+      E.renderQuestion(card, opts.inLesson ? Object.assign({}, q, { _inLesson: true }) : q, (ok, chosen) => {
         clearInterval(timer);
         const pts = opts.onAnswer ? opts.onAnswer(q, ok) || 0 : 0;
         results.push({ q: q, ok: ok, retry: !!retried[q.id] });

@@ -37,7 +37,7 @@
     },
     tf(lv) { // صح أم خطأ؟ (من أسئلة الدروس، أو معادلة سريعة)
       let text, truth;
-      const bank = Object.values(K.content.qById).filter((q) => q.t === 'tf' && !AU.quranOf(q.q));
+      const bank = Object.values(K.content.qById).filter((q) => q.t === 'tf' && !q.ctx && !AU.quranOf(q.q));
       if (Math.random() < 0.55 && bank.length) { const q = U.pick(bank); text = q.q; truth = q.a; }
       else { const a = 1 + Math.floor(Math.random() * (lv * 6)), b = 1 + Math.floor(Math.random() * (lv * 5)); truth = Math.random() < 0.5; const c = truth ? a + b : a + b + (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 2)); text = a + ' + ' + b + ' = ' + c; }
       const isMath = /^\d/.test(text);
