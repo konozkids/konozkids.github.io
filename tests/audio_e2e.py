@@ -90,7 +90,7 @@ with sync_playwright() as p:
     y_auto = [x['t'] for x in pg.evaluate("window.__utt")]
     ok(len(h_auto) == 0 and len(y_auto) >= 3, f'إعدادات كل طفل محترمة: حلا {len(h_auto)} جملة تلقائية، يوسف {len(y_auto)}')
     rates = set(round(x['rate'], 2) for x in pg.evaluate("window.__utt") if x['pitch'] < 1.2)
-    ok(rates == {0.78}, 'سرعة القراءة الخاصة بيوسف مطبقة ' + str(rates))
+    ok(rates == {0.85}, 'سرعة القراءة الخاصة بيوسف مطبقة ' + str(rates))
     # 7) بعد الإجابة: سراج يقول نفس العبارة المكتوبة، بلا تكرار غير مطلوب
     pg.evaluate("K.app.go('session',{kind:'review', ids:['deen-02-1','deen-02-2']})"); wait_quiet(pg)
     pg.evaluate("window.__utt=[]"); pg.evaluate("document.querySelector('.q-card .opt').click()"); pg.wait_for_timeout(900); wait_quiet(pg)

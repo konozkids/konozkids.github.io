@@ -95,5 +95,6 @@ jobs:
         run: |
           echo 'النشر يتم عبر سير عمل deploy'
           git config user.name "konoz-bot"; git config user.email "konoz-bot@users.noreply.github.com"
+          sudo apt-get install -y -q rubberband-cli librubberband2 >/dev/null 2>&1 || true; python3 tools/tts/post.py src/audio || echo 'تعذّرت المعالجة النهائية'
           git add -A src/audio
           if git diff --cached --quiet; then echo "لا تغييرات"; else git commit -q -m "konoz: verified narration (Whisper-checked)"; for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 6; done; fi

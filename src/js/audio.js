@@ -149,11 +149,13 @@
   function stopCurrent() {
     clearTimeout(watchdog); clearTimeout(gapT);
     if (hasTTS) { try { speechSynthesis.cancel(); } catch (e) {} }
-    if (clipEl) { try { clipEl.pause(); clipEl.src = ''; } catch (e) {} clipEl = null; }
+    if (clipEl) { const c = clipEl; clipEl = null; // نفصل المعالجات أولًا: تفريغ المصدر يطلق onerror، وكان يشغّل صوت الجهاز بنفس الجملة (صوت ثانٍ)
+      try { c.onended = c.onerror = null; c.pause(); c.removeAttribute('src'); c.load(); } catch (e) {} }
   }
   /* يوقف أي صوت للراوي فورًا (عند الانتقال، أو عند بدء طابور جديد) */
   AU.stop = function () {
     token++; stopCurrent();
+    if (AU._ext) { const f = AU._ext; AU._ext = null; try { f(); } catch (e) {} } // أي تلاوة تعمل خارج الطابور (ركن القرآن) تتوقف أيضًا: صوت واحد فقط في كل لحظة
     if (curItems) curItems.forEach(clearHighlight);
     curItems = null; curIdx = 0; paused = false; AU.speaking = false; duck(false); emit();
   };
@@ -194,7 +196,7 @@
     let finished = false;
     const fin = () => { if (finished) return; finished = true; clearTimeout(watchdog); if (!paused) done(); };
     const text = AU.clean(it.text);
-    const rate = Math.max(0.6, Math.min(1.2, vol('rate', 0.85) || 0.85));
+    const rate = Math.max(0.7, Math.min(1.3, vol('rate', 1) || 1));
     if (!/[\u0621-\u064A0-9]/.test(it.text || '')) { watchdog = setTimeout(fin, 150); return; } // نقاط أو رموز فقط: لا شيء يُقرأ
     const qr = AU.quranOf(it.text);
     if (qr) { // تلاوة بشرية فقط، أو صمت — لا صوت جهاز ولا صوت مولّد للقرآن
@@ -203,9 +205,9 @@
       let i = 0;
       const nextAyah = () => {
         if (i >= files.length) { clipEl = null; fin(); return; }
-        clipEl = new Audio(AU.base + files[i++]); clipEl.volume = vol('voiceVol', 1);
-        clipEl.onended = () => { if (!finished) setTimeout(nextAyah, 400); }; clipEl.onerror = () => { clipEl = null; fin(); };
-        clipEl.play().catch(() => { clipEl = null; fin(); });
+        const c = clipEl = new Audio(AU.base + files[i++]); c.volume = vol('voiceVol', 1);
+        c.onended = () => { if (clipEl === c && !finished) setTimeout(nextAyah, 400); }; c.onerror = () => { if (clipEl === c) { clipEl = null; fin(); } };
+        c.play().catch(() => { if (clipEl === c) { clipEl = null; fin(); } });
       };
       nextAyah(); return;
     }
@@ -214,9 +216,12 @@
     const file = AU.manifest[key];
     if (!file && AU.hasRecorded() && S().deviceFallback === false) { watchdog = setTimeout(fin, 150); return; } // «الأصوات المسجّلة فقط»
     if (file) { // ملف مسجّل مسبقًا: أعلى جودة، ويعمل دون إنترنت بعد تحميله
-      clipEl = new Audio(AU.base + file); clipEl.volume = vol('voiceVol', 1); clipEl.playbackRate = rate; // التسجيلات سريعة أصلًا: 1 = سرعتها الأصلية clipEl.preservesPitch = true;
-      clipEl.onended = fin; clipEl.onerror = () => { clipEl = null; tts(text, it, rate, fin); };
-      clipEl.play().catch(() => { clipEl = null; tts(text, it, rate, fin); });
+      // التسجيلات مُبطّأة مسبقًا بجودة عالية؛ السرعة 1 تشغّلها كما هي بلا تمطيط لحظي (التمطيط يسبب تشويشًا ونتعات)
+      const c = clipEl = new Audio(AU.base + file); c.volume = vol('voiceVol', 1); c.preservesPitch = true;
+      if (Math.abs(rate - 1) > 0.02) c.playbackRate = rate;
+      let fell = false; const fallback = () => { if (clipEl !== c || fell) return; fell = true; clipEl = null; if (my === token) tts(text, it, rate, fin); };
+      c.onended = () => { if (clipEl === c) { clipEl = null; fin(); } }; c.onerror = fallback;
+      c.play().catch((e) => { if (e && e.name === 'AbortError') return; fallback(); });
       return;
     }
     tts(text, it, rate, fin);
@@ -225,7 +230,7 @@
     if (!hasTTS) { watchdog = setTimeout(fin, 400); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ar-SA'; const v = AU.pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
-    u.rate = rate * (it.voice === 'siraj' ? 1.02 : 1); u.pitch = it.voice === 'siraj' ? 1.25 : 1.05; u.volume = vol('voiceVol', 1);
+    u.rate = rate * 0.85 * (it.voice === 'siraj' ? 1.02 : 1); u.pitch = it.voice === 'siraj' ? 1.25 : 1.05; u.volume = vol('voiceVol', 1);
     u.onend = fin; u.onerror = (e) => { if (e && e.error === 'interrupted') return; fin(); };
     // حارس: بعض المتصفحات (Safari) لا تطلق onend أحيانًا
     watchdog = setTimeout(fin, 2500 + (text.length * 110) / rate);

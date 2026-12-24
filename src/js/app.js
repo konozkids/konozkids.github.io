@@ -147,7 +147,7 @@
     $$('[data-qa]', el).forEach((b) => b.onclick = () => {
       K.audio.stop(); if (A._qa) A._qa.pause();
       const rep = +b.dataset.qa; let i = 0, n = 0;
-      const a = (A._qa = new Audio());
+      const a = (A._qa = new Audio()); K.audio._ext = () => { a.pause(); if (A._qa === a) A._qa = null; };
       const play = () => { a.src = files[i]; a.play().catch(() => U.toast('تعذّر تشغيل التلاوة')); };
       a.onended = () => { if (A._qa !== a) return; if (++n < rep) return setTimeout(play, 900); n = 0; if (++i < files.length) setTimeout(play, 500); };
       play();
@@ -470,7 +470,7 @@
     });
     const wait = (ms, my) => new Promise((r) => setTimeout(() => r(my === token), ms));
     async function run(from) {
-      K.audio.stop(); stop(); const my = ++token; st.playing = true; $('#qp', el).textContent = '⏸️ إيقاف';
+      K.audio.stop(); stop(); const my = ++token; st.playing = true; K.audio._ext = stop; $('#qp', el).textContent = '⏸️ إيقاف';
       if (from === 1 && x.n !== 1 && x.n !== 9 && files['001001']) { // البسملة بصوت الشيخ قبل السورة
         mark(0); const b0 = new Audio(K.audio.base + files['001001']); audio = b0; b0.volume = (A.settings().voiceVol == null ? 1 : A.settings().voiceVol);
         const ok0 = await new Promise((res) => { b0.onended = () => res(true); b0.onerror = () => res(true); b0.play().catch(() => res(false)); });
@@ -910,7 +910,7 @@
       const slk = (k, label, min, max, step, l1, l2) => '<label class="slider"><b>' + label + '</b><span class="sl-row"><small>' + l1 + '</small><input type="range" data-r="' + k + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + s[k] + '"><small>' + l2 + '</small></span></label>';
       el.innerHTML = '<div class="pane">' + backBtn() + '<h2>⚙️ الإعدادات — ' + h(p.name) + '</h2>' +
         '<h3 class="h">🔊 الصوت</h3><div class="card">' + tgk('tts', '🗣️ صوت الراوي وسراج', 'قراءة الأسئلة والدروس والقصص') + tgk('autoRead', '📢 القراءة التلقائية', 'يقرأ السؤال والخيارات تلقائيًا') +
-        slk('rate', '🐢 سرعة القراءة 🐇', 0.6, 1.2, 0.05, 'أبطأ', 'أسرع') + slk('voiceVol', '🎙️ مستوى صوت الراوي', 0, 1, 0.05, '🔈', '🔊') +
+        slk('rate', '🐢 سرعة القراءة 🐇', 0.7, 1.3, 0.05, 'أبطأ', 'أسرع') + slk('voiceVol', '🎙️ مستوى صوت الراوي', 0, 1, 0.05, '🔈', '🔊') +
         tgk('sound', '🎵 المؤثرات الصوتية') + slk('sfxVol', '🎵 مستوى المؤثرات', 0, 1, 0.05, '🔈', '🔊') + '</div>' +
         '<div class="card">' + tgk('motion', '✨ الحركات والاحتفالات') + tgk('timer', '⏱️ المؤقت في المسابقات', 'متوقف افتراضيًا') + '</div>' +
         '<button class="btn ghost wide" id="pc">🔐 ركن الوالدين (النسخ الاحتياطي، الملف، الأصوات)</button></div>';
@@ -926,7 +926,7 @@
     el.innerHTML = '<div class="pane">' + backBtn() + '<h2>🔐 ركن الوالدين — ' + h(p.name) + '</h2><p class="muted small">إعدادات الصوت هنا خاصة بـ ' + h(p.name) + '؛ النسخ الاحتياطي يشمل جميع الأطفال.</p>' +
       '<h3 class="h">🔊 الصوت</h3><div class="card">' +
       tg('tts', '🗣️ صوت الراوي وسراج', 'قراءة الأسئلة والدروس والقصص') + tg('autoRead', '📢 القراءة التلقائية', 'يقرأ السؤال والخيارات تلقائيًا — مهم لمن لا يجيد القراءة') +
-      sl('rate', '🐢 سرعة القراءة 🐇', 0.6, 1.2, 0.05, 'أبطأ', 'أسرع') + sl('voiceVol', '🎙️ مستوى صوت الراوي', 0, 1, 0.05, '🔈', '🔊') +
+      sl('rate', '🐢 سرعة القراءة 🐇', 0.7, 1.3, 0.05, 'أبطأ', 'أسرع') + sl('voiceVol', '🎙️ مستوى صوت الراوي', 0, 1, 0.05, '🔈', '🔊') +
       tg('sound', '🎵 المؤثرات الصوتية') + sl('sfxVol', '🎵 مستوى المؤثرات', 0, 1, 0.05, '🔈', '🔊') +
       '<label class="slider"><b>🎧 صوت الراوي على هذا الجهاز</b><select class="input" id="vc"><option value="">تلقائي (الأفضل المتاح' + (auto ? ': ' + h(auto.name) : '') + ')</option>' +
       voices.map((v) => '<option' + (s.voiceName === v.name ? ' selected' : '') + ' value="' + h(v.name) + '">' + h(v.name) + ' — ' + h(v.lang) + '</option>').join('') + '</select></label>' +
