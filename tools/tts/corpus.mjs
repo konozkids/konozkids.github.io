@@ -7,7 +7,7 @@ export function loadK() {
   const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
   vm.runInContext('var K = {}; globalThis.K = K;', ctx);
   const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|app|cloud|arena|firebase-config)\.js$/.test(f));
+  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|app|cloud|online|arena|firebase-config)\.js$/.test(f));
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), ctx, { filename: f });
   return ctx.K;
 }

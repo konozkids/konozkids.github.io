@@ -4,7 +4,7 @@ import vm from 'node:vm'; import fs from 'node:fs'; import path from 'node:path'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext('var K={};globalThis.K=K;', ctx);
 const html = fs.readFileSync(path.join(ROOT, 'src/index.html'), 'utf8');
-for (const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)) { if (/js\/(ui|engine|games|app|cloud|arena|audio|firebase-config)\.js$/.test(m[1])) continue; vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', m[1]), 'utf8'), ctx); }
+for (const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)) { if (/js\/(ui|engine|games|app|cloud|online|arena|audio|firebase-config)\.js$/.test(m[1])) continue; vm.runInContext(fs.readFileSync(path.join(ROOT, 'src', m[1]), 'utf8'), ctx); }
 const C = ctx.K.content; const qs = Object.values(C.qById); const issues = [];
 const S = (x) => typeof x === 'string' ? x.trim() : JSON.stringify(x);
 const ids = new Set();
