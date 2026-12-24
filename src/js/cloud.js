@@ -7,13 +7,16 @@
 (function () {
   'use strict';
   const K = window.K, CL = (K.cloud = { ready: false, user: null, inbox: null, unread: 0 });
-  const CFG = window.KONOZ_FIREBASE;
+  const EMU = window.__KONOZ_EMU__; // اختبار آلي على محاكي Firebase فقط
+  const CFG = EMU ? { apiKey: 'demo-key', authDomain: 'demo-konoz.firebaseapp.com', projectId: 'demo-konoz', appId: 'demo' } : window.KONOZ_FIREBASE;
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   const FAM = 'konoz_families', INBOX = 'konoz_inbox', BACKUP = 'konoz_backups';
   let auth = null, db = null, store = null, pushT = null, listeners = [];
   const load = (f) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = SDK + f; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const emit = () => listeners.forEach((fn) => { try { fn(CL); } catch (e) {} });
   CL.on = (fn) => listeners.push(fn);
+  CL.online = () => !!(store && store.state.meta.online === true); // المنافسة عبر الإنترنت (الترتيب العام واللعب من جوالين) — بموافقة ولي الأمر
+  CL.db = () => db;
   CL.enabled = () => !!(store && store.state.meta.consent === true && !store.state.meta.cloudOff); // لا شيء يُرسل قبل موافقة ولي الأمر
 
   function summary() {
@@ -86,7 +89,8 @@
     const uid = CL.user.uid;
     await Promise.all([db.collection(FAM).doc(uid).delete(), db.collection(INBOX).doc(uid).delete(),
       CL.user.isAnonymous ? Promise.resolve() : db.collection(BACKUP).doc(uid).delete()].map((p) => p.catch(() => {})));
-    store.state.meta.cloudOff = true; store.state.meta.consent = false;
+    if (K.online) await K.online.removeAll().catch(() => {});
+    store.state.meta.cloudOff = true; store.state.meta.consent = false; store.state.meta.online = false;
     try { await CL.user.delete(); } catch (e) { try { await auth.signOut(); } catch (x) {} }
     CL.user = null; CL.inbox = null; CL.unread = 0;
   };
@@ -96,19 +100,21 @@
 
   CL.start = function (st) {
     store = st;
-    if (!CL.enabled() || typeof fetch === 'undefined' || location.protocol === 'file:' || window.__KONOZ_TEST__) return;
+    const blocked = !EMU && (typeof fetch === 'undefined' || location.protocol === 'file:' || window.__KONOZ_TEST__);
     const boot = () => {
-      if (CL.ready || !navigator.onLine) return; CL.ready = 'loading';
+      if (blocked || !(CL.enabled() || CL.online()) || CL.ready || !navigator.onLine) return; CL.ready = 'loading';
       load('firebase-app-compat.js').then(() => Promise.all([load('firebase-auth-compat.js'), load('firebase-firestore-compat.js')])).then(() => {
-        firebase.initializeApp(CFG); auth = firebase.auth(); db = firebase.firestore(); CL.ready = true;
+        firebase.initializeApp(CFG); auth = firebase.auth(); db = firebase.firestore();
+        if (EMU) { auth.useEmulator('http://127.0.0.1:9099'); db.useEmulator('127.0.0.1', 8080); }
+        CL.ready = true;
         auth.onAuthStateChanged((u) => {
           if (!u) { auth.signInAnonymously().catch(() => {}); return; }
           const first = !CL.user || CL.user.uid !== u.uid; CL.user = u; emit();
-          if (first) { watchInbox(); CL.push(true); }
+          if (first) { if (CL.enabled()) { watchInbox(); CL.push(true); } if (K.online) K.online.pushAll(); }
         });
-        const prevSave = store.onSave; store.onSave = (json) => { if (prevSave) prevSave(json); CL.push(); };
+        const prevSave = store.onSave; store.onSave = (json) => { if (prevSave) prevSave(json); CL.push(); if (K.online) K.online.pushSoon(); };
       }).catch(() => { CL.ready = false; });
     };
-    setTimeout(boot, 2500); window.addEventListener('online', boot);
+    CL.boot = boot; if (blocked) return; setTimeout(boot, EMU ? 300 : 2500); window.addEventListener('online', boot);
   };
 })();

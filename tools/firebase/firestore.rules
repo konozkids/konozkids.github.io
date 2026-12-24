@@ -26,6 +26,54 @@ service cloud.firestore {
         && request.resource.data.items is list && request.resource.data.items.size() <= 100;
       allow delete: if konozAdmin() || (request.auth != null && request.auth.uid == uid);
     }
+    // ===== المنافسة (0.6.3): لوحة الأبطال — ألقاب مستعارة أرقامًا فقط، لا نص حر ولا أسماء =====
+    function konozRow(id) {
+      let d = request.resource.data;
+      return request.auth != null && id.matches(request.auth.uid + '_[A-Za-z0-9]{1,16}')
+        && d.keys().hasOnly(['a', 'b', 'n', 'v', 'lv', 'xp', 'at'])
+        && d.a is int && d.a >= 0 && d.a < 30 && d.b is int && d.b >= 0 && d.b < 30
+        && d.n is int && d.n >= 10 && d.n < 100 && d.v is int && d.v >= 0 && d.v < 30
+        && d.lv is int && d.lv >= 1 && d.lv <= 50 && d.xp is int && d.xp >= 0 && d.xp <= 10000000
+        && d.at == request.time
+        && (resource == null || (request.time > resource.data.at + duration.value(10, 's') && d.xp - resource.data.xp <= 5000));
+    }
+    match /konoz_board/{id} {
+      allow read: if request.auth != null;
+      allow create, update: if konozRow(id);
+      allow delete: if konozAdmin() || (request.auth != null && id.matches(request.auth.uid + '_.*'));
+    }
+    match /konoz_weeks/{wk}/rows/{id} {
+      allow read: if request.auth != null;
+      allow create, update: if wk.matches('w[0-9]{4}-[0-9]{2}-[0-9]{2}') && konozRow(id);
+      allow delete: if konozAdmin() || (request.auth != null && id.matches(request.auth.uid + '_.*'));
+    }
+    // اللعب من جوالين: غرفة برمز من 4 أرقام، لا تحوي إلا ألقابًا مستعارة ونقاط الجولات
+    function konozNick(n) {
+      return n is map && n.keys().hasOnly(['a', 'b', 'n', 'v']) && n.a is int && n.b is int && n.n is int && n.v is int;
+    }
+    match /konoz_rooms/{code} {
+      allow read: if request.auth != null && code.matches('[0-9]{4}');
+      allow create: if request.auth != null && code.matches('[0-9]{4}')
+        && request.resource.data.keys().hasOnly(['h', 'g', 'hn', 'gn', 'game', 'lv', 'seed', 'ver', 'st', 'sc', 'rw', 'at'])
+        && request.resource.data.h == request.auth.uid && request.resource.data.g == '' && request.resource.data.st == 'wait'
+        && konozNick(request.resource.data.hn) && request.resource.data.game in ['letter', 'spell', 'story', 'math', 'tf', 'odd']
+        && request.resource.data.at == request.time;
+      // غرفة قديمة (أكثر من ساعتين) يمكن لأي أحد أن يعيد استخدام رمزها
+      allow update: if request.auth != null && (
+        (resource.data.at < request.time - duration.value(2, 'h')
+          && request.resource.data.keys().hasOnly(['h', 'g', 'hn', 'gn', 'game', 'lv', 'seed', 'ver', 'st', 'sc', 'rw', 'at'])
+          && request.resource.data.h == request.auth.uid && request.resource.data.g == '' && request.resource.data.st == 'wait'
+          && konozNick(request.resource.data.hn) && request.resource.data.at == request.time)
+        // انضمام منافس واحد فقط
+        || (resource.data.g == '' && resource.data.st == 'wait' && resource.data.h != request.auth.uid
+          && request.resource.data.g == request.auth.uid && konozNick(request.resource.data.gn) && request.resource.data.st == 'play'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'st', 'lv']))
+        // اللعب: اللاعبان فقط، ولا يغيّران هوية الغرفة
+        || (request.auth.uid in [resource.data.h, resource.data.g]
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sc', 'rw', 'st'])
+          && request.resource.data.st in ['play', 'end', 'left']));
+      allow delete: if request.auth != null && (konozAdmin() || request.auth.uid in [resource.data.h, resource.data.g]);
+    }
     // أي مسار آخر مغلق تمامًا
     match /{document=**} {
       allow read, write: if false;

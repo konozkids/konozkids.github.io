@@ -50,6 +50,7 @@
         opts: Array.from({ length: n }, (_, i) => ({ html: '<span class="ar-odd">' + (i === at ? s[1] : s[0]) + '</span>', ok: i === at })), fixed: true };
     }
   };
+  R.gen = GEN; R.ROUNDS = ROUNDS; R.lvlOf = lvlOf;
   R.games = [
     { id: 'letter', e: '🔤', t: 'صيّاد الحروف', d: 'ما أول حرف في الكلمة؟' },
     { id: 'spell', e: '🧩', t: 'ركّب الكلمة', d: 'رتّب الحروف لتكتب الاسم' },
@@ -68,6 +69,7 @@
     return head + '<div class="ar-q">' + q.prompt + '</div>' + body;
   }
 
+  R.panelHTML = panelHTML;
   /* ---------- اللعبة ---------- */
   K.app._S.duel = function (el, prm) {
     const A = K.app, store = A.store, me = store.active(), game = R.games.find((g) => g.id === prm.g);
@@ -145,8 +147,9 @@
     el.innerHTML = '<div class="pane"><button class="btn back" id="bk">→ رجوع</button><h2>🏟️ ساحة التحدي</h2>' + U.say('العب وحدك وحطّم رقمك القياسي، أو تحدَّ أخاك أو أختك أو أحد والديك على الجهاز نفسه!') +
       '<div class="ar-list">' + R.games.map((g) => '<div class="card ar-game"><span class="ar-ge">' + g.e + '</span><div><b>' + h(g.t) + '</b><small>' + h(g.d) + '</small>' +
         (me.arena && me.arena[g.id] ? '<small class="muted"> · رقمك: ' + Math.floor(me.arena[g.id] / 100) + '/8</small>' : '') + '</div>' +
-        '<div class="ar-btns"><button class="btn small" data-solo="' + g.id + '">🧒 وحدي</button><button class="btn small primary" data-duel="' + g.id + '">⚔️ تحدٍّ</button></div></div>').join('') + '</div></div>';
+        '<div class="ar-btns"><button class="btn small" data-solo="' + g.id + '">🧒 وحدي</button><button class="btn small primary" data-duel="' + g.id + '">⚔️ تحدٍّ</button><button class="btn small ghost" data-net="' + g.id + '">📱 جوالين</button></div></div>').join('') + '</div></div>';
     $('#bk', el).onclick = () => A.back();
+    $$('[data-net]', el).forEach((b) => b.onclick = () => A.go('online', { g: b.dataset.net }));
     $$('[data-solo]', el).forEach((b) => b.onclick = () => A.go('duel', { g: b.dataset.solo, mode: 'solo' }));
     $$('[data-duel]', el).forEach((b) => b.onclick = () => pickRival(b.dataset.duel));
     function pickRival(g) {

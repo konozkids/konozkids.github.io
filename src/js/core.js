@@ -3,7 +3,7 @@
   const K = (root.K = root.K || {});
   const DAY = 86400000;
 
-  K.VERSION = '0.6.2';
+  K.VERSION = '0.6.3';
   K.config = {
     // قيم النقاط — مركزية وقابلة للتعديل
     points: {

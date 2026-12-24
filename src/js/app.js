@@ -83,7 +83,7 @@
   A.home = function (tab) { U.stopSpeak(); if (A._qa) { A._qa.pause(); A._qa = null; } clearTimeout(A._showT); hist = []; cur = { name: tab || 'home', params: {} }; render(); };
 
   const TABS = [['home', '🏠', 'الرئيسية'], ['learn', '📚', 'التعلم'], ['play', '🎮', 'اللعب'], ['rewards', '🏆', 'الجوائز'], ['me', '🙂', 'ملفي']];
-  const FULL = { duel: 1, voices: 1, welcome: 1, create: 1, diag: 1, lesson: 1, session: 1, game: 1, story: 1, branch: 1, who: 1 };
+  const FULL = { duel: 1, netduel: 1, voices: 1, welcome: 1, create: 1, diag: 1, lesson: 1, session: 1, game: 1, story: 1, branch: 1, who: 1 };
 
   function render() {
     const p = P();
@@ -102,7 +102,7 @@
     fn(view(), cur.params);
     const tb = $('[data-act=who]'); if (tb) tb.onclick = () => A.go('who');
   }
-  function tabOf(n) { return { arena: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
+  function tabOf(n) { return { arena: 'play', online: 'play', board: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
   function topBar(p) {
     const L = K.levelInfo(p.xp);
     return '<button class="who" data-act="who">' + U.avatarHTML(p, 40) + '<span><b>' + h(p.name) + '</b><small>' + h(L.title) + '</small></span></button>' +
@@ -741,7 +741,8 @@
     const tile = (go, e, t, sub) => '<button class="card tile" ' + go + '><span class="tile-e">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
     el.innerHTML = '<div class="pane"><h2>🎮 مدينة اللعب</h2>' +
       '<div class="grid two">' + tile(goAttr('session', { kind: 'daily' }), '🌞', 'تحدي اليوم', dcDone ? 'أنجزته اليوم ✓' : '5 أسئلة منوّعة') + tile(goAttr('session', { kind: 'qotd' }), '❓', 'سؤال اليوم') + '</div>' +
-      '<button class="card ar-entry" ' + goAttr('arena') + '><span>🏟️</span><span><b>ساحة التحدي</b><small>6 ألعاب جديدة · وحدك أو تحدٍّ بين لاعبَين</small></span><span class="go">←</span></button>' +
+      '<button class="card ar-entry" ' + goAttr('arena') + '><span>🏟️</span><span><b>ساحة التحدي</b><small>6 ألعاب · وحدك، أو تحدٍّ على جهاز واحد، أو من جوالين</small></span><span class="go">←</span></button>' +
+      '<button class="card ar-entry board-entry" ' + goAttr('board') + '><span>🏆</span><span><b>لوحة الأبطال</b><small>من الأول والثاني والثالث؟ ترتيب العائلة والترتيب العام</small></span><span class="go">←</span></button>' +
       '<h3 class="h">🧩 ألعاب الذكاء</h3><div class="grid two">' + tile(goAttr('game', { g: 'memory' }), '🃏', 'بطاقات الذاكرة') + tile(goAttr('game', { g: 'maze' }), '🌀', 'متاهة الكنز') +
       tile(goAttr('session', { kind: 'quiz', theme: 'pattern', label: '🔴 أكمل النمط' }), '🔴', 'أكمل النمط') + tile(goAttr('session', { kind: 'quiz', theme: 'math', label: '🔢 حساب سريع' }), '🔢', 'حساب سريع') + '</div>' +
       '<h3 class="h">🏆 المسابقات</h3><div class="grid two">' +
@@ -1023,6 +1024,7 @@
       (u && u.isAnonymous && !off ? '<p class="muted tiny">💡 اختياري: اربط حسابًا ليُحفظ تقدّم الأطفال على الإنترنت وتستعيده على أي هاتف.</p>' + (window.Capacitor ? '' : '<button class="btn ghost wide" id="lg">🔗 ربط بحساب Google</button>') + '<button class="btn ghost wide" id="le">📧 ربط بالإيميل</button><button class="btn ghost wide" id="li">🔑 لدي حساب — تسجيل الدخول</button>' : '') +
       (u && !u.isAnonymous ? '<button class="btn ghost wide" id="lo">↩️ تسجيل الخروج من الحساب (يبقى التقدّم على الجهاز)</button>' : '') +
       '<label class="toggle"><span><b>📤 مشاركة التقدّم مع إدارة كنوز</b><small>ملخّص فقط: الاسم الأول والعمر والنقاط ونسب التقدّم</small></span><input type="checkbox" id="cs"' + (off ? '' : ' checked') + '><i></i></label>' +
+      '<label class="toggle"><span><b>🌐 المنافسة عبر الإنترنت</b><small>لوحة الأبطال العامة واللعب من جوالين — بلقب مستعار ونجوم فقط، بلا اسم ولا عمر</small></span><input type="checkbox" id="onl"' + (store.state.meta.online === true ? ' checked' : '') + '><i></i></label>' +
       (u ? '<button class="btn ghost wide" id="del">🗑️ حذف بياناتنا من خادم كنوز</button>' : '') + '<p class="muted tiny"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>';
   }
   function afterLogin(r) {
@@ -1032,6 +1034,11 @@
   }
   function wireCloud(el) {
     const cl = K.cloud; const b = (id) => $('#' + id, el);
+    if (b('onl')) b('onl').onchange = (e) => {
+      if (e.target.checked) { store.state.meta.online = true; save(); if (cl && cl.boot) cl.boot(); U.toast('تم تفعيل المنافسة ✅'); }
+      else { const done = () => { store.list().forEach((x) => { if (x.board) x.board = { on: false }; }); store.state.meta.online = false; save(); U.toast('تم الإيقاف وحذف الألقاب من الترتيب العام'); A.go('settings', { parent: true }, true); };
+        if (K.online) K.online.removeAll().then(done, done); else done(); }
+    };
     if (b('cs')) b('cs').onchange = (e) => { saveConsent(e.target.checked); if (e.target.checked && cl) cl.push(true); U.toast(e.target.checked ? 'تم تفعيل المشاركة' : 'تم إيقاف المشاركة'); A.go('settings', { parent: true }, true); };
     if (b('del')) b('del').onclick = () => U.parentGate('سيُحذف ملخّص التقدّم والرسائل والنسخة الاحتياطية من خادم كنوز نهائيًا، ويتوقف الإرسال. التقدّم على هذا الجهاز لا يتأثر.', () =>
       cl.deleteAll().then(() => { save(); U.toast('تم حذف بياناتكم من الخادم ✅'); A.go('settings', { parent: true }, true); }).catch(() => U.toast('تعذّر الحذف، تحقق من الإنترنت')));

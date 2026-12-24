@@ -1,0 +1,27 @@
+name: online-test
+# اختبار المنافسة (لوحة الأبطال + اللعب من جوالين) وقواعد الأمان على محاكي Firebase — لا يلمس قاعدة البيانات الحقيقية
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/js/online.js', 'src/js/cloud.js', 'tools/firebase/**', 'tests/online_e2e.py']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: node tools/build.mjs
+      - run: cd tools/firebase/emu && npm i --no-audit --no-fund
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: تشغيل الاختبارات على المحاكي
+        run: |
+          (cd dist && python3 -m http.server 8125 >/dev/null 2>&1 &)
+          cd tools/firebase/emu
+          npx firebase emulators:exec --only firestore,auth --project demo-konoz "node rules.test.mjs && cd ../../.. && python3 tests/online_e2e.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: tests/shots/board.png, if-no-files-found: ignore }
