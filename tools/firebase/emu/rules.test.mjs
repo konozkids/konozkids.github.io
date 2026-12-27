@@ -22,19 +22,30 @@ await t('لا تحديث متكرر خلال 10 ثوانٍ', assertFails(A.doc('
 await t('لا يحذف صفّ غيره', assertFails(B.doc('konoz_board/alice_p1').delete()));
 await t('أسبوع بصيغة خاطئة', assertFails(A.doc('konoz_weeks/hack/rows/alice_p1').set(row())));
 await t('يحذف صفّه', assertSucceeds(A.doc('konoz_weeks/w2026-12-19/rows/alice_p1').delete()));
-// الغرف
-const room = { h: 'alice', g: '', hn: { a: 1, b: 2, n: 33, v: 4 }, gn: null, game: 'math', lv: 2, seed: 123, ver: '0.6.3', st: 'wait', sc: { h: 0, g: 0 }, rw: {}, at: TS() };
+// الغرف (2–4 لاعبين)
+const ent = (x) => Object.assign({ a: 1, b: 2, n: 33, v: 4, sc: 0, l: 2, hb: TS() }, x || {});
+const room = { host: 'alice', ps: { alice: ent() }, max: 3, game: 'math', lv: 2, seed: 123, ver: '0.7.0', st: 'wait', rw: {}, at: TS() };
 await t('إنشاء غرفة', assertSucceeds(A.doc('konoz_rooms/4821').set(room)));
-await t('لا يُنشئ غرفة باسم غيره', assertFails(B.doc('konoz_rooms/4822').set(Object.assign({}, room, { h: 'alice' }))));
+await t('لا يُنشئ غرفة باسم غيره', assertFails(B.doc('konoz_rooms/4822').set(Object.assign({}, room))));
 await t('رمز غير رقمي', assertFails(A.doc('konoz_rooms/abcd').set(room)));
-await t('لا يستولي على غرفة نشطة', assertFails(B.doc('konoz_rooms/4821').set(Object.assign({}, room, { h: 'bob' }))));
-await t('المنافس ينضم', assertSucceeds(B.doc('konoz_rooms/4821').update({ g: 'bob', gn: { a: 5, b: 6, n: 44, v: 7 }, st: 'play', lv: 1 })));
-await t('لاعب ثالث لا ينضم', assertFails(C.doc('konoz_rooms/4821').update({ g: 'carol', gn: { a: 5, b: 6, n: 44, v: 7 }, st: 'play' })));
-await t('لاعب ثالث لا يغيّر النقاط', assertFails(C.doc('konoz_rooms/4821').update({ 'sc.h': 5 })));
-await t('اللاعب يسجّل جولة', assertSucceeds(B.doc('konoz_rooms/4821').update({ 'rw.1': 'g', 'sc.g': 1 })));
+await t('حد أقصى غير مسموح (5)', assertFails(A.doc('konoz_rooms/4823').set(Object.assign({}, room, { max: 5 }))));
+await t('لا يستولي على غرفة نشطة', assertFails(B.doc('konoz_rooms/4821').set(Object.assign({}, room, { host: 'bob', ps: { bob: ent() } }))));
+await t('لاعب ثانٍ ينضم', assertSucceeds(B.doc('konoz_rooms/4821').update({ 'ps.bob': ent() })));
+await t('لا ينضم بنقاط جاهزة', assertFails(C.doc('konoz_rooms/4821').update({ 'ps.carol': ent({ sc: 5 }) })));
+await t('لاعب ثالث ينضم', assertSucceeds(C.doc('konoz_rooms/4821').update({ 'ps.carol': ent() })));
+await t('رابع يُرفض (الحد 3)', assertFails(db('dave').doc('konoz_rooms/4821').update({ 'ps.dave': ent() })));
+await t('غير صاحب الغرفة لا يبدأ', assertFails(B.doc('konoz_rooms/4821').update({ st: 'play' })));
+await t('صاحب الغرفة يبدأ', assertSucceeds(A.doc('konoz_rooms/4821').update({ st: 'play', lv: 1 })));
+await t('اللاعب يسجّل جولة ونقطة', assertSucceeds(B.doc('konoz_rooms/4821').update({ 'rw.1': 'bob', 'ps.bob.sc': 1 })));
+await t('لا يضيف نقطتين دفعة واحدة', assertFails(B.doc('konoz_rooms/4821').update({ 'rw.2': 'bob', 'ps.bob.sc': 3 })));
+await t('لا يغيّر نقاط غيره', assertFails(B.doc('konoz_rooms/4821').update({ 'ps.carol.sc': 1 })));
+await t('لا يعيد كتابة جولة منتهية', assertFails(C.doc('konoz_rooms/4821').update({ 'rw.1': 'carol' })));
+await t('أي لاعب يُنهي جولة معلّقة', assertSucceeds(C.doc('konoz_rooms/4821').update({ 'rw.2': 'x' })));
+await t('نبض الاتصال', assertSucceeds(C.doc('konoz_rooms/4821').update({ 'ps.carol.hb': TS() })));
+await t('الانسحاب', assertSucceeds(C.doc('konoz_rooms/4821').update({ 'ps.carol.left': true })));
 await t('لا يغيّر اللعبة أو البذرة', assertFails(A.doc('konoz_rooms/4821').update({ seed: 9 })));
-await t('لا يطرد المنافس', assertFails(A.doc('konoz_rooms/4821').update({ g: '' })));
-await t('لاعب ثالث لا يحذف', assertFails(C.doc('konoz_rooms/4821').delete()));
+await t('غريب لا يقرأ بلا تسجيل', assertFails(N.doc('konoz_rooms/4821').get()));
+await t('لاعب غير صاحب الغرفة لا يحذفها', assertFails(B.doc('konoz_rooms/4821').delete()));
 await t('صاحب الغرفة يحذفها', assertSucceeds(A.doc('konoz_rooms/4821').delete()));
 // القديم كما هو
 await t('مسار غير معروف مغلق', assertFails(A.doc('anything/x').set({ a: 1 })));

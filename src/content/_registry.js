@@ -10,11 +10,14 @@
   K.content = K.content || {
     sections: [
       { id: 'deen', title: 'ديني الجميل', world: 'مدينة المعرفة الإسلامية', icon: '🕌', color: '#16a34a', soft: '#dcfce7' },
+      { id: 'lugha', title: 'لغتي العربية', world: 'واحة الحروف', icon: '🔤', color: '#d97706', soft: '#fef3c7' },
+      { id: 'riyada', title: 'الرياضيات والحساب', world: 'مدينة الأرقام', icon: '🔢', color: '#2563eb', soft: '#dbeafe' },
       { id: 'thaqafa', title: 'ثقافتي العامة', world: 'جزيرة الثقافة', icon: '💡', color: '#f59e0b', soft: '#fef3c7' },
-      { id: 'alam', title: 'حول العالم', world: 'رحلة حول الأرض', icon: '🌍', color: '#0ea5e9', soft: '#e0f2fe' },
-      { id: 'ulum', title: 'العلوم والطبيعة', world: 'مختبر العلوم', icon: '🔬', color: '#8b5cf6', soft: '#ede9fe' },
+      { id: 'alam', title: 'حول العالم والجغرافيا', world: 'رحلة حول الأرض', icon: '🌍', color: '#0ea5e9', soft: '#e0f2fe' },
+      { id: 'ulum', title: 'العلوم والطبيعة وجسم الإنسان', world: 'مختبر العلوم', icon: '🔬', color: '#8b5cf6', soft: '#ede9fe' },
+      { id: 'tarikh', title: 'التاريخ والحضارات والمخترعون', world: 'متحف الزمن', icon: '🏛️', color: '#a16207', soft: '#fef9c3' },
+      { id: 'akhlaq', title: 'مهارات الحياة والأخلاق والسلامة', world: 'قرية الأخلاق', icon: '🤝', color: '#ec4899', soft: '#fce7f3' },
       { id: 'thaka', title: 'الذكاء والتفكير', world: 'مدينة الألغاز', icon: '🧩', color: '#ef4444', soft: '#fee2e2' },
-      { id: 'akhlaq', title: 'مهارات الحياة والأخلاق', world: 'قرية الأخلاق', icon: '🤝', color: '#ec4899', soft: '#fce7f3' },
       { id: 'qasas', title: 'عالم القصص', world: 'غابة القصص', icon: '📚', color: '#14b8a6', soft: '#ccfbf1' }
     ],
     lessons: [], byId: {}, qById: {}, branchStories: [], diag: [], data: {}

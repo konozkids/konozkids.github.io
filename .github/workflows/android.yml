@@ -18,7 +18,11 @@ jobs:
     timeout-minutes: 45
     env:
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-      APP_ID: io.github.konozkids.app
+      # فرع التطوير يبني «كنوز تجريبي» بمعرّف مختلف: يُثبَّت بجانب التطبيق الأصلي ولا يلمس بياناته
+      APP_ID: ${{ github.ref_name == 'main' && 'io.github.konozkids.app' || 'io.github.konozkids.preview' }}
+      APP_NAME: ${{ github.ref_name == 'main' && 'كنوز' || 'كنوز تجريبي' }}
+      BUILD_FLAGS: ${{ github.ref_name == 'main' && '' || '--preview' }}
+      REL_KIND: ${{ github.ref_name == 'main' && 'latest' || 'preview' }}
     steps:
       - uses: actions/checkout@v4
       - name: التحقق من كلمة سر التوقيع
@@ -31,7 +35,7 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       # Android SDK مثبّت مسبقًا على خوادم ubuntu-latest (ANDROID_HOME)
       - name: بناء نسخة الويب
-        run: node tools/audit/content-check.mjs && node tools/build.mjs
+        run: node tools/content/validate.mjs && node tools/build.mjs $BUILD_FLAGS && rm -rf dist/audio/samples
       - name: مفتاح التوقيع (يُولَّد مرة واحدة ويُحفظ مشفّرًا)
         run: |
           mkdir -p tools/android
@@ -53,7 +57,7 @@ jobs:
           npm i -s @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 >/dev/null
           cp -r "$GITHUB_WORKSPACE/dist" www && rm -f www/admin.html   # لوحة الإدارة لا تُضمَّن في تطبيق الأطفال
           cat > capacitor.config.json <<JSON
-          { "appId": "$APP_ID", "appName": "كنوز", "webDir": "www",
+          { "appId": "$APP_ID", "appName": "$APP_NAME", "webDir": "www",
             "android": { "allowMixedContent": false, "backgroundColor": "#fff8ec" },
             "server": { "androidScheme": "https" } }
           JSON
@@ -83,7 +87,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v$VER-${{ github.run_number }}"
-          gh release create "$TAG" "/tmp/konoz-$VER.apk" "/tmp/konoz-$VER.aab" --title "كنوز $VER (Android)" \
-            --notes "ملف التثبيت: konoz-$VER.apk — افتحه على الهاتف واسمح بالتثبيت. ملف AAB مخصص لـ Google Play." --latest
+          if [ "$REL_KIND" = latest ]; then
+            TAG="android-v$VER-${{ github.run_number }}"
+            gh release create "$TAG" "/tmp/konoz-$VER.apk" "/tmp/konoz-$VER.aab" --title "كنوز $VER (Android)" \
+              --notes "ملف التثبيت: konoz-$VER.apk — افتحه على الهاتف واسمح بالتثبيت. ملف AAB مخصص لـ Google Play." --latest
+          else
+            TAG="preview-v$VER-${{ github.run_number }}"; cp "/tmp/konoz-$VER.apk" "/tmp/konoz-preview-$VER.apk"
+            gh release create "$TAG" "/tmp/konoz-preview-$VER.apk" --target "${{ github.sha }}" --title "كنوز تجريبي $VER (معاينة)" \
+              --notes "نسخة معاينة للاختبار فقط: تُثبَّت بجانب كنوز الأصلي باسم «كنوز تجريبي» ولا تلمس بياناته." --prerelease
+            VER="preview-$VER"
+          fi
           echo "رابط التنزيل: https://github.com/${{ github.repository }}/releases/download/$TAG/konoz-$VER.apk"

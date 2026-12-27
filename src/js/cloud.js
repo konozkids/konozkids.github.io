@@ -17,7 +17,8 @@
   CL.on = (fn) => listeners.push(fn);
   CL.online = () => !!(store && store.state.meta.online === true); // المنافسة عبر الإنترنت (الترتيب العام واللعب من جوالين) — بموافقة ولي الأمر
   CL.db = () => db;
-  CL.enabled = () => !!(store && store.state.meta.consent === true && !store.state.meta.cloudOff); // لا شيء يُرسل قبل موافقة ولي الأمر
+  CL.preview = !!window.KONOZ_PREVIEW;
+  CL.enabled = () => !CL.preview && !!(store && store.state.meta.consent === true && !store.state.meta.cloudOff); // لا شيء يُرسل قبل موافقة ولي الأمر
 
   function summary() {
     const st = store.state, H = K.app.helpers;

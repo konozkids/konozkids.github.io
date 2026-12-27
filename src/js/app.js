@@ -8,7 +8,7 @@
   const store = K.createStore(storage);
   /* نسخة مرآتية في IndexedDB: إن مُسح localStorage (مثل تنظيف المتصفح) نستعيد التقدم منها تلقائيًا */
   const IDB = {
-    open() { return new Promise((res, rej) => { try { const r = indexedDB.open('konoz', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+    open() { return new Promise((res, rej) => { try { const r = indexedDB.open(window.KONOZ_PREVIEW ? 'konoz-preview' : 'konoz', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
     put(json) { clearTimeout(IDB._t); IDB._t = setTimeout(() => { IDB.open().then((db) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(json, 'state'); }).catch(() => {}); }, 400); },
     get() { return IDB.open().then((db) => new Promise((res) => { const r = db.transaction('kv').objectStore('kv').get('state'); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); })).catch(() => null); }
   };

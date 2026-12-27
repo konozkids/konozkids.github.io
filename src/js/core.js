@@ -3,7 +3,7 @@
   const K = (root.K = root.K || {});
   const DAY = 86400000;
 
-  K.VERSION = '0.6.3';
+  K.VERSION = '0.7.0';
   K.config = {
     // قيم النقاط — مركزية وقابلة للتعديل
     points: {
@@ -74,7 +74,7 @@
   };
 
   K.createStore = function (storage, clock) {
-    const KEY = 'konoz.v1';
+    const KEY = (typeof window !== 'undefined' && window.KONOZ_PREVIEW) ? 'konoz.preview.v1' : 'konoz.v1'; // نسخة المعاينة لا تلمس بيانات الأطفال الحقيقية
     clock = clock || (() => Date.now());
     let state;
     try { state = JSON.parse(storage.getItem(KEY)); } catch (e) { state = null; }

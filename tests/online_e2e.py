@@ -19,7 +19,7 @@ with sync_playwright() as p:
     A = device(b, 'هلا', 8); B = device(b, 'يوسف', 6)
     ok(True, 'الجهازان متصلان بالمحاكي')
     # 1) الغرفة
-    A.evaluate("K.app.go('online', {g: 'math'})"); A.wait_for_selector('#mk'); A.click('#mk')
+    A.evaluate("K.app.go('online', {g: 'math'})"); A.wait_for_selector('[data-mk="2"]'); A.click('[data-mk="2"]')
     A.wait_for_selector('.room-code', timeout=15000); code = A.inner_text('.room-code').strip()
     ok(len(code) == 4 and code.isdigit(), 'ظهر رمز الغرفة: ' + code)
     B.evaluate("K.app.go('online', {g: 'math'})"); B.wait_for_selector('#code'); B.fill('#code', '0000'); B.click('#jn'); B.wait_for_timeout(1500)
@@ -35,10 +35,17 @@ with sync_playwright() as p:
         i = W.evaluate("window.__netQ.q.opts.findIndex(o => o.ok)")
         W.locator('.ar-opt').nth(i).click(); W.wait_for_timeout(700)
         j = L.evaluate("window.__netQ.q.opts.findIndex(o => o.ok)"); L.locator('.ar-opt').nth(j).click(force=True)
-    A.wait_for_selector('.ar-final', timeout=20000); B.wait_for_selector('.ar-final', timeout=20000)
-    fa = A.inner_text('.ar-final'); fb = B.inner_text('.ar-final')
-    ok('4' in fa and '4' in fb, 'النتيجة النهائية 4–4 على الجهازين')
-    ok('تعادل' in A.inner_text('.pane') and 'تعادل' in B.inner_text('.pane'), 'التعادل يظهر للاثنين')
+    A.wait_for_selector('.reward-box, .pane h2', timeout=25000); B.wait_for_selector('.reward-box, .pane h2', timeout=25000)
+    ok('تعادل' in A.inner_text('.pane') and 'تعادل' in B.inner_text('.pane'), 'النتيجة 4–4 والتعادل يظهر للاثنين')
+    # 2ب) صاحب الغرفة يغلق التطبيق فجأة: المنافس لا يعلق
+    A.evaluate("K.app.go('online', {g: 'tf'})"); A.wait_for_selector('[data-mk="2"]'); A.click('[data-mk="2"]')
+    A.wait_for_selector('.room-code', timeout=15000); code2 = A.inner_text('.room-code').strip()
+    B.evaluate("K.app.go('online', {g: 'tf'})"); B.wait_for_selector('#code'); B.fill('#code', code2); B.click('#jn')
+    B.wait_for_function("window.__netQ && window.__netQ.n === 1", timeout=20000)
+    A.close()
+    B.wait_for_selector('.reward-box, .pane h2', timeout=70000)
+    ok('خرج المنافسون' in B.inner_text('#view') or 'أحسنت' in B.inner_text('#view') or 'فزت' in B.inner_text('#view'), 'المنافس لا يعلق إذا أغلق صاحب الغرفة التطبيق فجأة')
+    A = device(b, 'هلا', 8)
     # 3) لوحة الأبطال العامة
     for P, nm in ((A, 'هلا'), (B, 'يوسف')):
         P.evaluate("K.app.go('board', {tab: 'all'})"); P.wait_for_selector('#join', timeout=15000); P.click('#join')

@@ -35,7 +35,7 @@
   let pushT = null;
   const rowId = (p) => CL().user.uid + '_' + String(p.id).replace(/[^a-zA-Z0-9]/g, '').slice(0, 16);
   O.pushAll = function () {
-    if (!ready()) return;
+    if (!ready() || window.KONOZ_PREVIEW) return; // المعاينة لا تنشر في الترتيب العام
     const now = Date.now(), wk = K.weekKey(now);
     K.app.store.list().filter((p) => p.board && p.board.on).forEach((p) => {
       const n = p.board.nick, base = { a: n.a, b: n.b, n: n.n, v: n.v, lv: Math.min(50, K.levelInfo(p.xp || 0).n || 1), at: FV().serverTimestamp() };
@@ -142,80 +142,132 @@
     }).catch(() => { if (el.isConnected) $('#lb', el).innerHTML = '<p class="muted center">تعذّر تحميل الترتيب. حاول لاحقًا.</p>'; });
   };
 
-  /* ---------- اللعب من جوالين: غرفة برمز من 4 أرقام ---------- */
+  /* ---------- اللعب من جوالين أو أكثر: غرفة خاصة برمز من 4 أرقام (2–4 لاعبين) ----------
+     - نبض اتصال كل 5 ثوانٍ؛ اللاعب الذي يتأخر نبضه 15 ثانية عن الأحدث يُعدّ منقطعًا.
+     - أي لاعب متصل يُنهي الجولة بعد 25 ثانية إن لم يُجب أحد (المعاملة تمنع التكرار)، فلا يعلق أحد إذا خرج صاحب الغرفة.
+     - إن بقي لاعب واحد متصل 20 ثانية تنتهي المباراة بالنتيجة الحالية.
+     - الخروج المؤقت: يمكن العودة للتحدي نفسه خلال اللعب من الشاشة نفسها. */
   const VER = () => K.VERSION;
+  const HB_MS = 5000, LOST_MS = 15000, ALONE_MS = 20000, ROUND_MS = 25000, STALE_H = 2;
   const meNick = (p) => (p.board && p.board.nick) || p.netNick || (p.netNick = newNick());
+  const nickOf = (n) => ({ a: n.a, b: n.b, n: n.n, v: n.v });
+  const LAST = 'konoz.netroom';
+  const saveLast = (code, g) => { try { localStorage.setItem(LAST, JSON.stringify({ code: code, g: g, at: Date.now() })); } catch (e) {} };
+  const readLast = () => { try { const x = JSON.parse(localStorage.getItem(LAST) || 'null'); return x && Date.now() - x.at < 3600e3 ? x : null; } catch (e) { return null; } };
+  const clearLast = () => { try { localStorage.removeItem(LAST); } catch (e) {} };
+  // تنظيف الغرف المنتهية وصفوف الأسابيع القديمة (لا توجد دوال خادم في الخطة المجانية، فيتولاها التطبيق بحذر)
+  O.cleanup = function () {
+    if (!ready() || O._cleaned) return; O._cleaned = true;
+    const old = firebase.firestore.Timestamp.fromMillis(Date.now() - STALE_H * 3600e3);
+    db().collection(ROOMS).where('at', '<', old).limit(10).get().then((qs) => qs.forEach((d) => d.ref.delete().catch(() => {}))).catch(() => {});
+    for (let w = 3; w <= 6; w++) {
+      const wk = K.weekKey(Date.now() - w * 7 * 864e5);
+      db().collection(WEEKS).doc(wk).collection('rows').limit(20).get().then((qs) => qs.forEach((d) => d.ref.delete().catch(() => {}))).catch(() => {});
+    }
+  };
+
   K.app._S.online = function (el, prm) {
     const A = K.app, store = A.store, me = store.active();
     const game = K.arena.games.find((g) => g.id === prm.g) || K.arena.games[0];
     if (needOnline(el, '📱📱 تحدٍّ من جوالين', () => A.go('online', prm, true))) return;
+    O.cleanup();
     const nk = meNick(me); store.save();
+    const last = readLast();
     el.innerHTML = '<div class="pane center"><button class="btn back" id="bk">→ رجوع</button><h2>📱📱 تحدٍّ من جوالين</h2><p class="tag">' + game.e + ' ' + h(game.t) + '</p>' +
-      '<p class="muted small">تظهر لمنافسك باسم: <b>' + O.av(nk) + ' ' + h(O.nick(nk)) + '</b></p>' +
-      '<div class="card"><h3>1️⃣ أنشئ غرفة</h3><p class="small">تحصل على رمز من 4 أرقام، وتعطيه لمنافسك.</p><button class="btn primary wide" id="mk">🔑 أنشئ رمزًا</button></div>' +
+      '<p class="muted small">تظهر لمنافسيك باسم: <b>' + O.av(nk) + ' ' + h(O.nick(nk)) + '</b></p>' +
+      (last ? '<button class="btn primary wide" id="back2">🔄 العودة إلى التحدي ' + h(last.code) + '</button>' : '') +
+      '<div class="card"><h3>1️⃣ أنشئ غرفة</h3><p class="small">كم لاعبًا سيلعب؟ ثم أعطِ الرمز لأصدقائك أو إخوتك.</p><div class="row seg-n">' +
+      [2, 3, 4].map((n) => '<button class="btn ' + (n === 2 ? 'primary' : 'ghost') + '" data-mk="' + n + '">' + n + ' لاعبين</button>').join('') + '</div></div>' +
       '<div class="card"><h3>2️⃣ أو انضم برمز</h3><input id="code" class="code-in" inputmode="numeric" maxlength="4" placeholder="• • • •" dir="ltr" autocomplete="off"><button class="btn wide" id="jn">🚪 انضم</button></div></div>';
     $('#bk', el).onclick = () => A.back();
-    $('#mk', el).onclick = () => create(0);
+    const b2 = $('#back2', el); if (b2) b2.onclick = () => A.go('netduel', { code: last.code, g: last.g }, true);
+    $$('[data-mk]', el).forEach((b) => b.onclick = () => create(+b.dataset.mk, 0));
     const inp = $('#code', el); inp.oninput = () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 4); };
     $('#jn', el).onclick = () => join(inp.value);
-    const lv = K.arena.lvlOf(me.age);
-    function create(tries) {
-      const code = String(1000 + rnd(9000)), ref = db().collection(ROOMS).doc(code), uid = CL().user.uid;
+    const lv = K.arena.lvlOf(me.age), uid = () => CL().user.uid;
+    const entry = () => Object.assign(nickOf(nk), { sc: 0, l: lv, hb: FV().serverTimestamp() });
+    function create(max, tries) {
+      const code = String(1000 + rnd(9000)), ref = db().collection(ROOMS).doc(code);
       db().runTransaction(async (tx) => {
         const d = await tx.get(ref);
-        if (d.exists) { const at = d.data().at; if (at && Date.now() - at.toMillis() < 2 * 3600e3) throw new Error('busy'); }
-        tx.set(ref, { h: uid, g: '', hn: { a: nk.a, b: nk.b, n: nk.n, v: nk.v }, gn: null, game: game.id, lv: lv, seed: rnd(1e9), ver: VER(), st: 'wait', sc: { h: 0, g: 0 }, rw: {}, at: FV().serverTimestamp() });
-      }).then(() => A.go('netduel', { code: code, role: 'h', g: game.id }, true))
-        .catch((e) => { if (e && e.message === 'busy' && tries < 6) return create(tries + 1); U.toast('تعذّر إنشاء الغرفة، حاول مجددًا'); });
+        if (d.exists) { const at = d.data().at; if (at && Date.now() - at.toMillis() < STALE_H * 3600e3) throw new Error('busy'); }
+        tx.set(ref, { host: uid(), ps: { [uid()]: entry() }, max: max, game: game.id, lv: lv, seed: rnd(1e9), ver: VER(), st: 'wait', rw: {}, at: FV().serverTimestamp() });
+      }).then(() => { saveLast(code, game.id); A.go('netduel', { code: code, g: game.id }, true); })
+        .catch((e) => { if (e && e.message === 'busy' && tries < 6) return create(max, tries + 1); U.toast('تعذّر إنشاء الغرفة، حاول مجددًا'); });
     }
     function join(code) {
       if (!/^\d{4}$/.test(code)) return U.toast('اكتب الرمز المكوّن من 4 أرقام');
-      const ref = db().collection(ROOMS).doc(code), uid = CL().user.uid;
+      const ref = db().collection(ROOMS).doc(code);
       db().runTransaction(async (tx) => {
         const d = await tx.get(ref); if (!d.exists) throw new Error('none');
-        const r = d.data(); if (r.h === uid) throw new Error('self'); if (r.g && r.g !== uid) throw new Error('full'); if (r.st !== 'wait') throw new Error('full');
+        const r = d.data(); if (r.ps && r.ps[uid()]) return r.game; // عاد إلى غرفته
+        if (r.st !== 'wait' || Object.keys(r.ps || {}).length >= (r.max || 2)) throw new Error('full');
         if (r.ver !== VER()) throw new Error('ver');
-        tx.update(ref, { g: uid, gn: { a: nk.a, b: nk.b, n: nk.n, v: nk.v }, st: 'play', lv: Math.min(r.lv, lv) });
+        tx.update(ref, { ['ps.' + uid()]: entry() });
         return r.game;
-      }).then((g) => A.go('netduel', { code: code, role: 'g', g: g }, true))
-        .catch((e) => U.toast({ none: 'لا توجد غرفة بهذا الرمز', full: 'هذه الغرفة ممتلئة أو بدأت', self: 'هذه غرفتك! أعطِ الرمز لمنافسك', ver: 'حدّثوا التطبيق على الجهازين لنفس الإصدار' }[e && e.message] || 'تعذّر الانضمام'));
+      }).then((g) => { saveLast(code, g); A.go('netduel', { code: code, g: g }, true); })
+        .catch((e) => U.toast({ none: 'لا توجد غرفة بهذا الرمز', full: 'هذه الغرفة ممتلئة أو بدأت', ver: 'حدّثوا التطبيق على كل الأجهزة لنفس الإصدار' }[e && e.message] || 'تعذّر الانضمام'));
     }
   };
 
-  // مولّد عشوائي ثابت: الجهازان يولّدان الجولة نفسها من البذرة نفسها
+  // مولّد عشوائي ثابت: كل الأجهزة تولّد الجولة نفسها من البذرة نفسها
   function seeded(seed, fn) {
     const orig = Math.random; let a = seed >>> 0;
     Math.random = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     try { return fn(); } finally { Math.random = orig; }
   }
+  O._seeded = seeded;
 
   K.app._S.netduel = function (el, prm) {
     const A = K.app, store = A.store, me = store.active();
-    const game = K.arena.games.find((g) => g.id === prm.g), R = K.arena.ROUNDS;
-    const ref = db().collection(ROOMS).doc(prm.code), mine = prm.role, other = mine === 'h' ? 'g' : 'h';
-    let room = null, round = 0, q = null, shown = 0, frozen = false, timer = null, unsub = null, over = false, claimed = false;
+    const game = K.arena.games.find((g) => g.id === prm.g) || K.arena.games[0], R = K.arena.ROUNDS;
+    const ref = db().collection(ROOMS).doc(prm.code), myId = CL().user.uid;
+    let room = null, round = 0, q = null, frozen = false, claimed = false, done = false, over = false;
+    let unsub = null, hbT = null, roundT = null, aloneSince = 0, roundAt = 0;
     el.innerHTML = '<div class="arena solo net"><div class="ar-bar"><button class="ar-x" id="ax">✖</button><b>' + game.e + ' ' + h(game.t) + '</b><span id="ar-r"></span><button class="ar-say" id="as">🔊</button></div>' +
-      '<div class="net-sc"><span id="s-me"></span><span id="s-op"></span></div><div class="ar-panel" data-p="0"></div></div>';
+      '<div class="net-sc" id="sc"></div><div class="ar-panel" data-p="0"></div></div>';
     const panel = $('.ar-panel', el);
-    const leave = () => { over = true; clearTimeout(timer); if (unsub) unsub(); AU.stop(); };
-    $('#ax', el).onclick = () => { if (!over) ref.update({ st: 'left' }).catch(() => {}); leave(); A.back(); };
+    const stopAll = () => { over = true; clearInterval(hbT); clearTimeout(roundT); if (unsub) unsub(); AU.stop(); };
+    const players = () => Object.entries(room.ps || {}).map(([id, p]) => Object.assign({ id: id }, p));
+    const hbMs = (p) => (p.hb && p.hb.toMillis ? p.hb.toMillis() : 0);
+    const active = () => { const ps = players().filter((p) => !p.left); const newest = Math.max(0, ...ps.map(hbMs)); return ps.filter((p) => newest - hbMs(p) < LOST_MS); };
+    const label = (p) => p ? O.av(p) + ' ' + O.nick(p) : '';
+    $('#ax', el).onclick = () => {
+      if (room && !over) {
+        if (room.st === 'wait' && room.host === myId) ref.delete().catch(() => {});
+        else if (room.st !== 'end') ref.update({ ['ps.' + myId + '.left']: true }).catch(() => {});
+      }
+      clearLast(); stopAll(); A.back();
+    };
     const speak = () => { if (q && A.settings().tts !== false) AU.play(q.say.map((s) => Object.assign({ pause: 250 }, s)), { force: true }); };
     $('#as', el).onclick = speak;
-    const label = (who) => { const n = room[who + 'n']; return n ? O.av(n) + ' ' + O.nick(n) : '⏳'; };
+    const beat = () => ref.update({ ['ps.' + myId + '.hb']: FV().serverTimestamp() }).catch(() => {});
     function scores() {
-      $('#s-me', el).innerHTML = 'أنت: <b>' + (room.sc[mine] || 0) + '</b>';
-      $('#s-op', el).innerHTML = h(label(other)) + ': <b>' + (room.sc[other] || 0) + '</b>';
+      const act = new Set(active().map((p) => p.id));
+      $('#sc', el).innerHTML = players().sort((a, b) => (b.sc || 0) - (a.sc || 0)).map((p) =>
+        '<span class="' + (p.id === myId ? 'me' : '') + (act.has(p.id) ? '' : ' gone') + '">' + h(p.id === myId ? 'أنت' : label(p)) + ': <b>' + (p.sc || 0) + '</b>' + (act.has(p.id) ? '' : ' 📴') + '</span>').join('');
     }
     function waitScreen() {
-      panel.innerHTML = '<div class="center"><p>أعطِ هذا الرمز لمنافسك ليكتبه في جواله:</p><div class="room-code" dir="ltr">' + h(prm.code) + '</div><p class="muted small">⏳ ننتظر انضمام المنافس…</p>' +
+      const ps = players(), isHost = room.host === myId;
+      panel.innerHTML = '<div class="center"><p>أعطِ هذا الرمز لمن سيلعب معك:</p><div class="room-code" dir="ltr">' + h(prm.code) + '</div>' +
+        '<p class="small">اللاعبون (' + ps.length + ' من ' + room.max + '):</p><div class="lb">' + ps.map((p) => '<div class="lb-row">' + h(label(p)) + (p.id === room.host ? ' 👑' : '') + '</div>').join('') + '</div>' +
+        (isHost ? (ps.length >= 2 ? '<button class="btn primary wide" id="go">▶️ ابدأ الآن</button>' : '<p class="muted small">⏳ ننتظر انضمام لاعب واحد على الأقل…</p>') : '<p class="muted small">⏳ ننتظر أن يبدأ صاحب الغرفة…</p>') +
         (navigator.share ? '<button class="btn small" id="sh">📤 أرسل الرمز</button>' : '') + '</div>';
       const sh = $('#sh', el); if (sh) sh.onclick = () => navigator.share({ text: 'تعال نلعب في كنوز! رمز الغرفة: ' + prm.code }).catch(() => {});
+      const go = $('#go', el); if (go) go.onclick = start;
+      if (isHost && ps.length >= room.max) start();
+    }
+    function start() {
+      if (room.st !== 'wait') return;
+      const lvMin = Math.min(...players().map((p) => p.l || 1));
+      ref.update({ st: 'play', lv: lvMin }).catch(() => {});
     }
     function startRound(n) {
-      round = n; claimed = false; frozen = false; shown = n;
+      round = n; claimed = false; done = false; frozen = false; roundAt = Date.now();
       q = seeded(room.seed + n * 7919, () => K.arena.gen[game.id](room.lv)); if (window.__KONOZ_EMU__) window.__netQ = { q: q, n: n };
       $('#ar-r', el).textContent = 'الجولة ' + n + ' من ' + R;
-      panel.innerHTML = K.arena.panelHTML(q, h(label(mine))); panel.classList.remove('win', 'lose', 'frozen'); $('.ar-pts', panel).textContent = room.sc[mine] || 0;
+      panel.innerHTML = K.arena.panelHTML(q, 'أنت'); panel.classList.remove('win', 'lose', 'frozen');
+      $('.ar-pts', panel).textContent = (room.ps[myId] || {}).sc || 0;
       if (q.kind === 'choice') $$('.ar-opt', panel).forEach((b) => b.onclick = () => answer(q.opts[+b.dataset.i].ok, b));
       else { const built = []; $$('.ar-tile', panel).forEach((b) => b.onclick = () => {
         if (frozen || claimed || b.disabled) return;
@@ -223,53 +275,66 @@
           $('.ar-built', panel).innerHTML = q.cards ? built.map((v) => '<span class="ar-chip">' + h(v) + '</span>').join('') : '<span class="ar-word">' + h(built.join('')) + '</span>';
           if (built.length === q.target.length) answer(true, null);
         } else answer(false, b); }); }
-      clearTimeout(timer);
-      if (mine === 'h') timer = setTimeout(() => claim('x'), 25000); // لا أحد أجاب: الجولة تنتهي
+      clearTimeout(roundT); roundT = setTimeout(() => claim('x'), ROUND_MS); // أي لاعب متصل ينهي الجولة المعلّقة
       if (A.settings().autoRead !== false || game.id === 'letter' || game.id === 'spell') setTimeout(speak, 250);
     }
     function claim(who) {
-      const rnd0 = round;
+      const r0 = round;
       return db().runTransaction(async (tx) => {
         const d = await tx.get(ref); if (!d.exists) return false; const r = d.data();
-        if (r.rw && r.rw[rnd0]) return false;
-        const up = { ['rw.' + rnd0]: who }; if (who !== 'x') up['sc.' + who] = (r.sc[who] || 0) + 1;
-        if (rnd0 >= R) up.st = 'end';
+        if (r.st !== 'play' || (r.rw && r.rw[r0])) return false;
+        const up = { ['rw.' + r0]: who }; if (who !== 'x') up['ps.' + myId + '.sc'] = ((r.ps[myId] || {}).sc || 0) + 1;
+        if (r0 >= R) up.st = 'end';
         tx.update(ref, up); return true;
       }).catch(() => false);
     }
     function answer(ok, btn) {
       if (frozen || claimed || over) return;
-      if (ok) { claimed = true; if (btn) btn.classList.add('ok'); claim(mine); }
+      if (ok) { claimed = true; if (btn) btn.classList.add('ok'); claim(myId); }
       else { U.sfx('wrong'); if (btn) { btn.classList.add('bad'); setTimeout(() => btn.classList.remove('bad'), 500); } frozen = true; panel.classList.add('frozen'); setTimeout(() => { frozen = false; panel.classList.remove('frozen'); }, 1200); }
     }
-    function finish() {
-      leave();
-      const a = room.sc[mine] || 0, b = room.sc[other] || 0, w = a === b ? 0 : a > b ? 1 : -1, now = Date.now();
-      const pts = K.rewards.award(me, 'aro:' + game.id + ':' + K.dayKey(now), w > 0 ? 25 : 12, now); store.save();
-      U.sfx('gamewin'); if (w >= 0) U.confetti();
-      el.innerHTML = '<div class="pane center"><div class="ar-final"><span>' + h(label(other)) + '<b>' + b + '</b></span><span>' + h(label(mine)) + ' (أنت)<b>' + a + '</b></span></div>' +
-        (w > 0 ? '<h2>🏆 فزت! أحسنت</h2>' : w < 0 ? '<h2>💪 فاز منافسك هذه المرة</h2><p>حاول مرة أخرى، أنت تتحسن!</p>' : '<h2>🤝 تعادل! كلاكما بطل</h2>') +
+    function finish(reason) {
+      if (over) return; stopAll(); clearLast();
+      const ps = players(), mine = (room.ps[myId] || {}).sc || 0, best = Math.max(0, ...ps.map((p) => p.sc || 0));
+      const winners = ps.filter((p) => (p.sc || 0) === best), iWin = mine === best && (winners.length === 1 || best > 0), tie = winners.length > 1 && iWin, now = Date.now();
+      const pts = K.rewards.award(me, 'aro:' + game.id + ':' + K.dayKey(now), iWin && !tie ? 25 : 12, now); store.save();
+      U.sfx('gamewin'); if (iWin) U.confetti();
+      const rank = ps.slice().sort((a, b) => (b.sc || 0) - (a.sc || 0));
+      el.innerHTML = '<div class="pane center">' + (reason ? '<p class="card">' + h(reason) + '</p>' : '') +
+        '<div class="lb">' + rank.map((p, i) => '<div class="lb-row' + (p.id === myId ? ' me' : '') + '">' + (['🥇', '🥈', '🥉'][i] || (i + 1)) + '<span class="lb-n">' + h(p.id === myId ? 'أنت' : label(p)) + '</span><b>' + (p.sc || 0) + '</b></div>').join('') + '</div>' +
+        (iWin && !tie ? '<h2>🏆 فزت! أحسنت</h2>' : tie ? '<h2>🤝 تعادل! كلكم أبطال</h2>' : '<h2>💪 أحسنت المحاولة!</h2><p>كل مباراة تجعلك أسرع وأذكى.</p>') +
         (pts ? '<div class="reward-box">+' + pts + ' ⭐</div>' : '<p class="muted small">مكافأة التحدي مرة كل يوم لكل لعبة.</p>') +
         '<div class="row"><button class="btn primary" id="again">🔁 تحدٍّ جديد</button><button class="btn ghost" id="out">رجوع</button></div></div>';
       $('#again', el).onclick = () => A.go('online', { g: game.id }, true); $('#out', el).onclick = () => A.back();
-      if (mine === 'h') setTimeout(() => ref.delete().catch(() => {}), 8000);
+      if (room.host === myId) setTimeout(() => ref.delete().catch(() => {}), 10000);
     }
-    unsub = ref.onSnapshot((d) => {
-      if (over || !el.isConnected) { if (unsub) unsub(); return; }
-      if (!d.exists) { leave(); panel.innerHTML = '<p class="card center">انتهت الغرفة.</p>'; return; }
-      room = d.data(); scores();
-      if (room.st === 'left') { leave(); panel.innerHTML = '<div class="center"><p class="card">🚪 غادر المنافس اللعبة.</p><button class="btn" id="out">رجوع</button></div>'; $('#out', el).onclick = () => A.back(); if (mine === 'h') ref.delete().catch(() => {}); return; }
-      if (room.st === 'wait') return waitScreen();
-      if (!shown) { U.sfx('achieve'); U.toast('⚔️ بدأ التحدي مع ' + label(other)); return startRound(1); }
-      const res = room.rw && room.rw[round];
-      if (res && claimed !== 'done') {
-        claimed = 'done'; clearTimeout(timer); AU.stop();
-        if (res === mine) { U.sfx('correct'); panel.classList.add('win'); }
-        else if (res === other) { panel.classList.add('lose'); U.toast('⚡ سبقك ' + label(other)); }
-        else { const good = q.kind === 'choice' && $$('.ar-opt', panel).find((b) => q.opts[+b.dataset.i].ok); if (good) good.classList.add('ok'); }
-        $('.ar-pts', panel).textContent = room.sc[mine] || 0;
-        setTimeout(() => { if (over) return; if (round >= R || room.st === 'end') finish(); else startRound(round + 1); }, 1400);
+    beat(); hbT = setInterval(() => {
+      if (over) return; beat();
+      if (room && room.st === 'play') { // من بقي وحده يُنهي المباراة بعد مهلة
+        if (active().length < 2) { aloneSince = aloneSince || Date.now(); if (Date.now() - aloneSince > ALONE_MS) ref.update({ st: 'end' }).catch(() => finish('🚪 خرج المنافسون أو انقطع اتصالهم، فانتهت المباراة بالنتيجة الحالية.')); }
+        else aloneSince = 0;
+        if (round && !done && Date.now() - roundAt > ROUND_MS + 8000) claim('x'); // احتياط إن تجمّد المؤقت
       }
-    }, () => { if (!over) U.toast('انقطع الاتصال'); });
+    }, HB_MS);
+    unsub = ref.onSnapshot((d) => {
+      if (over || !el.isConnected) { stopAll(); return; }
+      if (!d.exists) { stopAll(); clearLast(); panel.innerHTML = '<div class="center"><p class="card">انتهت الغرفة.</p><button class="btn" id="out">رجوع</button></div>'; $('#out', el).onclick = () => A.back(); return; }
+      room = d.data();
+      if (!room.ps || !room.ps[myId]) { stopAll(); clearLast(); panel.innerHTML = '<p class="card center">لست ضمن هذه الغرفة.</p>'; return; }
+      scores();
+      if (room.st === 'wait') return waitScreen();
+      if (room.st === 'end') { const others = active().filter((p) => p.id !== myId).length; return finish(others ? '' : '🚪 خرج المنافسون، فانتهت المباراة بالنتيجة الحالية.'); }
+      const keys = Object.keys(room.rw || {}).map(Number), lastDone = keys.length ? Math.max(...keys) : 0;
+      if (!round) { U.sfx('achieve'); return startRound(Math.min(R, lastDone + 1)); } // يشمل العودة بعد انقطاع
+      const res = room.rw && room.rw[round];
+      if (res && !done) {
+        done = true; clearTimeout(roundT); AU.stop();
+        if (res === myId) { U.sfx('correct'); panel.classList.add('win'); }
+        else if (res !== 'x') { panel.classList.add('lose'); U.toast('⚡ سبقك ' + label(room.ps[res])); }
+        else { const good = q.kind === 'choice' && $$('.ar-opt', panel).find((b) => q.opts[+b.dataset.i].ok); if (good) good.classList.add('ok'); }
+        $('.ar-pts', panel).textContent = (room.ps[myId] || {}).sc || 0;
+        setTimeout(() => { if (!over && round < R) startRound(round + 1); }, 1400);
+      }
+    }, () => { if (!over) U.toast('انقطع الاتصال… سنحاول مجددًا'); });
   };
 })();
