@@ -11,7 +11,7 @@ def device(b, name, age):
     pg = ctx.new_page(); pg.add_init_script('window.__KONOZ_TEST__=1; window.__KONOZ_EMU__=1')
     pg.on('pageerror', lambda e: errs.append(name + ' JS ' + str(e)))
     pg.goto('http://localhost:8125/'); pg.wait_for_timeout(400)
-    pg.evaluate("([n,a]) => { const S = K.app.store; const p = S.createProfile(n, a, '🦁'); p.diagDone = true; p.placement = {}; S.state.meta.online = true; S.save(); }", [name, age])
+    pg.evaluate("([n,a]) => { const S = K.app.store; const p = S.createProfile(n, a, '🦁'); p.diagDone = true; p.placement = {}; p.xp = 30; p.log = p.log || {}; p.log[K.dayKey(Date.now())] = { xp: 30 }; S.state.meta.online = true; S.save(); }", [name, age])
     pg.reload(); pg.wait_for_function("K.cloud && K.cloud.user && K.cloud.db && K.cloud.db()", timeout=30000)
     return pg
 with sync_playwright() as p:

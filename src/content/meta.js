@@ -1,7 +1,9 @@
 /* بيانات عامة: الاختبار التشخيصي، المتجر، الأوسمة، الإنجازات القابلة للتأكيد من الأسرة */
 K.content.diag = [
   { area: 'deen', label: 'ديني', sections: ['deen'], qs: ['deen-01-1', 'deen-05-1', 'deen-12-3'] },
-  { area: 'general', label: 'ثقافتي', sections: ['thaqafa', 'alam'], qs: ['th-01-2', 'al-02-2', 'th-07-1'] },
+  { area: 'lugha', label: 'لغتي', sections: ['lugha'], qs: ['ar-01-1', 'ar-07-1', 'ar-11-1'] },
+  { area: 'riyada', label: 'الرياضيات', sections: ['riyada'], qs: ['ma-02-1', 'ma-08-2', 'ma-11-2'] },
+  { area: 'general', label: 'ثقافتي', sections: ['thaqafa', 'alam', 'tarikh'], qs: ['th-01-2', 'al-02-2', 'th-07-1'] },
   { area: 'ulum', label: 'العلوم', sections: ['ulum'], qs: ['ul-01-1', 'ul-06-2', 'ul-04-2'] },
   { area: 'thaka', label: 'الذكاء', sections: ['thaka'], qs: ['tk-01-2', 'tk-04-1', 'tk-05-3'] }
 ];

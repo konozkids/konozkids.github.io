@@ -7,7 +7,7 @@ export function loadK() {
   const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
   vm.runInContext('var K = {}; globalThis.K = K;', ctx);
   const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
-  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|app|cloud|online|arena|firebase-config)\.js$/.test(f));
+  const files = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]).filter((f) => !/js\/(ui|engine|games|games2|app|cloud|online|arena|art|family|firebase-config)\.js$/.test(f));
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), ctx, { filename: f });
   return ctx.K;
 }
@@ -30,7 +30,7 @@ export function buildCorpus() {
     .forEach((t) => N(t));
   for (let n = 0; n <= 160; n++) N(String(n));
   // ---- نصوص فقاعات سراج والتنبيهات الحرفية في الكود
-  const js = ['app.js', 'games.js', 'arena.js'].map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('\n');
+  const js = ['app.js', 'games.js', 'arena.js', 'online.js', 'art.js', 'games2.js', 'family.js'].filter((f) => fs.existsSync(path.join(SRC, 'js', f))).map((f) => fs.readFileSync(path.join(SRC, 'js', f), 'utf8')).join('\n');
   const lit = "'((?:[^'\\\\]|\\\\.)*)'";
   for (const m of js.matchAll(new RegExp("U\\.say\\(\\s*" + lit + "(?:\\s*,\\s*(?:null|'[a-z]+'))?(?:\\s*,\\s*" + lit + ")?\\s*\\)", 'g'))) Sj(m[2] || m[1]);
   for (const m of js.matchAll(new RegExp(",\\s*null\\s*,\\s*" + lit + "\\s*\\)", 'g'))) Sj(m[1]); // نص النطق البديل دون اسم الطفل
@@ -72,6 +72,10 @@ export function buildCorpus() {
     s.forEach((x) => N(NAMES[x], 'thaka'));
     [[s[0], s[1]], [s[0], s[1], s[2]], [s[0], s[0], s[1]]].forEach((u) => N('النمط يتكرر: ' + u.map((x) => NAMES[x]).join('، '), 'thaka'));
   });
+  // ---- 0.7: نصوص منطوقة تسجّلها الوحدات الجديدة (الشروحات المصورة، الألعاب الجديدة، ركن الوالدين، التفسير)
+  (C.spoken || []).forEach((x) => N(typeof x === 'string' ? x : x.t, (x && x.pack) || 'common'));
+  Object.values(C.vx || {}).forEach((v) => { N(v.title, 'vx'); (v.intro ? [v.intro] : []).forEach((t) => N(t, 'vx')); (v.steps || []).forEach((st) => { N(st.t, 'vx'); if (st.k) N(st.k, 'vx'); }); });
+  Object.values(K.quranTafsir || {}).forEach((t) => { [t.about].concat(t.meaning || [], t.lessons || []).forEach((x) => N(x, 'quran')); (t.words || []).forEach((w) => N(w[1], 'quran')); });
   // ---- ساحة التحدي: الكلمات وعناوين القصص وجمل الأسئلة
   if (C.arena) {
     ['ما أول حرف في كلمة:', 'ركّب كلمة:', 'رتّب:', 'أين المختلف؟'].forEach((t) => N(t, 'arena'));

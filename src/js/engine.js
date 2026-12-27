@@ -37,7 +37,7 @@
     let answered = false;
     const finish = (ok, idx) => { if (answered) return; answered = true; AU.stop(); done(ok, idx); };
     const wrap = (inner, i) => '<div class="opt-wrap">' + inner + '<button class="opt-say" data-oi="' + i + '" aria-label="استمع إلى هذا الخيار">🔊</button></div>';
-    const ctxCard = q.ctx && !q._inLesson ? '<details class="q-ctx" open><summary>📚 سؤال من قصة «' + U.esc(q.ctx.title) + '» — تذكّر القصة</summary><div class="q-ctx-t">' + q.ctx.pages.map((t) => '<p>' + U.esc(t) + '</p>').join('') + '</div><button class="aq" data-aq="story">🔊 <span>اسمع القصة</span></button></details>' : '';
+    const ctxCard = q.ctx && !q._inLesson ? '<details class="q-ctx" open><summary>📚 ' + U.esc(q.ctx.label || 'سؤال عن النص') + ' «' + U.esc(q.ctx.title) + '» — تذكّر النص</summary><div class="q-ctx-t">' + q.ctx.pages.map((t) => '<p>' + U.esc(t) + '</p>').join('') + '</div><button class="aq" data-aq="story">🔊 <span>اسمع النص</span></button></details>' : '';
     const head = ctxCard + '<div class="q-head"><p class="q-text">' + U.esc(q.t === 'fill' ? q.q.replace('___', '<<B>>') : q.q).replace('&lt;&lt;B&gt;&gt;', '<span class="blank">؟</span>') + '</p></div>' +
       '<div class="q-audio"><button class="aq" data-aq="read" aria-label="اقرأ السؤال والخيارات">🔊 <span>استمع</span></button><button class="aq" data-aq="pause" aria-label="إيقاف مؤقت" disabled>⏸️</button></div>';
     let body = '';

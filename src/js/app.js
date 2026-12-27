@@ -102,7 +102,7 @@
     fn(view(), cur.params);
     const tb = $('[data-act=who]'); if (tb) tb.onclick = () => A.go('who');
   }
-  function tabOf(n) { return { arena: 'play', online: 'play', board: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
+  function tabOf(n) { if (/^g2_/.test(n)) return 'play'; return { vx: 'learn', vxhub: 'learn', hifz: 'home', parent: 'me', arena: 'play', online: 'play', board: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
   function topBar(p) {
     const L = K.levelInfo(p.xp);
     return '<button class="who" data-act="who">' + U.avatarHTML(p, 40) + '<span><b>' + h(p.name) + '</b><small>' + h(L.title) + '</small></span></button>' +
@@ -153,7 +153,7 @@
       play();
     });
   }
-  const reviewTag = (L) => L && L.s === 'deen' && L.review !== 'approved' ? '<div class="review-tag">🟡 محتوى ديني قيد المراجعة الشرعية — نسخة تجريبية للأسرة وليس محتوى معتمدًا بعد</div>' : '';
+  const reviewTag = (L) => !L || L.review === 'approved' ? '' : L.s === 'deen' ? '<div class="review-tag">🟡 محتوى ديني قيد المراجعة الشرعية — نسخة تجريبية للأسرة وليس محتوى معتمدًا بعد</div>' : '<div class="review-tag soft">🟡 محتوى قيد المراجعة التعليمية</div>';
   const goAttr = (n, a) => 'data-go="' + n + (a ? '|' + h(JSON.stringify(a)) : '') + '"';
 
   /* ---------- تتبع وقت التعلم ---------- */
@@ -264,7 +264,7 @@
     const el = view();
     el.innerHTML = '<div class="pane center">' + U.mascot('happy', 110) + '<h2>جاهز للمغامرة! 🎉</h2>' +
       U.say('رائع يا ' + p.name + '! جهّزت لك رحلة تناسبك. ويمكنك دائمًا استكشاف كل العوالم بحرية.', null, 'رائع! جهّزت لك رحلة تناسبك. ويمكنك دائمًا استكشاف كل العوالم بحرية.') +
-      '<div class="place">' + C.sections.map((s) => '<div class="place-i" style="--c:' + s.color + '"><span>' + s.icon + '</span>' + h(s.title) + '<b>مستوى ' + p.placement[s.id] + '</b></div>').join('') + '</div>' +
+      '<div class="place">' + C.sections.map((s) => '<div class="place-i" style="--c:' + s.color + '"><span>' + s.icon + '</span>' + h(s.title) + '<b>مستوى ' + levelIn(p, s.id) + '</b></div>').join('') + '</div>' +
       '<button class="btn primary huge" id="h">🏠 إلى الصفحة الرئيسية</button></div>';
     U.confetti(); U.sfx('win');
     $('#h', el).onclick = () => A.home('home');
@@ -438,6 +438,7 @@
     const p = P(), list = quranSurahs(); p.quran = p.quran || {};
     const memo = list.filter((x) => p.confirmed[qKey(x.n)]).length;
     el.innerHTML = '<div class="pane">' + backBtn() + '<div class="q-hero"><span>📖</span><div><h2>ركن القرآن</h2><small>استمع، ردّد، واحفظ آية بآية</small></div></div>' +
+      (S.hifz ? '<button class="card ar-entry" ' + goAttr('hifz') + '><span>🌱</span><span><b>خطتي للحفظ</b><small>استمع ← ردّد ← اختبر نفسك، ومراجعة ما حفظت</small></span><span class="go">←</span></button>' : '') +
       U.say('اختر سورة، واستمع إلى الشيخ وردّد خلفه. وعندما تحفظها، اطلب من والديك تأكيد حفظك لتربح جائزة!') +
       (list.length ? '<div class="card q-stats"><span>📗 ' + list.length + ' سورة</span><span>🏅 حفظت ' + memo + '</span><span>🎧 ' + Object.keys(p.quran).length + ' استمعت إليها</span></div>' +
         '<div class="q-list">' + list.map((x) => { const st = p.confirmed[qKey(x.n)] ? 'ok' : p.quran[x.n] ? 'heard' : '';
@@ -500,13 +501,14 @@
     const leave = () => { if (!el.isConnected) { stop(); document.removeEventListener('visibilitychange', vis); clearInterval(watch); } };
     const vis = () => { if (document.hidden) stop(); }; document.addEventListener('visibilitychange', vis);
     const watch = setInterval(leave, 800);
+    if (K.family && K.family.tafsirHTML) { const tf = K.family.tafsirHTML(x.n); if (tf) { const m = $('.mushaf', el); if (m) m.insertAdjacentHTML('afterend', tf); } }
     wire(el);
   };
 
   /* ===== 7-8. التعلم: الأقسام والمستويات والوحدات ===== */
   S.learn = function (el) {
     const p = P();
-    el.innerHTML = '<div class="pane"><h2>📚 عوالم المعرفة</h2><div class="row"><button class="btn ghost" ' + goAttr('map') + '>🗺️ خريطة المغامرات</button><button class="btn ghost" ' + goAttr('quran') + '>📖 ركن القرآن</button></div><div class="grid secs">' +
+    el.innerHTML = '<div class="pane"><h2>📚 عوالم المعرفة</h2>' + (S.vxhub ? '<button class="card ar-entry" ' + goAttr('vxhub') + '><span>🎬</span><span><b>شروحات مصوّرة تفاعلية</b><small>الوضوء والصلاة والساعة والنقود وجسم الإنسان وغيرها</small></span><span class="go">←</span></button>' : '') + '<div class="row"><button class="btn ghost" ' + goAttr('map') + '>🗺️ خريطة المغامرات</button><button class="btn ghost" ' + goAttr('quran') + '>📖 ركن القرآن</button></div><div class="grid secs">' +
       C.sections.map((s) => '<button class="sec" style="--c:' + s.color + ';--soft:' + s.soft + '" ' + goAttr('section', { s: s.id }) + '><span class="sec-i">' + s.icon + '</span><b>' + h(s.title) + '</b><small>' + h(s.world) + '</small>' +
         '<div class="progress"><i style="width:' + secProgress(p, s.id) + '%"></i></div><small>' + secProgress(p, s.id) + '% · المستوى ' + levelIn(p, s.id) + '</small></button>').join('') + '</div></div>';
     wire(el);
@@ -555,6 +557,8 @@
   /* ===== 9-10. شاشة الدرس + العرض المسموع ===== */
   S.lesson = function (el, prm) {
     const p = P(), L = C.byId[prm.id]; if (!L) return A.home('learn');
+    if (!prm.st && L.story) return A.go('story', { id: L.id }, true);
+    if (!prm.st && L.branch) return A.go('branch', { id: L.branch, lesson: L.id }, true);
     const s = sec(L.s);
     const st = prm.st || { phase: 'intro', i: 0, show: false, pts: 0 };
     const slides = L.cards.concat([{ e: '🌟', t: 'مثال: ' + L.example, ex: true }]);
@@ -562,6 +566,7 @@
     if (st.phase === 'intro') {
       el.innerHTML = '<div class="pane lesson">' + top + reviewTag(L) + '<div class="les-intro" style="--soft:' + s.soft + '"><div class="big-e">' + L.emoji + '</div><h2>' + h(L.title) + '</h2>' + U.say(L.intro, 'wow') +
         '<button class="btn primary huge" id="start">📖 ابدأ الدرس</button><button class="btn ghost wide" id="show">▶️ شاهد واستمع (عرض مسموع)</button>' +
+        (L.vx && C.vx && C.vx[L.vx] && S.vx ? '<button class="btn ghost wide vx-btn" ' + goAttr('vx', { id: L.vx }) + '>🎬 شرح مصوّر تفاعلي: ' + h(C.vx[L.vx].title) + '</button>' : '') +
         '<p class="muted small">⏱️ ' + Math.max(3, Math.min(7, Math.round(slides.length * 0.5 + L.q.length * 0.6))) + ' دقائق تقريبًا</p></div></div>';
       $('#start', el).onclick = () => { st.phase = 'cards'; A.go('lesson', { id: L.id, st: st, daily: prm.daily }, true); };
       $('#show', el).onclick = () => { st.phase = 'cards'; st.show = true; st.wasShow = true; A.go('lesson', { id: L.id, st: st, daily: prm.daily }, true); };
@@ -668,10 +673,14 @@
     const playNode = narrBar(el, () => sentItems(bbox).concat(node.end ? [] : [{ text: 'ماذا ستفعل؟', pause: 500 }].concat($$('[data-n]', el).map((b, i) => ({ text: 'الخيار ' + K.audio.ordinal(i) + ': ' + b.textContent, el: b, pause: 500 })))));
     if (A.settings().autoRead) setTimeout(() => { if (bbox.isConnected) playNode(); }, 250);
     $('#x', el).onclick = () => A.home('learn');
-    $$('[data-n]', el).forEach((b) => b.onclick = () => { U.sfx('select'); A.go('branch', { id: B.id, n: b.dataset.n }, true); });
+    $$('[data-n]', el).forEach((b) => b.onclick = () => { U.sfx('select'); A.go('branch', { id: B.id, n: b.dataset.n, lesson: prm.lesson }, true); });
+    if (node.end && prm.lesson && C.byId[prm.lesson]) { // قصة تفاعلية ضمن درس: بعد النهاية أسئلة القيم
+      const box = $('.summary', el); if (box) box.insertAdjacentHTML('afterend', '<button class="btn primary wide" id="bq">❓ أسئلة القصة</button>');
+      const bq = $('#bq', el); if (bq) bq.onclick = () => A.go('lesson', { id: prm.lesson, st: { phase: 'quiz', i: 0, pts: 0 } }, true);
+    }
     if (node.end) {
       if (node.good) { U.sfx('chest'); const pts = K.rewards.award(p, 'br:' + B.id, K.config.points.lessonDone, now()); if (pts) { U.toast('+' + pts + ' ⭐'); U.confetti(); } checkBadges(p); save(); }
-      $('#again', el).onclick = () => A.go('branch', { id: B.id }, true);
+      $('#again', el).onclick = () => A.go('branch', { id: B.id, lesson: prm.lesson }, true);
       $('#x2', el).onclick = () => A.home('learn');
     }
   };
@@ -694,7 +703,7 @@
       else if (t === 'flags') { qs = K.games.flagQs(8); }
       else if (t === 'math') { qs = K.games.mathQs(8, p.band); grade = false; }
       else if (t === 'pattern') { qs = K.games.patternQs(6); grade = false; }
-      else { const map = { deen: ['deen'], general: ['thaqafa', 'alam'], science: ['ulum'], all: null }; qs = poolFor(p, map[t] === undefined ? null : map[t], 8); }
+      else { const map = { deen: ['deen'], general: ['thaqafa', 'alam'], science: ['ulum'], lugha: ['lugha'], riyada: ['riyada'], tarikh: ['tarikh'], life: ['akhlaq'], all: null }; qs = poolFor(p, map[t] === undefined ? null : map[t], 8); }
       title = prm.label || '🏆 مسابقة';
     }
     if (!qs.length) { el.innerHTML = '<div class="pane center">' + U.say('لا توجد أسئلة هنا بعد. جرّب قسمًا آخر!') + backBtn() + '</div>'; wire(el); return; }
@@ -743,6 +752,7 @@
       '<div class="grid two">' + tile(goAttr('session', { kind: 'daily' }), '🌞', 'تحدي اليوم', dcDone ? 'أنجزته اليوم ✓' : '5 أسئلة منوّعة') + tile(goAttr('session', { kind: 'qotd' }), '❓', 'سؤال اليوم') + '</div>' +
       '<button class="card ar-entry" ' + goAttr('arena') + '><span>🏟️</span><span><b>ساحة التحدي</b><small>6 ألعاب · وحدك، أو تحدٍّ على جهاز واحد، أو من جوالين</small></span><span class="go">←</span></button>' +
       '<button class="card ar-entry board-entry" ' + goAttr('board') + '><span>🏆</span><span><b>لوحة الأبطال</b><small>من الأول والثاني والثالث؟ ترتيب العائلة والترتيب العام</small></span><span class="go">←</span></button>' +
+      (K.games2 && K.games2.length ? '<h3 class="h">🎯 ألعاب المغامرة الجديدة</h3><div class="grid two g2-grid">' + K.games2.map((g) => '<button class="card tile g2-tile" ' + goAttr('g2_' + g.id) + '><span class="tile-e">' + (g.icon || '🎮') + '</span><b>' + h(g.t) + '</b><small>' + h(g.d || '') + '</small></button>').join('') + '</div>' : '') +
       '<h3 class="h">🧩 ألعاب الذكاء</h3><div class="grid two">' + tile(goAttr('game', { g: 'memory' }), '🃏', 'بطاقات الذاكرة') + tile(goAttr('game', { g: 'maze' }), '🌀', 'متاهة الكنز') +
       tile(goAttr('session', { kind: 'quiz', theme: 'pattern', label: '🔴 أكمل النمط' }), '🔴', 'أكمل النمط') + tile(goAttr('session', { kind: 'quiz', theme: 'math', label: '🔢 حساب سريع' }), '🔢', 'حساب سريع') + '</div>' +
       '<h3 class="h">🏆 المسابقات</h3><div class="grid two">' +
@@ -751,6 +761,10 @@
       tile(goAttr('session', { kind: 'quiz', theme: 'capitals', label: '🏙️ مسابقة العواصم' }), '🏙️', 'العواصم') +
       tile(goAttr('session', { kind: 'quiz', theme: 'flags', label: '🚩 مسابقة الأعلام' }), '🚩', 'الأعلام') +
       tile(goAttr('session', { kind: 'quiz', theme: 'science', label: '🔬 مسابقة العلوم' }), '🔬', 'العلوم') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'lugha', label: '🔤 مسابقة لغتي العربية' }), '🔤', 'لغتي العربية') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'riyada', label: '🔢 مسابقة الرياضيات' }), '🔢', 'الرياضيات') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'tarikh', label: '🏛️ مسابقة التاريخ' }), '🏛️', 'التاريخ والحضارات') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'life', label: '🤝 مسابقة المواقف والأخلاق' }), '🤝', 'المواقف والأخلاق') +
       tile(goAttr('session', { kind: 'quiz', theme: 'all', label: '🌈 الاختبار الشامل' }), '🌈', 'الاختبار الشامل', 'من كل الأقسام') + '</div>' +
       '<h3 class="h">👨‍👩‍👧 مع العائلة</h3><div class="grid two">' + tile(goAttr('family', { mode: 'vs' }), '⚔️', 'منافسة عائلية', 'بالتناوب على الجهاز نفسه') + tile(goAttr('family', { mode: 'coop' }), '🤜🤛', 'تحدٍّ تعاوني', 'نعمل معًا كفريق') + '</div>' +
       '<p class="muted small center">⏱️ المؤقت ' + (p.settings.timer ? 'مفعّل' : 'متوقف') + ' في المسابقات — يمكن تغييره من الإعدادات.</p></div>';
@@ -914,10 +928,11 @@
         slk('rate', '🐢 سرعة القراءة 🐇', 0.7, 1.3, 0.05, 'أبطأ', 'أسرع') + slk('voiceVol', '🎙️ مستوى صوت الراوي', 0, 1, 0.05, '🔈', '🔊') +
         tgk('sound', '🎵 المؤثرات الصوتية') + slk('sfxVol', '🎵 مستوى المؤثرات', 0, 1, 0.05, '🔈', '🔊') + '</div>' +
         '<div class="card">' + tgk('motion', '✨ الحركات والاحتفالات') + tgk('timer', '⏱️ المؤقت في المسابقات', 'متوقف افتراضيًا') + '</div>' +
-        '<button class="btn ghost wide" id="pc">🔐 ركن الوالدين (النسخ الاحتياطي، الملف، الأصوات)</button></div>';
+        '<button class="btn ghost wide" id="pc">🔐 ركن الوالدين (النسخ الاحتياطي، الملف، الأصوات)</button>' + (S.parent ? '<button class="btn ghost wide" id="pd">📊 لوحة ولي الأمر: ماذا تعلّم طفلي؟</button>' : '') + '</div>';
       $$('[data-k]', el).forEach((i) => i.onchange = () => { s[i.dataset.k] = i.checked; save(); if (!i.checked && i.dataset.k === 'tts') K.audio.stop(); if (i.dataset.k === 'motion') A.go('settings', {}, true); });
       $$('[data-r]', el).forEach((i) => i.onchange = () => { s[i.dataset.r] = +i.value; save(); if (i.dataset.r === 'sfxVol') U.sfx('correct'); else K.audio.say('هذه هي السرعة ومستوى الصوت الجديد.', { force: true }); });
       $('#pc', el).onclick = () => U.parentGate('ركن الوالدين: إعدادات متقدمة ونسخ احتياطي.', () => A.go('settings', { parent: true }, true));
+      if ($('#pd', el)) $('#pd', el).onclick = () => U.parentGate('لوحة ولي الأمر: تقدّم الأطفال واقتراحات التعلّم.', () => A.go('parent', {}, true));
       wire(el); return;
     }
     const tg = (k, label, sub) => '<label class="toggle"><span><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><input type="checkbox" data-k="' + k + '"' + (s[k] ? ' checked' : '') + '><i></i></label>';
@@ -1155,4 +1170,15 @@
     }
   }
   A._S = S;
+  // بطاقات الآيات المرجعية (ayat بلا نص) تُملأ من نص المصحف المعتمد في التطبيق، فلا يُكتب نص قرآني باليد أبدًا
+  (function fillAyat() {
+    const QT = K.quranText && K.quranText.surahs; if (!QT) return;
+    const ar = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    C.lessons.forEach((L) => (L.cards || []).forEach((c) => {
+      if (!c.quran || c.t || !c.ayat || !QT[c.ayat.s]) return;
+      const ay = QT[c.ayat.s].ayat, out = [];
+      for (let i = c.ayat.from; i <= (c.ayat.to || c.ayat.from); i++) if (ay[i - 1]) out.push(ay[i - 1] + ' ﴿' + ar(i) + '﴾');
+      c.t = out.join(' ');
+    }));
+  })();
 })();
