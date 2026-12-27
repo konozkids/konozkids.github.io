@@ -2,7 +2,8 @@
 import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
 const ctx = { console }; ctx.globalThis = ctx; vm.createContext(ctx);
 ctx.window = undefined;
-for (const f of ['js/core.js', 'content/_registry.js', 'content/deen.js', 'content/thaqafa.js', 'content/alam.js', 'content/ulum.js', 'content/thaka.js', 'content/akhlaq.js', 'content/qasas.js', 'content/meta.js', 'content/voices.js', 'js/audio.js'])
+const LIST = ['js/core.js'].concat([...fs.readFileSync('src/index.html', 'utf8').matchAll(/<script src="(content\/[^"]+)"><\/script>/g)].map((x) => x[1])).concat(['js/audio.js']);
+for (const f of LIST)
   vm.runInContext(fs.readFileSync('src/' + f, 'utf8'), ctx, { filename: f });
 const K = ctx.K; const C = K.content; let n = 0; const t = (name, fn) => { fn(); n++; console.log('✓', name); };
 const mem = () => { const m = {}; return { getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = v; } }; };
@@ -20,7 +21,7 @@ t('صحة بنية المحتوى', () => {
     if (q.lab) assert.equal(q.lab.length, q.o.length, q.id);
     assert.ok(q.e, 'بلا تفسير ' + q.id);
   }
-  for (const L of C.lessons) { assert.ok(L.src, 'بلا مرجع ' + L.id); assert.ok(C.sections.find((s) => s.id === L.s), L.id); L.pre.forEach((p) => assert.ok(C.byId[p], 'متطلب مفقود ' + p)); assert.ok(L.story || L.cards.length, L.id); }
+  for (const L of C.lessons) { assert.ok(L.src, 'بلا مرجع ' + L.id); assert.ok(C.sections.find((s) => s.id === L.s), L.id); L.pre.forEach((p) => assert.ok(C.byId[p], 'متطلب مفقود ' + p)); assert.ok(L.story || L.branch || L.cards.length, L.id); if (L.branch) assert.ok(C.branchStories.find((b) => b.id === L.branch), "قصة تفاعلية مفقودة " + L.id); }
   C.diag.forEach((a) => a.qs.forEach((id) => assert.ok(C.qById[id], 'سؤال تشخيصي مفقود ' + id)));
   C.lessons.filter((l) => l.s === 'deen').forEach((l) => assert.match(l.src, /القرآن|صحيح|سورة|حديث|التوبة|البقرة|المائدة|هود/, 'مرجع ديني ' + l.id));
   assert.equal(C.data.arab.length, 22, 'عدد الدول العربية');
