@@ -691,7 +691,11 @@
 
   /* ===== 12-15. جلسات: المراجعة، سؤال اليوم، تحدي اليوم، المسابقات، اختبار الوحدة ===== */
   S.review = function (el, prm) {
-    const p = P(); const ids = K.srs.dueList(p, now(), lessonQids()).slice(0, 10);
+    // 0.7: مراجعة متوازنة بين الأقسام (بالتناوب) بدل أن تأتي كلها من قسم واحد
+    const p = P(); const due = K.srs.dueList(p, now(), lessonQids()), bySec = {};
+    due.forEach((id) => { const q = C.qById[id]; if (q) (bySec[q.s] = bySec[q.s] || []).push(id); });
+    const ids = []; const lists = Object.values(bySec);
+    for (let i = 0; ids.length < 10 && lists.some((l) => l.length > i); i++) lists.forEach((l) => { if (l[i] && ids.length < 10) ids.push(l[i]); });
     A.go('session', { kind: 'review', ids: ids, daily: prm.daily }, true);
   };
   S.session = function (el, prm) {
