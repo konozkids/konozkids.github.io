@@ -172,7 +172,7 @@
       ]
     },
     teeth: {
-      title: 'تنظيف الأسنان', s: 'akhlaq', thumb: 'teeth:front', order: true,
+      title: 'تنظيف الأسنان', s: 'akhlaq', thumb: 'teeth:front', order: false,
       intro: 'الأسنان النظيفة صحية وجميلة. تعال نتعلم تنظيفها بالطريقة الصحيحة.',
       steps: [
         { k: 'مرتان كل يوم', t: 'ننظف أسناننا مرتين كل يوم على الأقل: في الصباح، وقبل النوم.', scene: 'teeth:time' },
