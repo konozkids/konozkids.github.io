@@ -223,7 +223,7 @@
     const game = K.arena.games.find((g) => g.id === prm.g) || K.arena.games[0], R = K.arena.ROUNDS;
     const ref = db().collection(ROOMS).doc(prm.code), myId = CL().user.uid;
     let room = null, round = 0, q = null, frozen = false, claimed = false, done = false, over = false;
-    let unsub = null, hbT = null, roundT = null, aloneSince = 0, roundAt = 0;
+    let unsub = null, hbT = null, roundT = null, aloneSince = 0, roundAt = 0, endT = null;
     el.innerHTML = '<div class="arena solo net"><div class="ar-bar"><button class="ar-x" id="ax">✖</button><b>' + game.e + ' ' + h(game.t) + '</b><span id="ar-r"></span><button class="ar-say" id="as">🔊</button></div>' +
       '<div class="net-sc" id="sc"></div><div class="ar-panel" data-p="0"></div></div>';
     const panel = $('.ar-panel', el);
@@ -323,18 +323,25 @@
       if (!room.ps || !room.ps[myId]) { stopAll(); clearLast(); panel.innerHTML = '<p class="card center">لست ضمن هذه الغرفة.</p>'; return; }
       scores();
       if (room.st === 'wait') return waitScreen();
-      if (room.st === 'end') { const others = active().filter((p) => p.id !== myId).length; return finish(others ? '' : '🚪 خرج المنافسون، فانتهت المباراة بالنتيجة الحالية.'); }
+      if (room.st === 'end') { // نُظهر نتيجة الجولة الأخيرة لحظة ثم النتائج
+        if (round && room.rw && room.rw[round] && !done) showResult(room.rw[round]);
+        if (!endT) { const others = active().filter((p) => p.id !== myId).length; endT = setTimeout(() => finish(others ? '' : '🚪 خرج المنافسون، فانتهت المباراة بالنتيجة الحالية.'), round ? 1500 : 0); }
+        return;
+      }
       const keys = Object.keys(room.rw || {}).map(Number), lastDone = keys.length ? Math.max(...keys) : 0;
       if (!round) { U.sfx('achieve'); return startRound(Math.min(R, lastDone + 1)); } // يشمل العودة بعد انقطاع
       const res = room.rw && room.rw[round];
       if (res && !done) {
+        showResult(res);
+        setTimeout(() => { if (!over && round < R) startRound(round + 1); }, 1400);
+      }
+    }, () => { if (!over) U.toast('انقطع الاتصال… سنحاول مجددًا'); });
+    function showResult(res) {
         done = true; clearTimeout(roundT); AU.stop();
         if (res === myId) { U.sfx('correct'); panel.classList.add('win'); }
         else if (res !== 'x') { panel.classList.add('lose'); U.toast('⚡ سبقك ' + label(room.ps[res])); }
         else { const good = q.kind === 'choice' && $$('.ar-opt', panel).find((b) => q.opts[+b.dataset.i].ok); if (good) good.classList.add('ok'); }
-        $('.ar-pts', panel).textContent = (room.ps[myId] || {}).sc || 0;
-        setTimeout(() => { if (!over && round < R) startRound(round + 1); }, 1400);
-      }
-    }, () => { if (!over) U.toast('انقطع الاتصال… سنحاول مجددًا'); });
+        const pt = $('.ar-pts', panel); if (pt) pt.textContent = (room.ps[myId] || {}).sc || 0;
+    }
   };
 })();
