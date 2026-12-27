@@ -28,6 +28,7 @@
   /* ---------- أدوات المنهج ---------- */
   const lessonsOf = (s) => C.lessons.filter((l) => l.s === s).sort((a, b) => a.lv - b.lv);
   const sec = (id) => C.sections.find((s) => s.id === id);
+  const ico = (s, size) => (K.art && K.art.icon ? K.art.icon(s.id, size || 44) : s.icon); // أيقونات الأقسام المرسومة (0.7)
   const levelIn = (p, s) => (p.placement && p.placement[s]) || p.band;
   const done = (p, id) => !!p.lessons[id];
   const ready = (p, L) => L.pre.every((x) => done(p, x)) && L.lv <= levelIn(p, L.s);
@@ -264,7 +265,7 @@
     const el = view();
     el.innerHTML = '<div class="pane center">' + U.mascot('happy', 110) + '<h2>جاهز للمغامرة! 🎉</h2>' +
       U.say('رائع يا ' + p.name + '! جهّزت لك رحلة تناسبك. ويمكنك دائمًا استكشاف كل العوالم بحرية.', null, 'رائع! جهّزت لك رحلة تناسبك. ويمكنك دائمًا استكشاف كل العوالم بحرية.') +
-      '<div class="place">' + C.sections.map((s) => '<div class="place-i" style="--c:' + s.color + '"><span>' + s.icon + '</span>' + h(s.title) + '<b>مستوى ' + levelIn(p, s.id) + '</b></div>').join('') + '</div>' +
+      '<div class="place">' + C.sections.map((s) => '<div class="place-i" style="--c:' + s.color + '"><span>' + ico(s, 32) + '</span>' + h(s.title) + '<b>مستوى ' + levelIn(p, s.id) + '</b></div>').join('') + '</div>' +
       '<button class="btn primary huge" id="h">🏠 إلى الصفحة الرئيسية</button></div>';
     U.confetti(); U.sfx('win');
     $('#h', el).onclick = () => A.home('home');
@@ -517,7 +518,7 @@
     const p = P(), s = sec(prm.s), ls = lessonsOf(s.id);
     const units = []; ls.forEach((L) => { let u = units.find((x) => x.n === L.unit); if (!u) units.push(u = { n: L.unit, ls: [] }); u.ls.push(L); });
     const badge = { done: '✅', next: '⭐', open: '🔓', adv: '🧗' };
-    let html = '<div class="pane">' + backBtn() + '<div class="sec-head" style="--c:' + s.color + ';--soft:' + s.soft + '"><span>' + s.icon + '</span><div><h2>' + h(s.title) + '</h2><small>' + h(s.world) + ' · مستواك: ' + levelIn(p, s.id) + '</small></div></div>' + (s.id === 'deen' ? reviewTag({ s: 'deen' }) : '');
+    let html = '<div class="pane">' + backBtn() + '<div class="sec-head" style="--c:' + s.color + ';--soft:' + s.soft + '"><span>' + ico(s, 64) + '</span><div><h2>' + h(s.title) + '</h2><small>' + h(s.world) + ' · مستواك: ' + levelIn(p, s.id) + '</small></div></div>' + (s.id === 'deen' ? reviewTag({ s: 'deen' }) : '');
     if (s.id === 'qasas') html += C.branchStories.map((b) => '<button class="lesson-i branch" ' + goAttr('branch', { id: b.id }) + '><span class="e">' + b.emoji + '</span><span><b>' + h(b.title) + '</b><small>قصة تختار أنت أحداثها</small></span><span class="st">' + (p.awarded['br:' + b.id] ? '✅' : '🔀') + '</span></button>').join('');
     units.forEach((u) => {
       const allDone = u.ls.every((L) => done(p, L.id));
