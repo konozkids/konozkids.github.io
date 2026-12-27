@@ -47,6 +47,11 @@ await t('لا يغيّر اللعبة أو البذرة', assertFails(A.doc('kon
 await t('غريب لا يقرأ بلا تسجيل', assertFails(N.doc('konoz_rooms/4821').get()));
 await t('لاعب غير صاحب الغرفة لا يحذفها', assertFails(B.doc('konoz_rooms/4821').delete()));
 await t('صاحب الغرفة يحذفها', assertSucceeds(A.doc('konoz_rooms/4821').delete()));
+// الصيغة القديمة (لاعبان) ما زالت تعمل للمستخدمين قبل التحديث
+const oldRoom = { h: 'alice', g: '', hn: { a: 1, b: 2, n: 33, v: 4 }, gn: null, game: 'math', lv: 2, seed: 5, ver: '0.6.3', st: 'wait', sc: { h: 0, g: 0 }, rw: {}, at: TS() };
+await t('غرفة بالصيغة القديمة', assertSucceeds(A.doc('konoz_rooms/5555').set(oldRoom)));
+await t('انضمام بالصيغة القديمة', assertSucceeds(B.doc('konoz_rooms/5555').update({ g: 'bob', gn: { a: 5, b: 6, n: 44, v: 7 }, st: 'play', lv: 1 })));
+await t('لاعب ثالث لا يدخل الغرفة القديمة', assertFails(C.doc('konoz_rooms/5555').update({ 'sc.h': 5 })));
 // القديم كما هو
 await t('مسار غير معروف مغلق', assertFails(A.doc('anything/x').set({ a: 1 })));
 await env.cleanup();

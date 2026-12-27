@@ -59,11 +59,34 @@
         && d.max is int && d.max >= 2 && d.max <= 4 && d.st == 'wait' && d.rw.size() == 0
         && d.game in ['letter', 'spell', 'story', 'math', 'tf', 'odd'] && d.at == request.time;
     }
+    function konozNick(n) {
+      return n is map && n.keys().hasOnly(['a', 'b', 'n', 'v']) && n.a is int && n.b is int && n.n is int && n.v is int;
+    }
+    // صيغة الغرف القديمة (لاعبان h/g) تبقى مقبولة حتى يتحدث كل المستخدمين إلى 0.7
+    function kzOldCreate(code) { return request.auth != null && code.matches('[0-9]{4}')
+        && request.resource.data.keys().hasOnly(['h', 'g', 'hn', 'gn', 'game', 'lv', 'seed', 'ver', 'st', 'sc', 'rw', 'at'])
+        && request.resource.data.h == request.auth.uid && request.resource.data.g == '' && request.resource.data.st == 'wait'
+        && konozNick(request.resource.data.hn) && request.resource.data.game in ['letter', 'spell', 'story', 'math', 'tf', 'odd']
+        && request.resource.data.at == request.time; }
+    function kzOldUpdate() { return request.auth != null && (
+        (resource.data.at < request.time - duration.value(2, 'h')
+          && request.resource.data.keys().hasOnly(['h', 'g', 'hn', 'gn', 'game', 'lv', 'seed', 'ver', 'st', 'sc', 'rw', 'at'])
+          && request.resource.data.h == request.auth.uid && request.resource.data.g == '' && request.resource.data.st == 'wait'
+          && konozNick(request.resource.data.hn) && request.resource.data.at == request.time)
+        // انضمام منافس واحد فقط
+        || (resource.data.g == '' && resource.data.st == 'wait' && resource.data.h != request.auth.uid
+          && request.resource.data.g == request.auth.uid && konozNick(request.resource.data.gn) && request.resource.data.st == 'play'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'st', 'lv']))
+        // اللعب: اللاعبان فقط، ولا يغيّران هوية الغرفة
+        || (request.auth.uid in [resource.data.h, resource.data.g]
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sc', 'rw', 'st'])
+          && request.resource.data.st in ['play', 'end', 'left'])); }
+    function kzOldDelete() { return request.auth != null && (konozAdmin() || request.auth.uid in [resource.data.h, resource.data.g]); }
     function kzStale() { return resource.data.at < request.time - duration.value(2, 'h'); }
     match /konoz_rooms/{code} {
       allow read: if request.auth != null && code.matches('[0-9]{4}');
-      allow create: if kzNewRoom(code);
-      allow update: if request.auth != null && (
+      allow create: if kzNewRoom(code) || kzOldCreate(code);
+      allow update: if kzOldUpdate() || request.auth != null && (
         (kzStale() && kzNewRoom(code))
         // انضمام لاعب جديد قبل البدء، حتى الحد الأقصى
         || (resource.data.st == 'wait' && !(request.auth.uid in resource.data.ps)
@@ -84,6 +107,6 @@
           && (request.resource.data.st == resource.data.st || request.resource.data.st == 'end'
               || (resource.data.st == 'wait' && request.resource.data.st == 'play' && resource.data.host == request.auth.uid))
           && (request.resource.data.lv == resource.data.lv || (resource.data.st == 'wait' && resource.data.host == request.auth.uid))));
-      allow delete: if request.auth != null && (konozAdmin() || request.auth.uid == resource.data.host || kzStale());
+      allow delete: if request.auth != null && (konozAdmin() || request.auth.uid == resource.data.host || kzStale()) || kzOldDelete();
     }
     // ===== نهاية جزء كنوز =====
