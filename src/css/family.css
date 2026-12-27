@@ -1,0 +1,142 @@
+/* كنوز — وحدة الأسرة: خطتي للحفظ، معاني السورة، ركن ولي الأمر (بادئة fam-) */
+
+/* ---------- معاني السورة ---------- */
+.fam-taf { padding: 0; margin: 12px 0; overflow: hidden; text-align: right; }
+.fam-taf > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 16px; min-height: 52px; font-weight: 800; font-size: 1.05rem; cursor: pointer; background: #f0fbf3; color: #166534; }
+.fam-taf > summary::-webkit-details-marker { display: none; }
+.fam-taf > summary i { font-style: normal; font-size: 1.3rem; transition: transform .2s; }
+.fam-taf[open] > summary i { transform: rotate(180deg); }
+.fam-taf-b { padding: 4px 16px 14px; }
+.fam-taf-b h4 { margin: 14px 0 4px; font-size: 1rem; color: #166534; }
+.fam-taf-b p, .fam-taf-b li { font-size: .98rem; line-height: 1.75; }
+.fam-taf-b ol, .fam-taf-b ul { margin: 0; padding-inline-start: 22px; }
+.fam-taf-b li { margin: 4px 0; }
+.fam-taf-play { width: 100%; margin: 8px 0 2px; }
+.fam-taf-w { margin: 0; display: grid; gap: 8px; }
+.fam-taf-w > div { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 0; align-items: baseline; background: #fffdf5; border: 2px solid #ecdcae; border-radius: 14px; padding: 8px 12px; }
+.fam-taf-w dt { font-family: "KFGQPC Uthmanic Script HAFS", "Amiri Quran", "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif; font-size: 1.35rem; line-height: 1.9; color: #1f4d33; }
+.fam-taf-w dd { margin: 0; font-size: .95rem; line-height: 1.6; flex: 1 1 140px; }
+.fam-taf .reading { background: #fff0b3; border-radius: 8px; box-shadow: 0 0 0 3px #ffe07a; }
+.fam-taf-tag { margin-top: 12px; }
+#app.theme-night .fam-taf > summary { background: #23452f; color: #d1fae5; }
+#app.theme-night .fam-taf-b h4 { color: #86efac; }
+#app.theme-night .fam-taf-w > div { background: #3a3470; border-color: #57509a; }
+#app.theme-night .fam-taf-w dt { color: #fde68a; }
+
+/* ---------- عام ---------- */
+.fam .h small { font-weight: 600; color: var(--muted); font-size: .8rem; }
+.fam-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.fam-stats.six { grid-template-columns: repeat(3, 1fr); }
+.fam-stats span { background: var(--card); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; min-height: 70px; }
+.fam-stats b { font-size: 1.25rem; line-height: 1.2; }
+.fam-stats small { color: var(--muted); font-size: .76rem; line-height: 1.3; }
+.fam-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 14px; }
+.fam-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border: 0; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: right; font: inherit; color: inherit; }
+.fam-item > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.fam-item small { color: var(--muted); font-size: .8rem; }
+.fam-item .go, .fam-item .q-st { font-size: 1.3rem; }
+.fam-item.due { background: #fff7e0; outline: 3px solid #ffd166; }
+.fam-item.cur { outline: 3px solid var(--pri); }
+.fam-item.okk { background: #effcf3; }
+#app.theme-night .fam-item.due { background: #4a3f1c; } #app.theme-night .fam-item.okk { background: #23452f; }
+.fam .q-num { min-width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #e9f7ee; color: #166534; font-weight: 800; }
+.fam .q-num.big { min-width: 56px; height: 56px; font-size: 1.2rem; }
+
+/* ---------- خطتي للحفظ ---------- */
+.fam-goal { margin: 12px 0; }
+.fam-goal-h { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.fam-goal-h > div { display: flex; flex-direction: column; }
+.fam-goal-h b { font-size: 1.2rem; }
+.fam-goal-h small { color: var(--muted); font-size: .82rem; }
+.fam-segs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.fam-sg { min-width: 56px; min-height: 56px; border: 3px solid #e5dcc8; border-radius: 16px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 6px; font: inherit; color: inherit; }
+.fam-sg b { font-size: 1.1rem; line-height: 1.1; }
+.fam-sg small { font-size: .7rem; color: var(--muted); }
+.fam-sg.ok { background: var(--ok-soft); border-color: var(--ok); color: #166534; }
+.fam-sg.now { border-color: var(--pri); box-shadow: 0 0 0 3px rgba(255, 159, 28, .3); }
+.fam-seg-h { display: flex; flex-direction: column; margin: 4px 0 8px; }
+.fam-seg-h b { font-size: 1.3rem; }
+.fam-seg-h small { color: var(--muted); }
+.fam-steps { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.fam-steps button { width: 100%; min-height: 64px; border: 3px solid transparent; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; color: inherit; padding: 4px 2px; }
+.fam-steps button span { font-size: 1.35rem; line-height: 1; }
+.fam-steps button small { font-size: .74rem; font-weight: 700; line-height: 1.2; }
+.fam-steps button.on { border-color: var(--pri); background: #fff4e0; }
+.fam-steps button.ok { background: var(--ok-soft); color: #166534; }
+#app.theme-night .fam-steps button.on { background: #4a3f1c; }
+.fam-mushaf { margin: 10px 0; }
+.fam-mushaf.hide .ayah.fam-show .full { display: inline; }
+.fam-mushaf.hide .ayah.fam-show .hint { display: none; }
+.fam-mushaf.hide .ayah .hint { cursor: pointer; border-bottom: 2px dashed #d8c49a; }
+.fam-ctrl { display: flex; flex-direction: column; gap: 4px; }
+.fam-ctrl .btn { margin: 4px 0; }
+.fam-ctrl .grid.two { gap: 8px; margin-top: 4px; }
+.fam-rep { margin: 0 0 6px; }
+
+/* ---------- ركن ولي الأمر ---------- */
+.fam-kids { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; }
+.fam-kids button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 14px 6px 10px; border: 3px solid transparent; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font: inherit; color: inherit; white-space: nowrap; }
+.fam-kids button.on { border-color: var(--pri); }
+.fam-kid { display: flex; align-items: center; gap: 12px; }
+.fam-kid .av { font-size: 2.2rem; }
+.fam-kid > div { display: flex; flex-direction: column; }
+.fam-kid b { font-size: 1.2rem; }
+.fam-kid small { color: var(--muted); }
+.fam-sug { margin: 6px 0 12px; padding: 12px 16px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fam-sug li { position: relative; padding-inline-start: 26px; font-size: .95rem; line-height: 1.65; }
+.fam-sug li::before { content: "💡"; position: absolute; inset-inline-start: 0; top: 0; }
+.fam-chart-box { padding: 8px 6px; }
+.fam-chart { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; overflow: visible; font-family: var(--font); }
+.fam-grid { stroke: #e9e2d4; stroke-width: 1; stroke-dasharray: 4 4; }
+.fam-axis { stroke: #3b2a12; stroke-width: 2; stroke-linecap: round; }
+.fam-area { fill: rgba(255, 159, 28, .18); }
+.fam-line { fill: none; stroke: #ff9f1c; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.fam-dot { fill: #fff; stroke: #e07b00; stroke-width: 3; }
+.fam-dot.today { fill: #ff9f1c; stroke: #3b2a12; }
+.fam-val { font-size: 12px; font-weight: 800; text-anchor: middle; fill: var(--ink); }
+.fam-lab { font-size: 11px; text-anchor: middle; fill: var(--muted); }
+.fam-lab.today { font-weight: 800; fill: var(--ink); }
+.fam-ico { font-size: 16px; text-anchor: middle; }
+.fam-track { fill: #f3eee6; }
+#app.theme-night .fam-track { fill: #3a3470; } #app.theme-night .fam-grid { stroke: #4b4590; } #app.theme-night .fam-axis { stroke: #c4bce6; }
+.fam-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.fam-sw .card { margin: 0; padding: 12px; }
+.fam-sw ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+.fam-acc { display: inline-block; min-width: 42px; text-align: center; border-radius: 999px; padding: 1px 8px; font-size: .78rem; font-weight: 800; }
+.fam-acc.hi { background: var(--ok-soft); color: #166534; }
+.fam-acc.mid { background: #fef3c7; color: #92400e; }
+.fam-acc.lo { background: var(--bad-soft); color: #c2410c; }
+.fam-acc.none { color: var(--muted); }
+.fam-secs { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+.fam-sec { margin: 0; padding: 0; }
+.fam-sec > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 8px 14px; cursor: pointer; }
+.fam-sec > summary::-webkit-details-marker { display: none; }
+.fam-sec-t { font-weight: 700; font-size: .92rem; flex: 1; min-width: 0; }
+.fam-sec-m { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.fam-sec-m small { color: var(--muted); font-size: .78rem; min-width: 30px; text-align: center; }
+.fam-mini { display: block; width: 54px; height: 10px; border-radius: 999px; background: #f3eee6; overflow: hidden; }
+.fam-mini em { display: block; height: 100%; border-radius: 999px; }
+.fam-sec[open] > summary { border-bottom: 2px dashed #eee5d3; }
+.fam-sec > p, .fam-sec > ul { margin: 8px 14px; }
+.fam-ls { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.fam-ls li { display: flex; justify-content: space-between; gap: 8px; font-size: .88rem; padding: 4px 0; border-bottom: 1px solid #f1eadc; }
+.fam-ls li small { color: var(--muted); white-space: nowrap; }
+.fam-hard { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.fam-hard li { background: var(--bad-soft); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; font-size: .88rem; }
+.fam-hard li small { color: #7c2d12; font-size: .78rem; }
+#app.theme-night .fam-hard li { background: #4a2f2f; } #app.theme-night .fam-hard li small { color: #fed7aa; }
+.fam-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.fam-hz .progress { margin: 6px 0 10px; }
+
+@media (min-width: 700px) {
+  .fam-stats.six { grid-template-columns: repeat(6, 1fr); }
+  .fam-par .fam-secs { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .fam-steps button { min-height: 72px; }
+  .fam-steps button small { font-size: .85rem; }
+}
+@media (max-width: 380px) {
+  .fam-sw { grid-template-columns: 1fr; }
+  .fam-mini { width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .fam-taf > summary i { transition: none; } }
+#app.nomotion .fam-taf > summary i { transition: none; }
