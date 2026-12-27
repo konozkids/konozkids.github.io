@@ -322,6 +322,9 @@
     const hr = new Date().getHours();
     el.innerHTML = '<div class="pane">' + U.say((hr < 12 ? 'صباح الخير' : 'مساء الخير') + ' يا ' + p.name + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.'), null, (hr < 12 ? 'صباح الخير' : 'مساء الخير') + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.')) +
       '<div class="lvl card"><div class="lvl-row"><b>المستوى ' + L.n + ': ' + h(L.title) + '</b><span>' + (L.to ? (L.to - p.xp) + ' نقطة للمستوى التالي' : 'أعلى مستوى!') + '</span></div><div class="progress big"><i style="width:' + L.pct + '%"></i></div></div>' +
+      // وصول سريع بأزرار كبيرة مصوّرة لطفل لا يجيد القراءة (0.7)
+      '<div class="quick">' + [['learn', 'deen', 'تعلّم'], ['play', 'thaka', 'العب'], ['quran', 'quran', 'القرآن'], ['section', 'qasas', 'القصص', { s: 'qasas' }]].map((x) =>
+        '<button class="quick-i" ' + goAttr(x[0], x[3] || {}) + ' data-qs="' + x[2] + '">' + (K.art ? (x[1] === 'quran' ? K.art.badge('quran', 54) : K.art.icon(x[1], 54)) : '') + '<b>' + x[2] + '</b></button>').join('') + '</div>' +
       '<h3 class="h">🗺️ مغامرة اليوم <small>' + doneCount + ' / ' + plan.items.length + '</small></h3><div class="daily">' +
       plan.items.map((it) => {
         const ok = isDailyDone(p, plan, it); let sub = '';
