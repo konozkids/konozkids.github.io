@@ -44,14 +44,16 @@
   };
   /* بوابة الكبار: سؤال ضرب بسيط حتى لا يؤكد الطفل الإنجاز بنفسه بالخطأ */
   U.parentGate = function (title, onPass) {
-    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+    const a = 12 + Math.floor(Math.random() * 8), b = 3 + Math.floor(Math.random() * 7); // 0.7: مسألة أصعب على الصغار
+    if (U._pgLock && Date.now() < U._pgLock) { U.toast('انتظر قليلًا ثم حاول مجددًا'); return; }
+    let fails = 0;
     U.modal('<h3>👨‍👩‍👧 للأب أو الأم</h3><p>' + U.esc(title) + '</p><p class="muted">للمتابعة أجب: كم حاصل ' + a + ' × ' + b + '؟</p>' +
       '<input class="input" inputmode="numeric" id="pg" autocomplete="off"><div class="row"><button class="btn primary" id="pgok">تأكيد</button><button class="btn ghost" id="pgno">إلغاء</button></div>',
       (m, close) => {
         const inp = U.$('#pg', m); inp.focus();
         U.$('#pgno', m).onclick = close;
         U.$('#pgok', m).onclick = () => {
-          if (parseInt(inp.value, 10) === a * b) { close(); onPass(); } else { inp.value = ''; inp.placeholder = 'حاول مرة أخرى'; }
+          if (parseInt(inp.value, 10) === a * b) { close(); onPass(); } else if (++fails >= 3) { U._pgLock = Date.now() + 60000; close(); U.toast('محاولات كثيرة؛ انتظر دقيقة'); } else { inp.value = ''; inp.placeholder = 'حاول مرة أخرى'; }
         };
       });
   };
