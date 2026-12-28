@@ -14,7 +14,7 @@ const js = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => '/
 html = html.replace(/<!--JS-->[\s\S]*<!--\/JS-->/, () => '<script>\n' + js.replace(/<\/script/gi, '<\\/script') + '\n</script>');
 if (PREVIEW) html = html.replace('<head>', '<head><script>window.KONOZ_PREVIEW=1</script>').replace(/<title>([^<]*)<\/title>/, '<title>$1 (معاينة)</title>');
 fs.writeFileSync(path.join(out, 'index.html'), html);
-for (const f of ['sw.js', 'manifest.webmanifest', 'admin.html', 'privacy.html']) if (fs.existsSync(path.join(src, f))) fs.copyFileSync(path.join(src, f), path.join(out, f));
+for (const f of ['sw.js', 'manifest.webmanifest', 'admin.html', 'privacy.html', 'licenses.txt']) if (fs.existsSync(path.join(src, f))) fs.copyFileSync(path.join(src, f), path.join(out, f));
 fs.mkdirSync(path.join(out, 'js'), { recursive: true }); fs.copyFileSync(path.join(src, FBF), path.join(out, 'js/firebase-config.js'));
 if (fs.existsSync(path.join(src, '.well-known'))) fs.cpSync(path.join(src, '.well-known'), path.join(out, '.well-known'), { recursive: true });
 for (const f of fs.readdirSync(path.join(src, 'icons'))) fs.copyFileSync(path.join(src, 'icons', f), path.join(out, 'icons', f));
