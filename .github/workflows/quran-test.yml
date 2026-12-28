@@ -2,6 +2,9 @@
 name: quran-test
 on:
   workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tests/quran_e2e.py', 'src/js/audio.js', 'src/js/family.js', '.github/workflows/quran-test.yml']
 permissions:
   contents: read
 jobs:
