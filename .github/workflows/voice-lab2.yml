@@ -1,0 +1,54 @@
+# مختبر مقارنة الأصوات العربية (0.7.2): نفس النصوص بستة أصوات مجانية مفتوحة على خوادم GitHub (CPU)، ثم تقييم آلي مساعد.
+# لا يغيّر التطبيق ولا يرفع شيئًا إلى المستودع؛ النتائج في ملف artifact اسمه lab2-results.
+name: voice-lab2
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/tts/lab2/**', '.github/workflows/voice-lab2.yml']
+permissions:
+  contents: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [chatterbox, chatterbox_app, chatterbox_v3, silma, habibi_msa, fasih, piper]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg rubberband-cli librubberband2
+      - name: تثبيت ${{ matrix.voice }}
+        run: |
+          python -m pip install -q --upgrade pip
+          case "${{ matrix.voice }}" in
+            chatterbox|chatterbox_app) bash tools/tts/lab/install.sh chatterbox ;;
+            chatterbox_v3) pip install -q -U chatterbox-tts ;;
+            silma) bash tools/tts/lab/install.sh silma ;;
+            habibi_msa) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q habibi-tts soundfile ;;
+            fasih) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts==0.27.5" huggingface_hub soundfile ;;
+            piper) pip install -q piper-tts ;;
+          esac
+      - run: python tools/tts/lab2/run2.py ${{ matrix.voice }} out/${{ matrix.voice }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'lab2-${{ matrix.voice }}', path: 'out/${{ matrix.voice }}', if-no-files-found: ignore }
+  eval:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: 'lab2-*' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q faster-whisper transformers librosa soundfile
+      - run: python tools/tts/lab2/eval2.py dl dl/results.json
+      - uses: actions/upload-artifact@v4
+        with: { name: lab2-results, path: dl }
