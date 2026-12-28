@@ -427,3 +427,4 @@ svg.em.em-flag { width: 1.45em; height: 1.09em; vertical-align: -0.12em; border-
 .readscr svg.em path { fill: #fff; stroke: #fff; }
 .readscr.on { background: #f97316; box-shadow: 0 4px 0 #c2410c; }
 .readscr:active { transform: translateY(2px); }
+#app:has(#readscr) #view { padding-bottom: 80px; }

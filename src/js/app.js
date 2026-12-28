@@ -1031,7 +1031,7 @@
   /* حزم الصوت لكل قسم: تُحمَّل إلى ذاكرة الجهاز لتعمل دون إنترنت */
   const PACK_CACHE = 'kaudio-v1';
   function packGroups() {
-    const g = {}; Object.values(K.audio.manifest).forEach((f) => { const sec = (f.split('/')[1] || 'عام'); (g[sec] = g[sec] || []).push(f); });
+    const g = {}; Object.values(K.audio.manifest).forEach((f) => { const sec = (f.split('/')[1] || 'عام'); (g[sec] = g[sec] || []).push(K.audio.clipPath ? K.audio.clipPath(f) : f); }); // 0.7.1: الصيغة التي سيشغّلها الجهاز فعلًا
     const q = K.audio.quran; if (q && q.files) g.quran = Object.values(q.files);
     return g;
   }

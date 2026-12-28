@@ -35,7 +35,7 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       # Android SDK مثبّت مسبقًا على خوادم ubuntu-latest (ANDROID_HOME)
       - name: بناء نسخة الويب
-        run: node tools/content/validate.mjs && node tools/build.mjs $BUILD_FLAGS && rm -rf dist/audio/samples
+        run: node tools/content/validate.mjs && node tools/build.mjs $BUILD_FLAGS --ogg-only --no-samples && rm -rf dist/audio/samples && du -sh dist/audio/*
       - name: مفتاح التوقيع (يُولَّد مرة واحدة ويُحفظ مشفّرًا)
         run: |
           mkdir -p tools/android

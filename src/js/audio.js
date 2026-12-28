@@ -44,6 +44,14 @@
   AU.key = (role, t) => AU.hash(role + '|' + AU.clean(t));
   AU.manifest = {}; // {key: 'narration/<القسم>/<key>.mp3'} — يُملأ بعد توليد الملفات
   AU.hasRecorded = () => Object.keys(AU.manifest).length > 0;
+  /* 0.7.1: صيغة Opus (.ogg) بنصف الحجم. تطبيق Android يحمل Opus فقط؛ الويب يحمل الصيغتين ويختار Opus إن دعمه المتصفح، وإلا MP3 */
+  const OGG = (function () {
+    if (typeof window === 'undefined') return false;
+    if (window.KONOZ_AUDIO === 'ogg') return true; if (window.KONOZ_AUDIO === 'mp3') return false;
+    try { const a = document.createElement('audio'); return !!(a.canPlayType && a.canPlayType('audio/ogg; codecs="opus"').replace('no', '')); } catch (e) { return false; }
+  })();
+  AU.ogg = OGG;
+  AU.clipPath = (file, mp3) => (!mp3 && OGG && /^narration\//.test(file) ? file.replace(/\.mp3$/, '.ogg') : file);
   AU.quran = null; // {reciter, name, files:{'112001':'quran/<reciter>/112001.mp3'}}
   /* ---------- حماية القرآن: لا يُنطق أي نص قرآني آليًا أبدًا ----------
      الآيات تُعرف من بطاقات الدروس المعلَّمة quran:true. الآية الكاملة تُشغَّل بالتلاوة البشرية المرخّصة إن وُجدت،
@@ -222,11 +230,15 @@
     if (!file && AU.hasRecorded() && S().deviceFallback === false) { watchdog = setTimeout(fin, 150); return; } // «الأصوات المسجّلة فقط»
     if (file) { // ملف مسجّل مسبقًا: أعلى جودة، ويعمل دون إنترنت بعد تحميله
       // التسجيلات مُبطّأة مسبقًا بجودة عالية؛ السرعة 1 تشغّلها كما هي بلا تمطيط لحظي (التمطيط يسبب تشويشًا ونتعات)
-      const c = clipEl = new Audio(AU.base + file); c.volume = vol('voiceVol', 1); c.preservesPitch = true;
-      if (Math.abs(rate - 1) > 0.02) c.playbackRate = rate;
-      let fell = false; const fallback = () => { if (clipEl !== c || fell) return; fell = true; clipEl = null; if (my === token) tts(text, it, rate, fin); };
-      c.onended = () => { if (clipEl === c) { clipEl = null; fin(); } }; c.onerror = fallback;
-      c.play().catch((e) => { if (e && e.name === 'AbortError') return; fallback(); });
+      const playClip = (mp3) => {
+        const c = clipEl = new Audio(AU.base + AU.clipPath(file, mp3)); c.volume = vol('voiceVol', 1); c.preservesPitch = true;
+        if (Math.abs(rate - 1) > 0.02) c.playbackRate = rate;
+        // إن تعذّر Opus على الويب نجرب MP3، ثم صوت الجهاز
+        let fell = false; const fallback = () => { if (clipEl !== c || fell) return; fell = true; clipEl = null; if (my !== token) return; if (!mp3 && OGG) playClip(true); else tts(text, it, rate, fin); };
+        c.onended = () => { if (clipEl === c) { clipEl = null; fin(); } }; c.onerror = fallback;
+        c.play().catch((e) => { if (e && e.name === 'AbortError') return; fallback(); });
+      };
+      playClip(false);
       return;
     }
     tts(text, it, rate, fin);
