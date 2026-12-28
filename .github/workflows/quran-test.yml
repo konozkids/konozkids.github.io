@@ -1,0 +1,22 @@
+# اختبار تواصل تلاوة القرآن على محرّكي Chrome وSafari (WebKit)، مع الإنترنت ودونه
+name: quran-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q playwright && python -m playwright install --with-deps ${{ matrix.engine }}
+      - run: node tools/build.mjs --preview --no-samples
+      - run: python tests/quran_e2e.py dist ${{ matrix.engine }}

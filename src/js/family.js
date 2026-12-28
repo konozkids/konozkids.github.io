@@ -95,27 +95,25 @@
   const Rec = { audio: null, token: 0, onStop: null, owner: null };
   function recStop() {
     Rec.token++;
-    if (Rec.audio) { const a = Rec.audio; Rec.audio = null; try { a.onended = a.onerror = null; a.pause(); } catch (e) {} }
+    if (Rec.audio) { Rec.audio = null; K.audio.qStop(); }
     if (Rec.onStop) { const f = Rec.onStop; Rec.onStop = null; try { f(); } catch (e) {} }
   }
   F.stopRecitation = recStop;
-  const playFile = (file, my) => new Promise((res) => {
-    if (my !== Rec.token) return res(false);
-    const a = (Rec.audio = new Audio(K.audio.base + file)); const v = K.app.settings().voiceVol; a.volume = v == null ? 1 : v;
-    a.onended = () => res(true); a.onerror = () => res(true);
-    a.play().catch((e) => { if (my === Rec.token && !(e && e.name === 'AbortError')) U.toast('تعذّر تشغيل التلاوة'); res(false); });
-  });
+  // 0.7.2: مشغّل التلاوة الموحّد (تحميل مسبق للآيات التالية، بلا انتظار برمجي)
+  const playFile = (file, my, next) => { if (my !== Rec.token) return Promise.resolve(false); Rec.audio = true;
+    return K.audio.qPlay(file, next, () => my === Rec.token).then((ok) => { if (!ok && my === Rec.token) U.toast('تعذّر تشغيل التلاوة'); return ok; }); };
   const wait = (ms, my) => new Promise((r) => setTimeout(() => r(my === Rec.token), ms));
   /* opts: { rep: 1|3|5, echo: وقت للترديد بعد كل آية, basmala: تُتلى البسملة قبل أول آية, onAyah(a), onStop() } */
   async function recite(n, from, to, opts) {
     opts = opts || {}; const files = (K.audio.quran && K.audio.quran.files) || {};
     K.audio.stop(); recStop(); const my = ++Rec.token; K.audio._ext = recStop; Rec.onStop = opts.onStop || null; Rec.owner = opts.owner || null;
-    if (opts.basmala && n !== 1 && n !== 9 && files['001001']) { if (opts.onAyah) opts.onAyah(0); if (!(await playFile(files['001001'], my)) || !(await wait(300, my))) return; }
+    if (opts.basmala && n !== 1 && n !== 9 && files['001001']) { if (opts.onAyah) opts.onAyah(0); if (!(await playFile(files['001001'], my, [files[akey(n, from)]]))) return; }
     for (let a = from; a <= to; a++) {
       for (let r = 0; r < (opts.rep || 1); r++) {
         if (opts.onAyah) opts.onAyah(a);
-        const t0 = Date.now(); if (!(await playFile(files[akey(n, a)], my)) || my !== Rec.token) return;
-        if (!(await wait(opts.echo ? Math.min(12000, (Date.now() - t0) * 1.1 + 600) : 400, my))) return;
+        const nx = (opts.rep || 1) > 1 && r < (opts.rep || 1) - 1 ? [files[akey(n, a)]] : [a + 1, a + 2].filter((b) => b <= to).map((b) => files[akey(n, b)]);
+        const t0 = Date.now(); if (!(await playFile(files[akey(n, a)], my, nx)) || my !== Rec.token) return;
+        if (opts.echo && !(await wait(Math.min(12000, (Date.now() - t0) * 1.1 + 600), my))) return; // وقت الترديد فقط عند طلبه
       }
     }
     if (my === Rec.token) { if (K.audio._ext === recStop) K.audio._ext = null; recStop(); }

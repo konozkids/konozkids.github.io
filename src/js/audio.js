@@ -72,6 +72,36 @@
       parts.forEach((p, i) => { if (!QI.ayah[p]) QI.ayah[p] = String(n).padStart(3, '0') + String(i + 1).padStart(3, '0'); }); QI.streams.push(' ' + parts.join(' ') + ' '); });
     return QI;
   }
+  /* 0.7.2: مشغّل التلاوة المتواصل. كل ملف آية فيه وقفة القارئ الأصلية في أوله وآخره (نحو ثانية)، فلا نضيف انتظارًا برمجيًا.
+     الآيات التالية تُحمَّل مسبقًا (fetch ← Blob) أثناء تشغيل الحالية، فتبدأ فورًا مع الإنترنت وبدونه (عبر ذاكرة عامل الخدمة).
+     عنصر صوت واحد يُعاد استخدامه: أوثق على Safari في iPhone بعد أول لمسة. لا تغيير على سرعة التلاوة أو صوتها. */
+  const QB = new Map(); // ملف ← وعد بعنوان Blob
+  AU.qPreload = function (file) {
+    if (!file || QB.has(file) || typeof fetch === 'undefined') return QB.get(file);
+    const pr = fetch(AU.base + file).then((r) => (r.ok ? r.blob() : null)).then((b) => (b ? URL.createObjectURL(b) : null)).catch(() => null);
+    QB.set(file, pr);
+    if (QB.size > 8) { const k = QB.keys().next().value; const old = QB.get(k); QB.delete(k); old && old.then((u) => u && setTimeout(() => URL.revokeObjectURL(u), 60000)); }
+    return pr;
+  };
+  let qEl = null;
+  AU.qElement = () => { if (!qEl && typeof Audio !== 'undefined') { qEl = new Audio(); qEl.preload = 'auto'; } return qEl; };
+  /* يشغّل ملف آية ويعيد وعدًا: true عند الانتهاء، false عند الإيقاف أو الفشل. next: ملفات تُحمَّل مسبقًا */
+  AU.qPlay = function (file, next, isLive) {
+    return new Promise((res) => {
+      const el = AU.qElement(); if (!el || !file) return res(false);
+      (next || []).forEach((f) => AU.qPreload(f));
+      const go = (src) => {
+        if (isLive && !isLive()) return res(false);
+        el.onended = () => { el.onended = el.onerror = null; res(true); };
+        el.onerror = () => { el.onended = el.onerror = null; res(true); };
+        el.volume = vol('voiceVol', 1); el.playbackRate = 1; el.src = src;
+        const p = el.play(); if (p && p.catch) p.catch((e) => { if (e && e.name === 'AbortError') return; el.onended = el.onerror = null; res(false); });
+      };
+      const pending = QB.get(file);
+      if (pending) pending.then((u) => go(u || AU.base + file)); else { go(AU.base + file); AU.qPreload(file); }
+    });
+  };
+  AU.qStop = function () { if (qEl) { qEl.onended = qEl.onerror = null; try { qEl.pause(); } catch (e) {} } };
   AU.quranOf = function (t) {
     t = String(t || '');
     if ((t.match(/[ً-ْ]/g) || []).length < 2) return null; // النص القرآني في التطبيق مشكول دائمًا
@@ -215,12 +245,12 @@
     if (qr) { // تلاوة بشرية فقط، أو صمت — لا صوت جهاز ولا صوت مولّد للقرآن
       const q = AU.quran, files = qr.ayat && q && q.files ? qr.ayat.map((k) => q.files[k]) : null;
       if (!files || !files.every(Boolean)) { watchdog = setTimeout(fin, 300); return; }
-      let i = 0;
+      let i = 0; const c = clipEl = AU.qElement();
       const nextAyah = () => {
+        if (clipEl !== c || finished) return;
         if (i >= files.length) { clipEl = null; fin(); return; }
-        const c = clipEl = new Audio(AU.base + files[i++]); c.volume = vol('voiceVol', 1);
-        c.onended = () => { if (clipEl === c && !finished) setTimeout(nextAyah, 400); }; c.onerror = () => { if (clipEl === c) { clipEl = null; fin(); } };
-        c.play().catch(() => { if (clipEl === c) { clipEl = null; fin(); } });
+        const f = files[i++];
+        AU.qPlay(f, files.slice(i, i + 2), () => clipEl === c && !finished).then((ok) => { if (ok) nextAyah(); else if (clipEl === c) { clipEl = null; fin(); } });
       };
       nextAyah(); return;
     }

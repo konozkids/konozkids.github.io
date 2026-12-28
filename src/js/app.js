@@ -496,27 +496,22 @@
       '<p class="muted tiny center">اضغط على أي آية لتبدأ منها. التلاوة تسجيل بشري، ولا يُقرأ القرآن هنا بصوت آلي.</p></div>';
     let audio = null, token = 0;
     const mark = (a) => $$('.ayah', el).forEach((s2) => s2.classList.toggle('on', +s2.dataset.a === a));
-    const stop = () => { token++; if (audio) { audio.pause(); audio = null; } st.playing = false; mark(0); const b = $('#qp', el); if (b) b.textContent = '▶️ استمع للسورة'; };
-    const playOne = (a, my) => new Promise((res) => {
-      if (my !== token) return res(false);
-      audio = new Audio(K.audio.base + files[key(a)]); audio.volume = (A.settings().voiceVol == null ? 1 : A.settings().voiceVol);
-      audio.onended = () => res(true); audio.onerror = () => res(true);
-      audio.play().catch(() => res(false));
-    });
+    const stop = () => { token++; if (audio) { K.audio.qStop(); audio = null; } st.playing = false; mark(0); const b = $('#qp', el); if (b) b.textContent = '▶️ استمع للسورة'; };
+    // 0.7.2: تشغيل متواصل مع تحميل الآيتين التاليتين مسبقًا (الوقفة الأصلية للقارئ داخل الملفات)
+    const playOne = (a, my) => { if (my !== token) return Promise.resolve(false); audio = true;
+      return K.audio.qPlay(files[key(a)], [a + 1, a + 2].filter((b) => b <= x.ayat.length).map((b) => files[key(b)]), () => my === token); };
     const wait = (ms, my) => new Promise((r) => setTimeout(() => r(my === token), ms));
     async function run(from) {
       K.audio.stop(); stop(); const my = ++token; st.playing = true; K.audio._ext = stop; $('#qp', el).textContent = '⏸️ إيقاف';
       if (from === 1 && x.n !== 1 && x.n !== 9 && files['001001']) { // البسملة بصوت الشيخ قبل السورة
-        mark(0); const b0 = new Audio(K.audio.base + files['001001']); audio = b0; b0.volume = (A.settings().voiceVol == null ? 1 : A.settings().voiceVol);
-        const ok0 = await new Promise((res) => { b0.onended = () => res(true); b0.onerror = () => res(true); b0.play().catch(() => res(false)); });
-        if (!ok0 || my !== token || !(await wait(300, my))) return;
+        mark(0); audio = true; const ok0 = await K.audio.qPlay(files['001001'], [files[key(from)], files[key(from + 1)]], () => my === token);
+        if (!ok0 || my !== token) return;
       }
       for (let a = from; a <= x.ayat.length; a++) {
         for (let r = 0; r < st.rep; r++) {
           mark(a); el.querySelector('.ayah.on') && el.querySelector('.ayah.on').scrollIntoView({ block: 'center', behavior: 'smooth' });
           const t0 = Date.now(); const ok = await playOne(a, my); if (!ok || my !== token) return;
-          if (st.echo && !(await wait(Math.min(12000, (Date.now() - t0) * 1.1 + 600), my))) return;
-          else if (!(await wait(350, my))) return;
+          if (st.echo && !(await wait(Math.min(12000, (Date.now() - t0) * 1.1 + 600), my))) return; // وقت الترديد فقط عند طلبه
         }
       }
       if (my !== token) return;
