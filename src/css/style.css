@@ -412,3 +412,18 @@ textarea.code { min-height: 160px; font-size: .75rem; direction: ltr; text-align
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.quick-i{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:0;border-radius:20px;padding:10px 4px;box-shadow:0 4px 0 rgba(0,0,0,.08);min-height:96px;font:inherit}.quick-i b{font-size:1rem}.quick-i:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .review-tag.soft{background:#fff7e6;border-style:dotted;font-weight:600}
 .g2-tile .tile-e svg{width:60px;height:60px;display:block;margin:0 auto 4px}
+
+/* 0.7.1: رسومات موحّدة بدل الإيموجي (js/emoji.js) */
+svg.em { width: 1.2em; height: 1.2em; display: inline-block; vertical-align: -0.22em; flex: none; overflow: visible; }
+svg.em.em-flag { width: 1.45em; height: 1.09em; vertical-align: -0.12em; border-radius: .12em; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.confetti svg.em { width: 1em; height: 1em; }
+/* 0.7.1: أزرار الاستماع بلون موحّد واضح (أزرق = اسمع) */
+.speak, .opt-say, .speak-btn { background: #e3efff; box-shadow: inset 0 0 0 2px #bcd6ff; }
+.speak:active, .opt-say:active { background: #cfe2ff; }
+.opt-say:disabled, .speak:disabled { opacity: .45; }
+/* 0.7.1: زر «اقرأ لي» الثابت للأطفال الذين لا يقرؤون بعد */
+.readscr { position: fixed; inset-inline-start: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 99px; padding: 10px 16px 10px 12px; min-height: 52px; background: #2563eb; color: #fff; font: inherit; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 0 #1e40af, 0 6px 16px rgba(37,99,235,.35); }
+.readscr svg.em { width: 1.5em; height: 1.5em; }
+.readscr svg.em path { fill: #fff; stroke: #fff; }
+.readscr.on { background: #f97316; box-shadow: 0 4px 0 #c2410c; }
+.readscr:active { transform: translateY(2px); }

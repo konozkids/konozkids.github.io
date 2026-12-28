@@ -552,7 +552,7 @@
     function next() {
       if (ri >= rounds.length) return finish();
       const r = rounds[ri]; tries = 0; busy = false; ctx.root.__g2 = { r: r };
-      $$('.g2-lbl', svg).forEach((t) => t.remove()); $$('.hit,.wrong,.show,.paint', svg).forEach((p) => { p.classList.remove('hit', 'wrong', 'show', 'paint'); p.style.removeProperty('--pc'); });
+      $$('.g2-lbl', svg).forEach((t) => t.remove()); const pn = $('.g2-map-note', ctx.body); if (pn) pn.remove(); $$('.hit,.wrong,.show,.paint', svg).forEach((p) => { p.classList.remove('hit', 'wrong', 'show', 'paint'); p.style.removeProperty('--pc'); });
       svg.classList.toggle('arabmode', r.view === 'arab');
       ctx.prog((ri + 1) + ' / ' + rounds.length);
       if (r.kind === 'country') { qt.textContent = 'أين تقع ' + r.c[0] + '؟'; ctx.auto([D.where[r.c[1]]]); }
@@ -566,16 +566,22 @@
       const ok = r.kind === 'country' ? id === r.c[1] : cont.includes(r.k);
       if (ok) {
         busy = true; if (!tries) firstTry++; U.sfx('correct');
-        if (r.kind === 'country') { byId(id).forEach((p) => p.classList.add('hit')); label(id, r.c[0]); G2.speak([G2.praise(), D.thisIs[id]]); }
+        const ps = r.kind === 'country' && id === '275';
+        if (r.kind === 'country') { byId(id).forEach((p) => p.classList.add('hit')); label(id, r.c[0]); G2.speak([G2.praise(), D.thisIs[id]].concat(ps ? D.psNote : [])); if (ps) psNote(); }
         else { $$('.land path, .mk', svg).forEach((p) => { if ((p.dataset.c || '').split(' ').includes(r.k)) { p.classList.add('paint'); p.style.setProperty('--pc', CONT_COL[r.k]); } }); G2.speak([D.painted[r.k]]); }
-        ctx.later(() => { ri++; next(); }, 2300);
+        ctx.later(() => { ri++; next(); }, ps ? 11000 : 2300);
       } else {
         tries++; U.sfx('wrong'); byId(id).forEach((p) => { p.classList.add('wrong'); setTimeout(() => p.classList.remove('wrong'), 900); });
         const nm = nameOf(id);
-        if (tries >= 3 && r.kind === 'country') { byId(r.c[1]).forEach((p) => p.classList.add('show')); G2.speak([nm ? D.thisIs[id] : D.notThis, D.where[r.c[1]]]); }
+        if (tries >= 3 && r.kind === 'country') { byId(r.c[1]).forEach((p) => p.classList.add('show')); G2.speak([nm ? D.thisIs[id] : D.notThis, D.where[r.c[1]]]); if (r.c[1] === '275') psNote(); }
         else if (tries >= 3) { $$('.land path', svg).forEach((p) => { if ((p.dataset.c || '').split(' ').includes(r.k)) p.classList.add('show'); }); G2.speak([D.notThis]); }
         else G2.speak([nm ? D.thisIs[id] : D.notThis].concat(nm ? [G2.C().say.tryAgain] : []));
       }
+    }
+    function psNote() { // توضيح الفرق بين الخريطة التاريخية والخرائط السياسية المعاصرة
+      const w = $('.g2-map-wrap', ctx.body); if (!w || $('.g2-map-note', ctx.body)) return;
+      w.insertAdjacentHTML('afterend', '<div class="g2-map-note" role="note"><b>ℹ️ عن خريطة فلسطين</b><p>' + h(D.psNoteText) + '</p><button class="btn small ghost" data-ps="1">🔊 استمع</button></div>');
+      $('[data-ps]', ctx.body).onclick = () => G2.speak(D.psNote);
     }
     function finish() {
       const n = rounds.length; ctx.result(firstTry >= n - 1 ? 3 : firstTry >= Math.ceil(n / 2) ? 2 : 1, 'أصبت من المحاولة الأولى ' + firstTry + ' من ' + n + '.');

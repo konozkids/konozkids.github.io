@@ -102,6 +102,36 @@
     view().scrollTop = 0; window.scrollTo(0, 0);
     fn(view(), cur.params);
     const tb = $('[data-act=who]'); if (tb) tb.onclick = () => A.go('who');
+    readScreenBtn();
+  }
+  /* 0.7.1: زر «اقرأ لي» ثابت في كل شاشات القوائم: يقرأ العنوان وأسماء الأزرار واحدًا واحدًا مع تمييزها،
+     حتى يتنقل الطفل الذي لا يقرأ بعد بنفسه. الضغط مرة ثانية يوقف القراءة. */
+  const READ_SCREENS = { home: 1, learn: 1, play: 1, me: 1, rewards: 1, store: 1, section: 1, quran: 1, surah: 1, hifz: 1, g2_hub: 1, vxhub: 1, arena: 1, board: 1, online: 1, who: 1, map: 1, knowledge: 1, review: 1, family: 1, report: 1 };
+  A.readItems = function (root) {
+    const seen = new Set(), out = [];
+    const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    $$('h2, h3, .tile, .sec, .ar-entry, .les-row, .lesson-row, .vx-hub-i, .kid, .who-kid, [data-go], button.card', root).forEach((e) => {
+      if (!vis(e) || e.closest('.speak, .opt-say, #readscr, .tabs, #tabs')) return;
+      if (out.some((o) => o.el.contains(e) || e.contains(o.el))) return; // لا نقرأ العنصر وما بداخله مرتين
+      const lab = e.matches('h2, h3') ? e : (e.querySelector('b, strong, h3') || e);
+      const txt = String(lab.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 120 || seen.has(txt)) return;
+      seen.add(txt); out.push({ text: txt, el: e, pause: 380 });
+    });
+    return out;
+  };
+  function readScreenBtn() {
+    const old = $('#readscr'); if (old) old.remove();
+    if (!READ_SCREENS[cur.name] || !P()) return;
+    const b = document.createElement('button'); b.id = 'readscr'; b.className = 'readscr'; b.setAttribute('aria-label', 'اقرأ لي ما في الشاشة');
+    b.innerHTML = '🔊<span>اقرأ لي</span>';
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (K.audio.speaking) { U.stopSpeak(); b.classList.remove('on'); return; }
+      const items = A.readItems(view()); if (!items.length) return;
+      b.classList.add('on'); K.audio.play(items, { onDone: () => b.classList.remove('on') });
+    };
+    $('#app').appendChild(b);
   }
   function tabOf(n) { if (/^g2_/.test(n)) return 'play'; return { vx: 'learn', vxhub: 'learn', hifz: 'home', parent: 'me', arena: 'play', online: 'play', board: 'play', section: 'learn', map: 'learn', review: 'home', knowledge: 'me', quizmenu: 'play', family: 'play', store: 'rewards', settings: 'me', voices: 'me' }[n] || n; }
   function topBar(p) {

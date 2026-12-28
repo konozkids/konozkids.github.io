@@ -55,7 +55,7 @@ def evaluate(ref_n, path, tmp):
 res = {}; t0 = time.time(); stats = {'kept': 0, 'trimmed': 0, 'regen': 0, 'dropped': 0}
 os.makedirs('/tmp/vf', exist_ok=True)
 for i, u in enumerate(units):
-    key, ref_n = u['key'], norm(u['text']); rel = cand.get(key) or f"narration/{u['pack']}/{key}.mp3"
+    key, ref_n = u['key'], norm(u.get('say') or u['text']); rel = cand.get(key) or f"narration/{u['pack']}/{key}.mp3"
     dst = os.path.join(out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
     best = None
     src = os.path.join(root, cand[key]) if key in cand else None
@@ -63,7 +63,7 @@ for i, u in enumerate(units):
         c, heard, p = evaluate(ref_n, src, f'/tmp/vf/{key}.t0.mp3'); best = (c, heard, p, 'orig' if p == src else 'trim')
     if not best or not ok(best[0], ref_n, dur(best[2])):
         vid = sir if u['role'] == 'siraj' else nar
-        text = numbers_to_words(u['text']); text = text.strip() + ('.' if len(text.strip()) < 4 else '')
+        text = numbers_to_words(u.get('say') or u['text']); text = text.strip() + ('.' if len(text.strip()) < 4 else '')
         plan = [(vid, 11), (vid, 23), (vid, 37), (nar, 51)] if TRIES <= 4 else [([vid, 'chatterbox/calm', nar][j % 3], 11 + 13 * j) for j in range(TRIES)]
         short = len(ref_n.replace(' ', '')) <= 10
         if short and TRIES > 4: plan = plan + [('carrier:' + vid, 101 + 7 * j) for j in range(6)]
