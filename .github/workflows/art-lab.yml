@@ -1,0 +1,42 @@
+# مختبر الهوية البصرية (0.7.2): عينات لثلاثة اتجاهات بصرية بنموذج Z-Image-Turbo (رخصة Apache-2.0) عبر stable-diffusion.cpp
+# على معالجات GitHub المجانية (CPU). لا يغيّر التطبيق؛ النتائج في artifact اسمه art-lab-results.
+name: art-lab
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/art/lab/**', '.github/workflows/art-lab.yml']
+permissions:
+  contents: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [story2d, soft3d, bold2d]
+        chunk: ['siraj,world,science', 'story,wudu,salah', 'reward,math,map']
+    steps:
+      - uses: actions/checkout@v4
+      - name: stable-diffusion.cpp
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e; mkdir -p sd && cd sd
+          URL=$(gh api repos/leejet/stable-diffusion.cpp/releases/latest --jq '.assets[] | select(.name|test("Linux";"i")) | select(.name|test("x86|x64|amd64";"i")) | select(.name|test("vulkan|cuda|rocm|hip|sycl";"i")|not) | .browser_download_url' | head -1)
+          echo "asset: $URL"
+          if [ -n "$URL" ]; then curl -sL "$URL" -o sd.zip && unzip -q sd.zip; fi
+          B=$(find . -type f \( -name sd-cli -o -name sd \) | head -1)
+          if [ -z "$B" ]; then cd .. && git clone -q --recursive --depth 1 https://github.com/leejet/stable-diffusion.cpp sdsrc && cmake -S sdsrc -B sdsrc/build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build sdsrc/build -j4 --config Release >/dev/null && B=$(find sdsrc/build -type f \( -name sd-cli -o -name sd \) | head -1) && B=$PWD/$B; else B=$PWD/$B; fi
+          chmod +x "$B"; echo "SD=$B" >> $GITHUB_ENV; "$B" --help | head -3 || true
+      - name: النماذج (Apache-2.0)
+        run: |
+          mkdir -p m
+          curl -sL https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q8_0.gguf -o m/z.gguf
+          curl -sL https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -o m/llm.gguf
+          curl -sL https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors -o m/ae.safetensors
+          ls -la m
+      - run: python3 tools/art/lab/gen.py "$SD" m ${{ matrix.dir }} out '${{ matrix.chunk }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'art-${{ matrix.dir }}-${{ strategy.job-index }}', path: out, if-no-files-found: ignore }

@@ -1,0 +1,22 @@
+{
+ "model": "Z-Image-Turbo (Apache-2.0) عبر stable-diffusion.cpp على معالج GitHub المجاني",
+ "directions": {
+  "story2d": {"title": "أ) حكاية دافئة ثنائية الأبعاد", "desc": "رسم كتب أطفال بألوان غواش مائية ناعمة وإضاءة دافئة وملمس ورقي",
+   "style": "children's picture book illustration, soft gouache and watercolor painting, warm golden light, gentle textured paper, rounded friendly shapes, rich but soft colors, cozy, professional illustrator quality, no text, no letters, no watermark"},
+  "soft3d": {"title": "ب) ثلاثي الأبعاد ناعم", "desc": "مجسمات ثلاثية الأبعاد مستديرة بإضاءة استوديو ناعمة مثل أفلام الرسوم المتحركة",
+   "style": "cute 3D render, soft clay-like stylized characters, rounded shapes, pastel and warm colors, soft studio lighting, subtle ambient occlusion, high quality animated film style, clean background, no text, no letters, no watermark"},
+  "bold2d": {"title": "ج) كرتون حديث بظلال", "desc": "رسم كرتوني ثنائي الأبعاد بخطوط واضحة وظلال ناعمة وألوان زاهية، أقرب لتطبيقات الأطفال الحديثة",
+   "style": "modern 2D cartoon illustration for a kids learning app, clean bold outlines, cel shading with soft gradients, vibrant cheerful colors, expressive characters, high detail, polished professional game art, no text, no letters, no watermark"}
+ },
+ "subjects": [
+  {"id": "siraj", "title": "سراج (الشخصية)", "prompt": "a cute friendly mascot character that is a glowing golden traditional Arabic lantern (fanous) with big round friendly eyes, rosy cheeks and a happy smile, small arms waving, warm inner glow, standing on a simple background"},
+  {"id": "world", "title": "خلفية عالم «ديني الجميل»", "prompt": "a peaceful wide landscape of a beautiful Islamic-style little town at sunset with white domes, a minaret, palm trees, gardens and a fountain, warm sky, inviting game world background, no people"},
+  {"id": "science", "title": "درس العلوم: نمو النبات", "prompt": "educational scene showing the growth of a plant in four clear stages from seed in soil to sprout to small plant to flowering plant, with sun and water drops, side by side, clear and accurate"},
+  {"id": "story", "title": "مشهد قصة: المحفظة الضائعة", "prompt": "an Arab boy about nine years old in modest casual clothes finding a lost wallet on a sidewalk near a traditional market, thoughtful kind expression, street with shops and lanterns, storybook scene"},
+  {"id": "wudu", "title": "الوضوء: غسل اليدين", "prompt": "an Arab boy about seven years old with sleeves rolled up washing his hands under a running tap at a clean sink, water flowing, calm happy expression, clean bathroom with tiles"},
+  {"id": "salah", "title": "الصلاة: السجود", "prompt": "side view of an Arab boy wearing a white cap and modest clothes in sujood prostration on a red prayer rug, forehead and nose touching the rug, palms flat on the rug beside the head, knees and toes on the rug, quiet room with soft light"},
+  {"id": "reward", "title": "الجوائز: صندوق الكنز", "prompt": "an open treasure chest full of golden stars, shiny gems and a gold medal, sparkles, reward for a child, centered object on a soft background"},
+  {"id": "math", "title": "الرياضيات: عدّ التفاح", "prompt": "five red apples neatly arranged in a row on a wooden table and a smiling Arab girl about six years old in a headscarf pointing and counting them, simple clear composition"},
+  {"id": "map", "title": "الجغرافيا: مستكشف الصحراء", "prompt": "two Arab children explorers with a backpack and a paper map walking toward a green oasis with palm trees in a golden desert with dunes and a camel, sense of adventure"}
+ ]
+}
