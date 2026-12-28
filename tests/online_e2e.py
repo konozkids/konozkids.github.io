@@ -33,7 +33,7 @@ with sync_playwright() as p:
         A.wait_for_function(f"window.__netQ && window.__netQ.n === {r}", timeout=20000); B.wait_for_function(f"window.__netQ && window.__netQ.n === {r}", timeout=20000)
         W = A if r % 2 else B; L = B if r % 2 else A
         i = W.evaluate("window.__netQ.q.opts.findIndex(o => o.ok)")
-        W.locator('.ar-opt').nth(i).click(); W.wait_for_timeout(700)
+        W.locator('.ar-opt').nth(i).click(); W.wait_for_selector('.ar-panel.win', timeout=15000)
         j = L.evaluate("window.__netQ.q.opts.findIndex(o => o.ok)"); L.locator('.ar-opt').nth(j).click(force=True)
     A.wait_for_selector('.reward-box, .pane h2', timeout=25000); B.wait_for_selector('.reward-box, .pane h2', timeout=25000)
     ok('تعادل' in A.inner_text('.pane') and 'تعادل' in B.inner_text('.pane'), 'النتيجة 4–4 والتعادل يظهر للاثنين')
