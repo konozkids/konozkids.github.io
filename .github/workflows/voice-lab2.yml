@@ -9,13 +9,22 @@ on:
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      voices: ${{ steps.p.outputs.voices }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "voices=$(python3 -c "import json;print(json.dumps(open('tools/tts/lab2/voices.txt').read().split()))")" >> $GITHUB_OUTPUT
   gen:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        voice: [chatterbox, chatterbox_app, chatterbox_v3, silma, habibi_msa, fasih, piper]
+        voice: ${{ fromJSON(needs.plan.outputs.voices) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +38,7 @@ jobs:
             chatterbox_v3) pip install -q "git+https://github.com/resemble-ai/chatterbox" ;;
             silma) bash tools/tts/lab/install.sh silma ;;
             habibi_msa) pip install -q habibi-tts soundfile && pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu && (pip uninstall -y -q torchcodec || true) ;;
-            fasih) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts==0.27.5" "transformers>=4.52,<4.57" huggingface_hub soundfile ;;
+            fasih) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile ;;
             piper) pip install -q piper-tts ;;
           esac
       - run: python tools/tts/lab2/run2.py ${{ matrix.voice }} out/${{ matrix.voice }}
