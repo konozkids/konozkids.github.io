@@ -1151,7 +1151,7 @@
       render();
       if (K.memoryOnly) setTimeout(() => U.toast('⚠️ الحفظ غير متاح في هذا المتصفح، سيضيع التقدم عند الإغلاق'), 800);
     };
-    K.audio.loadManifest().then(() => setTimeout(() => { const n = Object.values(packGroups()).reduce((x, f) => x + f.length, 0); if (n && (store.state.meta.audioCached || 0) < n) cacheAllAudio(); }, 4000));
+    K.audio.loadManifest().then(() => setTimeout(() => { const n = Object.values(packGroups()).reduce((x, f) => x + f.length, 0); const cn = navigator.connection || {}; if (n && !window.Capacitor && !cn.saveData && cn.type !== 'cellular' && (store.state.meta.audioCached || 0) < n) cacheAllAudio(); }, 4000)); // 0.7: لا حفظ تلقائي داخل تطبيق Android (الأصوات مضمّنة) ولا على بيانات الجوال
     // إن كان التخزين الأساسي فارغًا نحاول الاستعادة من النسخة المرآتية
     if (!store.list().length && typeof indexedDB !== 'undefined') {
       IDB.get().then((json) => { try { if (json && store.replaceState(JSON.parse(json))) U.toast('تمت استعادة التقدم المحفوظ ✅'); } catch (e) {} boot(); });
