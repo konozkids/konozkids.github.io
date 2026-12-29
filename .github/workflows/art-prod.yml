@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/dev']
-    paths: ['tools/art/prod/manifest.json', 'tools/art/prod/round.txt', '.github/workflows/art-prod.yml']
+    paths: ['tools/art/prod/manifest.json', 'tools/art/prod/round.txt', 'tools/art/prod/gen_prod.py', '.github/workflows/art-prod.yml']
 concurrency: { group: art-prod, cancel-in-progress: false }
 permissions:
   contents: read
@@ -53,7 +53,7 @@ jobs:
           curl -sL https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -o m/llm.gguf &
           curl -sL https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors -o m/ae.safetensors &
           wait
-      - run: pip install -q "rembg[cpu]" pillow
+      - run: pip install -q "rembg[cpu]" pillow; lscpu | grep -E "Model name|^CPU\(s\)" || true
       - run: python3 tools/art/prod/gen_prod.py "$SD" m tools/art/prod/manifest.json '${{ matrix.ids }}' out
       - name: حفظ الصور في فرع assets
         if: always()
