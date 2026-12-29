@@ -1,13 +1,17 @@
 """منظومة إنتاج الأصوات v2 (اختبار 50 عينة): Fasih بسرعة +20% من النموذج نفسه (لا تمطيط، فتبقى طبقة الصوت).
 لكل نص: معالجة النص (textproc) ← عدة نسخ ← ثلاثة مدققين مستقلين + فحوص صوتية ← اختيار الأفضل ← بوابة صارمة.
 لا يمر أي تسجيل فشل في أي مدقق: يُعاد توليده، وإن بقي فاشلًا يُعلَّم «مرفوض» ولا يدخل التطبيق.
-الاستخدام: python pipeline.py <samples.json> <shard> <nshards> <out_dir>"""
+التوليد والتحقق في بيئتين منفصلتين (Fasih يحتاج torch 2.5، والمدققون يحتاجون torch أحدث):
+  python pipeline.py gen    <samples.json> <shard> <nshards> <out_dir>   (بيئة Fasih)
+  python pipeline.py verify <samples.json> <shard> <nshards> <out_dir> [final]   (بيئة المدققين)
+تتكرر الجولتان حتى 3 مرات؛ كل جولة تضيف نسخًا جديدة فقط للنصوص التي لم تنجح."""
 import json, os, re, subprocess, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textproc as TP
 
-SAMPLES, SHARD, NSH, OUT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+MODE, SAMPLES, SHARD, NSH, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+FINAL = len(sys.argv) > 6 and sys.argv[6] == 'final'
 SPEED = float(os.environ.get('KZ_SPEED', '1.2'))
 os.makedirs(OUT, exist_ok=True)
 ITEMS = [x for i, x in enumerate(json.load(open(SAMPLES, encoding='utf-8'))) if i % NSH == SHARD]
@@ -18,18 +22,54 @@ MIN_TRIES = {'letter_sound': 5}
 
 def sh(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 
-# ---------- النماذج ----------
-import torch, soundfile as sf, librosa
-from huggingface_hub import snapshot_download
-from TTS.tts.configs.xtts_config import XttsConfig
-from TTS.tts.models.xtts import Xtts
-torch.set_num_threads(os.cpu_count() or 4)
-p = snapshot_download('NightPrince/Fasih-TTS-V1')
-cfg = XttsConfig(); cfg.load_json(os.path.join(p, 'config.json'))
-TTS = Xtts.init_from_config(cfg); TTS.load_checkpoint(cfg, checkpoint_path=os.path.join(p, 'model.pth'), vocab_path=os.path.join(p, 'vocab.json'), use_deepspeed=False); TTS.eval()
-lat = torch.load(os.path.join(p, 'speaker_latents.pt'), map_location='cpu')
-G, SPK = (lat['gpt_cond_latent'], lat['speaker_embedding']) if isinstance(lat, dict) else lat
 
+STATE = os.path.join(OUT, 'state-%d.json' % SHARD)
+state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {x['id']: {'cands': []} for x in ITEMS}
+def save(): json.dump(state, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+def post(raw, wav):
+    """تنظيف وتوحيد: قص الصمت، فلتر خفيف، ثم Loudnorm مرحلتين إلى −16 LUFS وذروة −1.5 dB."""
+    tmp = wav + '.t.wav'
+    sh('-i', raw, '-af', 'highpass=f=60,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,adelay=80,apad=pad_dur=0.25', '-ar', '24000', '-ac', '1', tmp)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+    js = json.loads(r.stderr[r.stderr.rfind('{'):r.stderr.rfind('}') + 1])
+    if js.get('input_i') in ('-inf', None) or js['input_i'].startswith('-inf'): os.replace(tmp, wav); return False
+    sh('-i', tmp, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true'.format(**js), '-ar', '24000', '-ac', '1', wav)
+    os.remove(tmp); return True
+
+
+if MODE == 'gen':
+
+    import torch, soundfile as sf, librosa
+    from huggingface_hub import snapshot_download
+    from TTS.tts.configs.xtts_config import XttsConfig
+    from TTS.tts.models.xtts import Xtts
+    torch.set_num_threads(os.cpu_count() or 4)
+    p = snapshot_download('NightPrince/Fasih-TTS-V1')
+    cfg = XttsConfig(); cfg.load_json(os.path.join(p, 'config.json'))
+    TTS = Xtts.init_from_config(cfg); TTS.load_checkpoint(cfg, checkpoint_path=os.path.join(p, 'model.pth'), vocab_path=os.path.join(p, 'vocab.json'), use_deepspeed=False); TTS.eval()
+    lat = torch.load(os.path.join(p, 'speaker_latents.pt'), map_location='cpu')
+    G, SPK = (lat['gpt_cond_latent'], lat['speaker_embedding']) if isinstance(lat, dict) else lat
+
+    for item in ITEMS:
+        st = state[item['id']]; cs = st['cands']
+        if any(c.get('pass') for c in cs) or len(cs) >= len(SCHED): continue
+        prep = TP.prepare(item, LEX)
+        batch = MIN_TRIES.get(item['kind'], 3) if not cs else 3
+        for k in range(len(cs), min(len(SCHED), len(cs) + batch)):
+            temp, seed = SCHED[k]; torch.manual_seed(seed); np.random.seed(seed)
+            raw = os.path.join(OUT, f"{item['id']}.c{k}.raw.wav"); wav = os.path.join(OUT, f"{item['id']}.c{k}.wav")
+            c = {'cand': k, 'temp': temp, 'seed': seed}
+            try:
+                with torch.inference_mode():
+                    o = TTS.inference(prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
+                sf.write(raw, o['wav'], 24000); post(raw, wav); os.remove(raw)
+            except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
+            cs.append(c); print('gen', item['id'], 'c%d' % k, flush=True)
+        save()
+    raise SystemExit(0)
+
+import torch, librosa
 from faster_whisper import WhisperModel
 WH = WhisperModel('large-v3', device='cpu', compute_type='int8')                          # مدقق 1: الكلمات
 from transformers import pipeline, Wav2Vec2ForCTC, Wav2Vec2Processor
@@ -37,7 +77,7 @@ DI = pipeline('automatic-speech-recognition', model='NightPrince/stt-arabic-whis
 PP = Wav2Vec2Processor.from_pretrained('facebook/wav2vec2-xlsr-53-espeak-cv-ft')            # مدقق 3: الأصوات (حركات قصيرة/طويلة)
 PM = Wav2Vec2ForCTC.from_pretrained('facebook/wav2vec2-xlsr-53-espeak-cv-ft').eval()
 
-# ---------- أدوات المقارنة ----------
+
 def lev(a, b):
     d = list(range(len(b) + 1))
     for i in range(1, len(a) + 1):
@@ -141,33 +181,28 @@ def verify(wav, item, prep):
     r['score'] = round(1 - (0.35 * min(1, r['w_cer']) * (kind != 'letter_sound') + 0.3 * min(1, r['d_cer'] or 1) + 0.35 * min(1, r['v_err'])), 3)
     return r
 
-# ---------- التشغيل ----------
+
 report = []
 for item in ITEMS:
-    prep = TP.prepare(item, LEX); cands = []; t0 = time.time()
-    need = MIN_TRIES.get(item['kind'], 3)
-    for k, (temp, seed) in enumerate(SCHED):
-        torch.manual_seed(seed); np.random.seed(seed)
-        raw = os.path.join(OUT, f"{item['id']}.c{k}.raw.wav"); wav = os.path.join(OUT, f"{item['id']}.c{k}.wav")
-        try:
-            with torch.inference_mode():
-                o = TTS.inference(prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
-            sf.write(raw, o['wav'], 24000); post(raw, wav); os.remove(raw)
-            v = verify(wav, item, prep); v.update({'cand': k, 'temp': temp, 'seed': seed})
-        except Exception as e:
-            v = {'cand': k, 'pass': False, 'score': -1, 'error': repr(e)[:300]}
-        cands.append(v); print(item['id'], 'c%d' % k, 'PASS' if v.get('pass') else 'fail', v.get('w_cer'), v.get('d_cer'), v.get('v_err'), v.get('heard', '')[:50], flush=True)
-        if k + 1 >= need and any(c.get('pass') for c in cands): break
-    ok = [c for c in cands if c.get('pass')]
-    best = max(ok or cands, key=lambda c: c.get('score', -1))
-    status = 'approved_auto' if ok else 'rejected'
-    for c in cands:   # نحتفظ بالأفضل فقط (والمرفوض يبقى للاستماع والتشخيص لا للتطبيق)
+    prep = TP.prepare(item, LEX); cs = state[item['id']]['cands']
+    for c in cs:
+        if 'checks' in c or 'error' in c: continue
+        wav = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
+        try: c.update(verify(wav, item, prep))
+        except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
+        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], flush=True)
+    save()
+    if not FINAL: continue
+    ok = [c for c in cs if c.get('pass')]
+    best = max(ok or cs, key=lambda c: c.get('score', -1))
+    for c in cs:   # نحتفظ بالأفضل فقط؛ المرفوض يبقى للاستماع والتشخيص لا للتطبيق
         f = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
         if c is best and os.path.exists(f): os.replace(f, os.path.join(OUT, f"{item['id']}.wav"))
         elif os.path.exists(f): os.remove(f)
     report.append({'id': item['id'], 'cat': item['cat'], 'kind': item['kind'], 'shown': item['shown'], 'say': item['say'],
                    'tts': prep['tts'], 'expect_diac': prep['expect_diac'], 'expect_ph': ' '.join(prep['expect_ph']),
-                   'missing': prep['missing'], 'note': item.get('note', ''), 'status': status, 'tries': len(cands),
-                   'best': best, 'cands': cands, 'sec': round(time.time() - t0)})
-json.dump(report, open(os.path.join(OUT, f'report-{SHARD}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('done', SHARD, sum(r['status'] == 'approved_auto' for r in report), '/', len(report))
+                   'missing': prep['missing'], 'note': item.get('note', ''), 'status': 'approved_auto' if ok else 'rejected',
+                   'tries': len(cs), 'best': best, 'cands': cs})
+if FINAL:
+    json.dump(report, open(os.path.join(OUT, f'report-{SHARD}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('done', SHARD, sum(r['status'] == 'approved_auto' for r in report), '/', len(report))

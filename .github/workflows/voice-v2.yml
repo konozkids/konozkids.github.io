@@ -33,16 +33,27 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
-      - run: |
-          python -m pip install -q --upgrade pip
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six faster-whisper librosa phonemizer
-      - run: python tools/tts/v2/pipeline.py tools/tts/v2/samples50.json ${{ matrix.shard }} 5 out
+      - name: بيئتان منفصلتان (التوليد بـ torch 2.5 لـ Fasih، والتحقق بـ torch حديث)
+        run: |
+          python -m venv /tmp/vg && python -m venv /tmp/vv
+          /tmp/vg/bin/pip install -q --upgrade pip && /tmp/vv/bin/pip install -q --upgrade pip
+          /tmp/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa
+          /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer
+      - name: الجولات (حتى 3): توليد ← تحقق، وإعادة التوليد فقط لما لم ينجح
+        run: |
+          S=tools/tts/v2/samples50.json; P=tools/tts/v2/pipeline.py
+          for r in 1 2 3; do
+            /tmp/vg/bin/python $P gen $S ${{ matrix.shard }} 5 out
+            /tmp/vv/bin/python $P verify $S ${{ matrix.shard }} 5 out
+          done
+          /tmp/vv/bin/python $P verify $S ${{ matrix.shard }} 5 out final
       - name: تشفير التسجيلات (لا تُرفع أي تسجيلات غير مشفرة)
         if: always()
         run: |
           set -e; set +x; mkdir -p pub
-          cp out/report-*.json pub/ 2>/dev/null || true
+          cp out/report-*.json pub/ 2>/dev/null || cp out/state-*.json pub/ 2>/dev/null || true
           if ls out/*.wav >/dev/null 2>&1; then
             KEY=$(openssl rand -hex 32)
             tar czf a.tgz -C out $(cd out && ls *.wav)
