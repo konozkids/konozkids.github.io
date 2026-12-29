@@ -77,3 +77,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'vp-${{ matrix.chunk }}', path: pub, if-no-files-found: ignore, retention-days: 90 }
+  # سلسلة تلقائية: إن بقيت مقاطع لم تُنتج يبدأ تشغيل جديد، وإلا تبدأ جولة إعادة المحاولة للمرفوض مرة واحدة
+  next:
+    needs: [plan, gen]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          python3 tools/tts/v2/corpus.py corp 40 all
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.name|select(startswith("vp-"))' | sed 's/^vp-//' | sort -u > done.txt
+          LEFT=$(python3 -c "import os;d=set(open('done.txt').read().split());print(sum(1 for f in os.listdir('corp') if f[:-5] not in d))")
+          echo "remaining chunks: $LEFT"
+          if [ "$LEFT" -gt 0 ]; then gh workflow run voice-prod.yml --ref "${{ github.ref_name }}"
+          else gh workflow run voice-retry.yml --ref "${{ github.ref_name }}"; fi
