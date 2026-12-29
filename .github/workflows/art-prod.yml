@@ -1,0 +1,61 @@
+# إنتاج مكتبة كنوز ثلاثية الأبعاد كاملة (اعتمدها صاحب المشروع 28/12/2026): Z-Image-Turbo (Apache-2.0) على معالجات GitHub المجانية.
+# قابل للاستكمال: يتخطى ما أُنتج سابقًا (من أسماء ملفات النتائج)، ويعيد ما فشل. النتائج WebP مضغوطة في ملفات artifacts فقط؛
+# لا يكتب في المستودع، ولا يمس main ولا النسخة العامة، ولا يحوي أي تسجيل صوتي.
+name: art-prod
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/dev']
+    paths: ['tools/art/prod/manifest.json', 'tools/art/prod/round.txt', '.github/workflows/art-prod.yml']
+concurrency: { group: art-prod, cancel-in-progress: false }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { chunks: '${{ steps.p.outputs.chunks }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: ما أُنجز حتى الآن (من أسماء ملفات النتائج السابقة)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p done
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.name|select(startswith("prod-"))' | sed 's/^prod-//' | tr '+' '\n' | while read i; do [ -n "$i" ] && touch "done/$i.webp"; done
+          ls done | wc -l
+      - id: p
+        run: echo "chunks=$(python3 tools/art/prod/plan.py tools/art/prod/manifest.json done 3 200)" >> $GITHUB_OUTPUT
+  gen:
+    needs: plan
+    if: needs.plan.outputs.chunks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        ids: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: stable-diffusion.cpp
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e; mkdir -p sd && cd sd
+          URL=$(gh api repos/leejet/stable-diffusion.cpp/releases/latest --jq '.assets[] | select(.name|test("Linux";"i")) | select(.name|test("x86|x64|amd64";"i")) | select(.name|test("vulkan|cuda|rocm|hip|sycl";"i")|not) | .browser_download_url' | head -1)
+          curl -sL "$URL" -o sd.zip && unzip -q sd.zip
+          B=$(find . -type f \( -name sd-cli -o -name sd \) | head -1); B=$PWD/$B; chmod +x "$B"; echo "SD=$B" >> $GITHUB_ENV
+      - name: النماذج (Apache-2.0)
+        run: |
+          mkdir -p m
+          curl -sL https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q8_0.gguf -o m/z.gguf &
+          curl -sL https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -o m/llm.gguf &
+          curl -sL https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors -o m/ae.safetensors &
+          wait
+      - run: pip install -q "rembg[cpu]" pillow
+      - run: python3 tools/art/prod/gen_prod.py "$SD" m tools/art/prod/manifest.json '${{ matrix.ids }}' out
+      - id: n
+        if: always()
+        run: echo "name=prod-$(ls out/*/*.webp 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/.webp$//' | paste -sd+ -)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.n.outputs.name != 'prod-'
+        with: { name: '${{ steps.n.outputs.name }}', path: out, retention-days: 90 }

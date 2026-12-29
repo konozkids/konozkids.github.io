@@ -1,0 +1,85 @@
+{
+ "kids": {
+  "zaid": {
+   "title": "زيد",
+   "desc": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers",
+   "pose": "",
+   "pal": "teal and navy",
+   "seed": 21
+  },
+  "layan": {
+   "title": "ليان",
+   "desc": "Layan, an Arab girl about 8 years old, light brown skin, soft lilac hijab neatly covering her hair, long-sleeve mustard yellow top, long denim skirt, purple sneakers",
+   "pose": "",
+   "pal": "lilac and mustard",
+   "seed": 22
+  },
+  "omar": {
+   "title": "عمر (11 سنة)",
+   "desc": "Omar, an Arab boy about 11 years old, tan skin, short straight black hair, round glasses, long-sleeve orange hoodie, grey long trousers, blue sneakers",
+   "pose": "holding a tablet, curious smile",
+   "pal": "orange and grey",
+   "seed": 23
+  },
+  "maryam": {
+   "title": "مريم (11 سنة)",
+   "desc": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers",
+   "pose": "holding a book, confident smile",
+   "pal": "coral and turquoise",
+   "seed": 24
+  },
+  "yaman": {
+   "title": "يمان (6 سنوات)",
+   "desc": "Yaman, a small Arab boy about 6 years old, light olive skin, short wavy light brown hair, red long-sleeve t-shirt, beige long trousers, green sneakers",
+   "pose": "jumping happily",
+   "pal": "red and beige",
+   "seed": 25
+  },
+  "salma": {
+   "title": "سلمى (6 سنوات)",
+   "desc": "Salma, a small Arab girl about 6 years old, light brown skin, curly black hair in two puffs, long-sleeve green dress over leggings, yellow shoes",
+   "pose": "hugging a small teddy bear",
+   "pal": "green and yellow",
+   "seed": 26
+  },
+  "khaled": {
+   "title": "خالد بالثوب (8 سنوات)",
+   "desc": "Khaled, an Arab boy about 8 years old, olive skin, short black hair, wearing a clean white thobe and a white knitted prayer cap",
+   "pose": "standing calmly, kind smile",
+   "pal": "white, cream and soft green",
+   "seed": 27
+  }
+ },
+ "adults": {
+  "mother": {
+   "title": "الأم",
+   "desc": "a kind Arab mother in her thirties, warm skin, soft rose hijab, long modest beige dress",
+   "pal": "rose and beige",
+   "seed": 41
+  },
+  "father": {
+   "title": "الأب",
+   "desc": "a kind Arab father in his thirties, short beard, short black hair, light blue long-sleeve shirt, dark trousers",
+   "pal": "light blue and navy",
+   "seed": 42
+  },
+  "grandpa": {
+   "title": "الجد",
+   "desc": "a gentle Arab grandfather, white short beard, white thobe and grey vest, holding a wooden walking cane",
+   "pal": "white, grey and warm wood",
+   "seed": 43
+  },
+  "grandma": {
+   "title": "الجدة",
+   "desc": "a gentle Arab grandmother, warm wrinkled smile, white hijab, long dark green modest dress",
+   "pal": "green and white",
+   "seed": 44
+  },
+  "teacher": {
+   "title": "المعلمة",
+   "desc": "a friendly Arab woman teacher, navy hijab, long-sleeve cardigan and long skirt, holding a book",
+   "pal": "navy and mustard",
+   "seed": 45
+  }
+ }
+}

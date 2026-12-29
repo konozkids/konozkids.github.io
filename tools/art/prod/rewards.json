@@ -1,0 +1,182 @@
+[
+{
+"id": "badge-first",
+"t": "الخطوة الأولى",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small green sprout in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-ten",
+"t": "مستكشف نشيط",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small compass in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-deen",
+"t": "نجم ديني الجميل",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small white mosque dome in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-alam",
+"t": "خبير الجغرافيا",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small globe in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-animals",
+"t": "صديق الحيوانات",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small paw print in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-ulum",
+"t": "بطل العلوم",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small microscope in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-akhlaq",
+"t": "نجم الأخلاق",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small heart made of two hands in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-thaka",
+"t": "العقل الذهبي",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small puzzle piece in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-qasas",
+"t": "قارئ القصص",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small open book in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-lugha",
+"t": "فارس اللغة",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small reed pen and ink pot in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-riyada",
+"t": "بطل الأرقام",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small abacus in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-tarikh",
+"t": "رحالة الزمن",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small hourglass in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-thaqafa",
+"t": "موسوعة صغيرة",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small light bulb in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-streak",
+"t": "المواظب",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small sun rising in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "badge-quran",
+"t": "صاحب القرآن",
+"p": "a shiny round gold medal with a raised rim and a colorful ribbon, in the center a small wooden book stand (rahl) holding a closed green book with no writing in soft 3D",
+"pal": "gold with teal and ruby ribbon"
+},
+{
+"id": "avatar-unicorn",
+"t": "وحيد القرن الملوّن",
+"p": "a cute friendly unicorn with a rainbow mane, head and shoulders, avatar portrait",
+"pal": "pastel rainbow"
+},
+{
+"id": "avatar-dragon",
+"t": "التنين الأخضر",
+"p": "a cute friendly little green dragon, head and shoulders, avatar portrait",
+"pal": "green and gold"
+},
+{
+"id": "avatar-dino",
+"t": "الديناصور",
+"p": "a cute friendly little dinosaur, head and shoulders, avatar portrait",
+"pal": "orange and teal"
+},
+{
+"id": "avatar-dolphin",
+"t": "الدلفين",
+"p": "a cute friendly dolphin jumping, avatar portrait",
+"pal": "ocean blue"
+},
+{
+"id": "avatar-peacock",
+"t": "الطاووس",
+"p": "a cute friendly peacock with open colorful tail, avatar portrait",
+"pal": "teal, blue and gold"
+},
+{
+"id": "avatar-tiger",
+"t": "النمر",
+"p": "a cute friendly little tiger, head and shoulders, avatar portrait",
+"pal": "orange and black"
+},
+{
+"id": "avatar-rocket",
+"t": "الصاروخ",
+"p": "a cute friendly little rocket with a smiling window, flying, avatar portrait",
+"pal": "red, white and blue"
+},
+{
+"id": "avatar-falcon",
+"t": "الصقر",
+"p": "a cute friendly falcon, head and shoulders, avatar portrait",
+"pal": "brown and gold"
+},
+{
+"id": "avatar-camel",
+"t": "الجمل",
+"p": "a cute friendly little camel, head and shoulders, avatar portrait",
+"pal": "sand and orange"
+},
+{
+"id": "avatar-owl",
+"t": "البومة",
+"p": "a cute friendly owl with big eyes, avatar portrait",
+"pal": "purple and amber"
+},
+{
+"id": "reward-box",
+"t": "صندوق المفاجأة",
+"p": "a small glowing mystery gift box with a ribbon and sparkles",
+"pal": "violet and gold"
+},
+{
+"id": "reward-key",
+"t": "مفتاح الكنز",
+"p": "an ornate golden key with a gem",
+"pal": "gold and ruby"
+},
+{
+"id": "reward-scroll",
+"t": "شهادة التقدير",
+"p": "a rolled certificate scroll with a red ribbon and gold seal, no text",
+"pal": "cream, red and gold"
+},
+{
+"id": "reward-crown",
+"t": "تاج البطل",
+"p": "a small golden crown with gems",
+"pal": "gold and emerald"
+},
+{
+"id": "reward-stars",
+"t": "نجوم",
+"p": "three shiny golden stars of different sizes grouped together",
+"pal": "gold"
+}
+]

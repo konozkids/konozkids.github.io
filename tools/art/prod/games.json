@@ -1,0 +1,116 @@
+[
+{
+"id": "letter",
+"t": "صيّاد الحروف",
+"p": "a cheerful fishing scene where a cute fishing rod catches colorful floating letter tiles shapes without readable letters, little waves",
+"pal": "blue and orange"
+},
+{
+"id": "spell",
+"t": "ركّب الكلمة",
+"p": "colorful wooden blocks being stacked into a row by small child hands, playful",
+"pal": "primary colors"
+},
+{
+"id": "story",
+"t": "رتّب القصة",
+"p": "three picture cards in a row showing a seed, a sprout and a flower, with a playful arrow ribbon",
+"pal": "teal and coral"
+},
+{
+"id": "math",
+"t": "سباق الحساب",
+"p": "two small toy race cars racing on a track made of colorful counting beads, motion lines",
+"pal": "red, yellow and blue"
+},
+{
+"id": "tf",
+"t": "صح أم خطأ؟",
+"p": "a big green round button and a big red round button side by side on a game console, playful",
+"pal": "green and red"
+},
+{
+"id": "odd",
+"t": "أين المختلف؟",
+"p": "a row of identical yellow rubber ducks with one blue duck different, magnifying glass above",
+"pal": "yellow and blue"
+},
+{
+"id": "diff",
+"t": "اكتشف الاختلافات",
+"p": "two side by side small picture frames of the same garden with tiny differences, magnifying glass",
+"pal": "green and pink"
+},
+{
+"id": "puzzle",
+"t": "البازل",
+"p": "colorful jigsaw puzzle pieces fitting together in mid-air",
+"pal": "purple and orange"
+},
+{
+"id": "worldmap",
+"t": "خريطة العالم",
+"p": "a soft toy globe with a small airplane flying around it and a red map pin",
+"pal": "blue and green"
+},
+{
+"id": "ear",
+"t": "أذن ذكية",
+"p": "a big friendly cartoon ear with soft sound waves and musical sparkles",
+"pal": "peach and violet"
+},
+{
+"id": "shop",
+"t": "المتجر الصغير",
+"p": "a tiny toy market stall with fruits, a small scale and coins",
+"pal": "warm orange and green"
+},
+{
+"id": "lab",
+"t": "مختبر العلوم",
+"p": "glowing colorful flasks and a small microscope with bubbles",
+"pal": "violet and lime"
+},
+{
+"id": "riddle",
+"t": "مغامرة الألغاز",
+"p": "a treasure map scroll with a dotted path and a small treasure chest, no text",
+"pal": "gold and teal"
+},
+{
+"id": "memory",
+"t": "بطاقات الذاكرة",
+"p": "a grid of face-down colorful cards with two flipped cards showing matching apples",
+"pal": "pink and blue"
+},
+{
+"id": "pattern",
+"t": "أكمل النمط",
+"p": "a row of colorful beads in a repeating pattern with one empty slot glowing",
+"pal": "rainbow colors"
+},
+{
+"id": "quiz",
+"t": "المسابقات",
+"p": "a game show podium with a big glowing buzzer button and confetti",
+"pal": "red and gold"
+},
+{
+"id": "capitals",
+"t": "العواصم",
+"p": "small famous-looking generic city landmarks on a tiny round planet, no text",
+"pal": "sky blue and sand"
+},
+{
+"id": "family",
+"t": "مع العائلة",
+"p": "an Arab family of four, mother in hijab, playing a board game together on a rug, happy",
+"pal": "warm cozy colors"
+},
+{
+"id": "coop",
+"t": "تحدٍّ تعاوني",
+"p": "two Arab children, one girl in hijab, high-fiving next to a finished puzzle",
+"pal": "teal and coral"
+}
+]
