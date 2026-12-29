@@ -66,7 +66,7 @@ for fn, grp, out in [('lessons.json', 'lessons', 768), ('vx.json', 'vx', 768), (
         for k, c in {**CH['kids'], **CH['adults']}.items():
             desc = desc.replace('{' + k + '}', c['desc'])
         add(x['id'], grp, x['t'], desc, x.get('pal', 'vibrant clean colors'), cut=x.get('cut', False),
-            w=x.get('w', 960 if grp == 'stories' else 832), h=x.get('h', 704 if grp == 'stories' else 832), seed=x.get('seed', 42),
+            w=x.get('w', 896 if grp == 'stories' else 768), h=x.get('h', 640 if grp == 'stories' else 768), seed=x.get('seed', 42),
             review=x.get('review', ''), src=x.get('src', []), out=out)
 
 json.dump({'style': STYLE, 'assets': A}, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
