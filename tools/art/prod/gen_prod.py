@@ -4,14 +4,23 @@ import json, os, subprocess, sys, time
 SD, M, MAN, IDS, OUT = sys.argv[1:6]
 A = {a['id']: a for a in json.load(open(MAN, encoding='utf-8'))['assets']}
 from PIL import Image
-os.makedirs(OUT, exist_ok=True); sess = None
+os.makedirs(OUT, exist_ok=True); sess = None; FA = [os.environ.get('KZ_FA', '1') == '1']
 for aid in IDS.split(','):
     a = A[aid]; png = os.path.join(OUT, aid + '.png'); t0 = time.time()
-    cmd = [SD, '--diffusion-model', os.path.join(M, 'z.gguf'), '--llm', os.path.join(M, 'llm.gguf'), '--vae', os.path.join(M, 'ae.safetensors'),
-           '-p', a['prompt'], '--cfg-scale', '1.0', '--sampling-method', 'euler', '--steps', '8', '-W', str(a['w']), '-H', str(a['h']),
-           '-s', str(a['seed']), '-t', str(os.cpu_count() or 4), '-o', png]
-    r = subprocess.run(cmd, capture_output=True, text=True); ok = r.returncode == 0 and os.path.exists(png)
-    log = {'id': aid, 'group': a['group'], 'ok': ok, 'sec': round(time.time() - t0), 'err': '' if ok else (r.stderr or '')[-400:]}
+    # 0.8 (تسريع بلا مساس بالجودة): الصور التي تُعرض بـ512 بكسل تُولَّد بـ640 بدل 768 (أكبر من حجم العرض، وأسرع بنحو الثلث)،
+    # ومع الانتباه السريع (flash attention) إن دعمه البرنامج؛ وإلا يُعاد التوليد بالطريقة السابقة نفسها.
+    W, H = (640, 640) if (a['w'], a['h']) == (768, 768) and a['out'] <= 512 else (a['w'], a['h'])
+    base = [SD, '--diffusion-model', os.path.join(M, 'z.gguf'), '--llm', os.path.join(M, 'llm.gguf'), '--vae', os.path.join(M, 'ae.safetensors'),
+            '-p', a['prompt'], '--cfg-scale', '1.0', '--sampling-method', 'euler', '--steps', '8', '-W', str(W), '-H', str(H),
+            '-s', str(a['seed']), '-t', str(os.cpu_count() or 4), '-o', png]
+    r = None
+    if FA[0]:
+        r = subprocess.run(base + ['--diffusion-fa'], capture_output=True, text=True)
+        if r.returncode != 0 or not os.path.exists(png): FA[0] = False; r = None
+    if r is None: r = subprocess.run(base, capture_output=True, text=True)
+    ok = r.returncode == 0 and os.path.exists(png)
+    tl = [l.strip()[-120:] for l in (r.stdout + r.stderr).splitlines() if 'taking' in l or 'completed' in l][-6:]
+    log = {'id': aid, 'group': a['group'], 'ok': ok, 'sec': round(time.time() - t0), 'size': f'{W}x{H}', 'fa': FA[0], 'timing': tl, 'err': '' if ok else (r.stderr or '')[-400:]}
     if ok:
         im = Image.open(png).convert('RGB')
         if a['cut']:

@@ -61,6 +61,8 @@ def post(raw, wav):
 
 
 if MODE == 'gen':
+    if not any(not any(c.get('pass') for c in state[x['id']]['cands']) and len(state[x['id']]['cands']) < len(SCHED) for x in ITEMS):
+        print('gen: nothing left'); raise SystemExit(0)
 
     import torch, soundfile as sf, librosa
     from huggingface_hub import snapshot_download
@@ -77,7 +79,7 @@ if MODE == 'gen':
         st = state[item['id']]; cs = st['cands']
         if any(c.get('pass') for c in cs) or len(cs) >= len(SCHED): continue
         prep = TP.prepare(item, LEX)
-        batch = MIN_TRIES.get(item['kind'], 3) if not cs else 3
+        batch = MIN_TRIES.get(item['kind'], int(os.environ.get('KZ_FIRST', '3'))) if not cs else 3   # 0.8: KZ_FIRST=1 يولّد مرشحًا واحدًا أولًا، والمزيد فقط عند الرفض
         # كلمات لم يسمعها المدققان في النسخ السابقة: نطيل مدّها الأخير قليلًا في النص المعطى للنموذج (ألف المثنى، ياء المتكلم...)
         missed = {w for c in cs for w in (c.get('missed_words') or [])}
         if missed:
@@ -271,11 +273,13 @@ def verify(wav, item, prep, trimmed=False):
     return r
 
 
+EARLY = float(os.environ.get('KZ_EARLY', '2'))   # 0.8: 0.85 = يكفي نجاح واحد بدرجة ≥ 0.85؛ 2 = تعطيل
 report = []
 for item in ITEMS:
     prep = TP.prepare(item, LEX); cs = state[item['id']]['cands']
     for c in cs:
         if 'checks' in c or 'error' in c: continue
+        if any(x.get('pass') and x.get('score', 0) >= EARLY for x in cs): c.update({'pass': False, 'score': -1, 'skipped': 'early_pass'}); continue
         wav = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
         try: c.update(verify(wav, item, prep))
         except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})

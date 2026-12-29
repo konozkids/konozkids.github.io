@@ -62,7 +62,7 @@ jobs:
         with: { name: 'retry-plan-${{ github.run_id }}', path: retry }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng; lscpu | grep -E 'Model name|^CPU\(s\)' || true
       - name: بيئتان منفصلتان (التوليد بـ torch 2.5 لـ Fasih، والتحقق بـ torch حديث)
         run: |
           python -m venv /tmp/vg && python -m venv /tmp/vv
@@ -72,10 +72,10 @@ jobs:
           /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           /tmp/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer
       - name: 'إعادة المحاولة ببذور جديدة — حتى 3 جولات توليد وتحقق'
-        env: { KZ_ALL: '1', KZ_SEED_OFFSET: '${{ needs.plan.outputs.round }}000' }
+        env: { KZ_ALL: '1', KZ_SEED_OFFSET: '${{ needs.plan.outputs.round }}000', KZ_FIRST: '1', KZ_EARLY: '0.85' }
         run: |
           S=retry/${{ matrix.chunk }}.json; P=tools/tts/v2/pipeline.py
-          for r in 1 2 3; do
+          for r in 1 2 3 4; do
             /tmp/vg/bin/python $P gen $S 0 1 out
             /tmp/vv/bin/python $P verify $S 0 1 out
           done

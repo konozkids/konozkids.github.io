@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng; lscpu | grep -E 'Model name|^CPU\(s\)' || true
       - name: بيئتان منفصلتان (التوليد بـ torch 2.5 لـ Fasih، والتحقق بـ torch حديث)
         run: |
           python -m venv /tmp/vg && python -m venv /tmp/vv
@@ -50,11 +50,11 @@ jobs:
           /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           /tmp/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer
       - name: 'الجولات حتى 3 — توليد ثم تحقق، وإعادة التوليد فقط لما لم ينجح'
-        env: { KZ_ALL: '1' }
+        env: { KZ_ALL: '1' , KZ_FIRST: '1', KZ_EARLY: '0.85' }
         run: |
           python3 tools/tts/v2/corpus.py corp 40 all
           S=corp/${{ matrix.chunk }}.json; P=tools/tts/v2/pipeline.py
-          for r in 1 2 3; do
+          for r in 1 2 3 4; do
             /tmp/vg/bin/python $P gen $S 0 1 out
             /tmp/vv/bin/python $P verify $S 0 1 out
           done
