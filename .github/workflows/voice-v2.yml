@@ -2,11 +2,9 @@
 # الترخيص لم يُحسم بعد: التسجيلات لا تُرفع إلا مشفّرة بالمفتاح العام tools/tts/v2/lab_pub.pem (لا يفتحها إلا صاحب المفتاح الخاص، وهو خارج المستودع).
 # التقارير النصية (النتائج والتشكيل) غير مشفرة. لا يغيّر التطبيق ولا يكتب في المستودع.
 name: voice-v2
+# تشغيل يدوي فقط (مرحلة المختبر انتهت؛ الإنتاج في voice-prod) حتى لا يستهلك مهام مكررة
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/**']
-    paths: ['tools/tts/v2/pipeline.py', 'tools/tts/v2/textproc.py', 'tools/tts/v2/samples50.json', 'tools/tts/v2/lexicon.json', 'tools/tts/v2/only.txt', '.github/workflows/voice-v2.yml']
 permissions:
   contents: read
 jobs:
