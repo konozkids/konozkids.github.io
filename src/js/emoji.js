@@ -2,12 +2,18 @@
    فيبدو التطبيق متطابقًا على كل الأجهزة. النص الأصلي يبقى للنطق والبحث (aria-label)، ولا يتغير أي محتوى أو معرّف. */
 (function () {
   if (typeof document === 'undefined' || !K.EMO) return;
+  const I3 = K.IMG3 || {};   // 0.8: صور كنوز ثلاثية الأبعاد (img/3d) لها الأولوية؛ وإن لم تُنتج بعد يبقى الرسم الحالي
   const RE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*|[\u{1F1E6}-\u{1F1FF}]{2}/gu;
   const TEST = /[\u{1F1E6}-\u{1F1FF}]|\p{Extended_Pictographic}/u;
   const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, TITLE: 1, svg: 1, SVG: 1 };
   const NS = 'http://www.w3.org/2000/svg';
-  const look = (e) => K.EMO[e] || K.EMO[e.replace(/\uFE0F/g, '')] || K.EMO[e + '\uFE0F'];
+  const look3 = (e) => I3[e] || I3[e.replace(/\uFE0F/g, '')] || I3[e + '\uFE0F'];
+  const look = (e) => look3(e) || K.EMO[e] || K.EMO[e.replace(/\uFE0F/g, '')] || K.EMO[e + '\uFE0F'];
   function make(e, d) {
+    if (typeof d === 'string') { // صورة ثلاثية الأبعاد: النص الأصلي يبقى داخل العنصر (مخفيًا) فلا تتغير مفاتيح النطق
+      const w = document.createElement('span'); w.className = 'em em3'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', e);
+      w.innerHTML = '<img src="' + d + '" alt="" loading="lazy" decoding="async" draggable="false"><span class="em3t">' + e + '</span>'; return w;
+    }
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]); s.setAttribute('class', d[3] ? 'em em-flag' : 'em');
     s.setAttribute('role', 'img'); s.setAttribute('focusable', 'false');
