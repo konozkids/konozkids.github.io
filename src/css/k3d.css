@@ -122,3 +122,11 @@ img.mascot.m3 { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(201, 13
 .k3-me-p .stat div { border-radius: 22px; box-shadow: 0 5px 0 #ece6fa, 0 10px 16px rgba(40, 30, 90, .1); }
 .k3-me-p .card { border-radius: 26px; }
 .bar-row img.bar3 { width: 30px; height: 30px; object-fit: contain; vertical-align: middle; }
+/* لعبة الذاكرة (0.8): ظهر البطاقة بارز بنجمة سراج بدل علامة الاستفهام */
+.mem { border-radius: 22px; background: linear-gradient(160deg, #ffc94a, var(--pri)); box-shadow: 0 6px 0 var(--pri-d), 0 10px 16px rgba(217, 122, 0, .25); transition: transform .08s, box-shadow .08s; }
+.mem:active:not(.open):not(.done) { transform: translateY(4px); box-shadow: 0 2px 0 var(--pri-d); }
+.mem .f { font-size: 0; display: grid; place-items: center; width: 100%; height: 100%; }
+.mem .f::before { content: ''; width: 46%; aspect-ratio: 1; background: #fff7d6; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 3px 0 rgba(180, 90, 0, .35)); }
+.mem.open, .mem.done { box-shadow: 0 6px 0 #e4def6, 0 10px 16px rgba(40, 30, 90, .1); }
+.mem.done { box-shadow: 0 6px 0 #22a35a, 0 10px 16px rgba(22, 163, 74, .2); }
+.mem .b span.em3 { width: 70%; height: 70%; }
