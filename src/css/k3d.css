@@ -130,3 +130,13 @@ img.mascot.m3 { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(201, 13
 .mem.open, .mem.done { box-shadow: 0 6px 0 #e4def6, 0 10px 16px rgba(40, 30, 90, .1); }
 .mem.done { box-shadow: 0 6px 0 #22a35a, 0 10px 16px rgba(22, 163, 74, .2); }
 .mem .b span.em3 { width: 70%; height: 70%; }
+/* الألعاب الثماني (0.8): الشريط والبطاقات والخيارات والنتيجة بالهوية البارزة — الرسوم داخل اللعبة كما هي */
+.g2-top { background: linear-gradient(180deg, #fff, #f6f3ff); border-radius: 0 0 24px 24px; box-shadow: 0 6px 0 #e4def6, 0 10px 18px rgba(40, 30, 90, .1); }
+.g2-ti3 { width: 34px; height: 34px; object-fit: contain; vertical-align: middle; filter: drop-shadow(0 3px 3px rgba(40, 30, 90, .2)); }
+.g2-snd-opt, .g2-o, .g2-shop-item, .g2-org, .g2-lab-obj, .g2-hub-i, .g2-tap { border-radius: 22px !important; box-shadow: 0 6px 0 #ddd6f3, 0 10px 16px rgba(40, 30, 90, .1) !important; transition: transform .08s, box-shadow .08s; }
+.g2-snd-opt:active, .g2-o:active, .g2-shop-item:active, .g2-org:active, .g2-hub-i:active, .g2-tap:active { transform: translateY(4px); box-shadow: 0 2px 0 #ddd6f3 !important; }
+.g2-say { box-shadow: 0 4px 0 #bcd6ff; }
+.g2-result .g2-stars span { filter: drop-shadow(0 4px 0 rgba(201, 135, 0, .45)); }
+.g2-result { padding-top: 10px; }
+.g2-hub3 { width: 72px; height: 72px; object-fit: contain; display: block; margin: 0 auto 4px; filter: drop-shadow(0 6px 6px rgba(40, 30, 90, .18)); }
+.g2-ti3 { width: 30px !important; height: 30px !important; }

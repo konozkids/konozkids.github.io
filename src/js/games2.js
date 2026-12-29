@@ -137,12 +137,13 @@
   G2.svgPt = function (svg, x, y) { const m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 }; const p = new DOMPoint(x, y).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; };
 
   /* ---------- إطار الشاشة: زر رجوع، عنوان، 🔊، تقدم، ونتيجة بالنجوم ---------- */
+  const G3I = { spot: 'diff', sounds: 'ear', logic: 'riddle', puzzle: 'puzzle', worldmap: 'worldmap', shop: 'shop', lab: 'lab', body: 'quiz' }; // 0.8: أيقونة اللعبة ثلاثية الأبعاد في الشريط
   G2.frame = function (el, id, prm) {
     const A = K.app, p = A.store.active(), meta = G2.C().meta[id], reg = (K.games2 || []).find((g) => g.id === id) || {};
     const top = document.getElementById('top'), tabs = document.getElementById('tabs');
     if (top) top.style.display = 'none'; if (tabs) tabs.style.display = 'none';
     el.innerHTML = '<div class="g2 g2--' + id + '"><div class="g2-top"><button class="btn back g2-back" aria-label="رجوع">→ رجوع</button>' +
-      '<b class="g2-title"><span class="g2-ti">' + (reg.icon || '') + '</span>' + h(meta.t) + '</b><span class="g2-prog"></span>' +
+      '<b class="g2-title"><span class="g2-ti">' + (G3I[id] && K.ART3 && K.ART3['game-' + G3I[id]] ? '<img class="g2-ti3" src="' + K.ART3['game-' + G3I[id]] + '" alt="" decoding="async">' : (reg.icon || '')) + '</span>' + h(meta.t) + '</b><span class="g2-prog"></span>' +
       '<button class="g2-say" aria-label="استمع إلى التعليمات">🔊</button></div><div class="g2-body"></div></div>';
     const root = $('.g2', el), body = $('.g2-body', el);
     const ctx = { el: el, root: root, body: body, p: p, band: G2.band(p), id: id, prm: prm || {}, meta: meta, cur: [meta.intro], t0: Date.now() };
@@ -1209,7 +1210,7 @@
   K.app._S.g2_hub = function (el) {
     const p = K.app.store.active(); const best = (p && p.g2) || {};
     el.innerHTML = '<div class="pane g2-hub"><button class="btn back" data-act="back">→ رجوع</button><h2>🎲 ألعاب الاكتشاف</h2><div class="g2-hub-grid">' +
-      K.games2.map((g) => '<button class="g2-hub-i" data-g="' + g.id + '">' + g.icon + '<b>' + h(g.t) + '</b><small>' + h(g.d) + '</small>' + (typeof best[g.id] === 'number' ? '<span class="g2-hub-st">' + '★'.repeat(best[g.id]) + '</span>' : '') + '</button>').join('') + '</div></div>';
+      K.games2.map((g) => '<button class="g2-hub-i" data-g="' + g.id + '">' + (G3I[g.id] && K.ART3 && K.ART3['game-' + G3I[g.id]] ? '<img class="g2-hub3" src="' + K.ART3['game-' + G3I[g.id]] + '" alt="" loading="lazy" decoding="async">' : g.icon) + '<b>' + h(g.t) + '</b><small>' + h(g.d) + '</small>' + (typeof best[g.id] === 'number' ? '<span class="g2-hub-st">' + '★'.repeat(best[g.id]) + '</span>' : '') + '</button>').join('') + '</div></div>';
     $$('[data-act=back]', el).forEach((b) => b.onclick = () => K.app.back());
     $$('[data-g]', el).forEach((b) => b.onclick = () => K.app.go('g2_' + b.dataset.g));
   };

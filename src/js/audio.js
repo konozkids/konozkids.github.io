@@ -95,6 +95,9 @@
         el.onended = () => { el.onended = el.onerror = null; res(true); };
         el.onerror = () => { el.onended = el.onerror = null; res(true); };
         el.volume = vol('voiceVol', 1); el.playbackRate = 1; el.src = src;
+        // 0.8: صمت طويل في بداية بعض ملفات الآيات (حتى 0.9 ث) كان يقطع التلاوة المتواصلة؛ نتخطى الزائد عن ربع ثانية دون تعديل الملف الأصلي
+        const sk = AU.quran && AU.quran.lead && AU.quran.lead[file];
+        if (sk) { const seek = () => { try { if (el.currentTime < sk) el.currentTime = sk; } catch (e) {} }; if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true }); }
         const p = el.play(); if (p && p.catch) p.catch((e) => { if (e && e.name === 'AbortError') return; el.onended = el.onerror = null; res(false); });
       };
       const pending = QB.get(file);
