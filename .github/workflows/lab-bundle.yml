@@ -15,9 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: r
-        run: echo "ids=$(grep -oE '^[0-9]+' tools/lab-runs.txt | tr '\n' ' ')" >> $GITHUB_OUTPUT
+        run: echo "ok" 
       - name: تنزيل
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: for id in ${{ steps.r.outputs.ids }}; do mkdir -p bundle/$id && gh run download $id -R ${{ github.repository }} -D bundle/$id || echo "تعذّر $id"; done; du -sh bundle/*
+        run: |
+          # كل سطر: رقم التشغيل ثم (اختياريًا) اسم الملف المطلوب منه فقط
+          grep -E '^[0-9]+' tools/lab-runs.txt | while read id name; do
+            mkdir -p bundle/$id
+            if [ -n "$name" ]; then gh run download $id -R ${{ github.repository }} -n "$name" -D bundle/$id/$name || echo "تعذّر $id $name"
+            else gh run download $id -R ${{ github.repository }} -D bundle/$id || echo "تعذّر $id"; fi
+          done; du -sh bundle/*
       - uses: actions/upload-artifact@v4
         with: { name: konoz-lab-bundle, path: bundle }
