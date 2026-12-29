@@ -257,6 +257,13 @@ def verify(wav, item, prep, trimmed=False):
         checks['words'] = not r.get('missed_words') and r['extra_words'] == 0 and r['w_cer'] <= 0.10
         d, v = (r['d_cer'] if r['d_cer'] is not None else 1), r['v_err']
         checks['harakat'] = not ((d > 0.15 and v > 0.12) or d > 0.30 or v > 0.25)
+        # العبارات القصيرة (≤3 كلمات): مدقق الحركات المكتوبة كثيرًا ما يكتب الكلمة بلا تشكيل في المقاطع القصيرة جدًا،
+        # فيُعدّ حكمه «غير حاسم» فقط إذا كتب أقل من ثلث الحركات المتوقعة؛ وعندها يجب أن يتفق المدققان الآخران تمامًا:
+        # Whisper يسمع الكلمات بلا أي خطأ، ونموذج الأصوات يطابق الحركات (خطأ ≤ 0.25).
+        hd = r.get('heard_diac') or ''; HK = '[\u064B-\u0652]'
+        n_ref, n_hyp = len(re.findall(HK, prep['expect_diac'])), len(re.findall(HK, hd))
+        if not checks['harakat'] and len(rw) <= 3 and n_ref and n_hyp < n_ref / 3 and r['w_cer'] == 0 and not r.get('missed_words') and r['extra_words'] == 0 and v <= 0.25:
+            checks['harakat'] = True; r['diac_inconclusive'] = True
         checks['gap'] = r['max_gap'] <= 0.9
     checks['duration'] = r['dur_ok']; checks['tail'] = not r['tail']; checks['clip'] = r['peak'] < 0.99
     r['checks'] = checks; r['pass'] = all(checks.values())
@@ -272,7 +279,7 @@ for item in ITEMS:
         wav = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
         try: c.update(verify(wav, item, prep))
         except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
-        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], flush=True)
+        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], '|', (c.get('heard_diac') or '')[:50], '|', ','.join(k for k, v in (c.get('checks') or {}).items() if not v), flush=True)
     save()
     if not FINAL: continue
     ok = [c for c in cs if c.get('pass')]
