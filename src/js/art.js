@@ -979,8 +979,9 @@
       function finishSteps() { stop(); if (V.order) orderGame(); else success(false); }
       /* نشاط «رتّب الخطوات» */
       function orderGame() {
-        const n = p && p.band === 1 ? Math.min(6, N) : N;
-        const cards = V.steps.slice(0, n).map((s, k) => ({ k: k, t: s.k }));
+        const OS = V.steps.slice(V.orderFrom || 0, V.orderTo || N); // 0.8: الأذان: ألفاظه فقط، بلا التمهيد والإقامة والترديد
+        const n = p && p.band === 1 ? Math.min(6, OS.length) : OS.length;
+        const cards = OS.slice(0, n).map((s, k) => ({ k: k, t: s.k }));
         const mixed = U.shuffle(cards); let next = 0, mistakes = 0;
         el.innerHTML = '<div class="pane vx vx-order"><div class="vx-top"><button class="btn back" id="vxb">→ رجوع</button><b class="vx-title">🧩 ' + h(V.title) + '</b></div>' +
           U.say(ui().order || '', 'explain') + '<ol class="vx-built" id="vxl"></ol><div class="vx-cards" id="vxo">' +

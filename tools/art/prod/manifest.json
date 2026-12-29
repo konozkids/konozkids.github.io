@@ -2,6 +2,81 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "obj-gazelle",
+"group": "objects",
+"title": "🦌",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🦌"
+],
+"prompt": "a single slender gazelle standing in profile, light sandy tan coat with a dark brown stripe along its side, white belly, thin legs, short curved ringed horns, Arabian desert gazelle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-hand-right",
+"group": "objects",
+"title": "🫱",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🫱"
+],
+"prompt": "a single child's open RIGHT hand seen from the palm side, fingers pointing up, the thumb sticking out to the LEFT side of the image, a small green star sticker on the palm, plain background, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-fajr",
+"group": "objects",
+"title": "🌄",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌄"
+],
+"prompt": "a calm dawn landscape before sunrise: dark blue sky fading to a thin band of pale white light along the horizon above low hills, a few fading stars, the sun is NOT visible, no sun disc, no rays, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-sujud",
+"group": "people",
+"title": "🧎",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "هيئة الجلوس",
+"src": [
+"🧎"
+],
+"prompt": "side view of an Arab boy about 8 years old in a clean white thobe praying on a green prayer rug in sujud prostration: forehead and nose touching the rug, both palms flat on the rug beside his head, elbows raised off the ground, knees on the rug and toes bent touching the rug, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-ruku",
+"group": "people",
+"title": "🙇",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "هيئة الجلوس",
+"src": [
+"🙇"
+],
+"prompt": "side view of an Arab boy about 8 years old in a clean white thobe praying on a green prayer rug in the ruku position: upper body bent forward at the hips with his back flat and level like a table, head in line with the back, both palms resting on his knees, legs straight, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
 "id": "g2-bird",
 "group": "objects",
 "title": "bird",
@@ -350,7 +425,9 @@
 "seed": 11,
 "out": 512,
 "review": "",
-"src": [],
+"src": [
+"🥫"
+],
 "prompt": "a single shiny silver aluminium drink can with no writing, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
 },
 {
@@ -1731,7 +1808,8 @@
 "src": [
 "🌄"
 ],
-"prompt": "a single sunrise over mountains, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single sunrise over mountains, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f4e2",
@@ -2123,7 +2201,8 @@
 "src": [
 "🥫"
 ],
-"prompt": "a single food can, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single food can, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f50b",
@@ -2303,7 +2382,8 @@
 "src": [
 "🧎"
 ],
-"prompt": "an Arab boy kneeling on a prayer rug, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "an Arab boy kneeling on a prayer rug, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1fa91",
@@ -2924,7 +3004,8 @@
 "src": [
 "🙇"
 ],
-"prompt": "an Arab child bowing his head politely, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "an Arab child bowing his head politely, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f4f1",
@@ -4365,7 +4446,8 @@
 "src": [
 "🫱"
 ],
-"prompt": "a single right hand reaching, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single right hand reaching, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1faf2",
@@ -4380,7 +4462,8 @@
 "src": [
 "🫲"
 ],
-"prompt": "a single left hand reaching, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single left hand reaching, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f30c",
@@ -9170,7 +9253,7 @@
 "out": 768,
 "review": "مراجعة شرعية",
 "src": [
-"adhan-7"
+"adhan-6"
 ],
 "prompt": "a mosque under a deep blue pre-dawn sky with the first light on the horizon, a few stars, houses still sleeping, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
 },
@@ -11257,7 +11340,8 @@
 "src": [
 "🦌"
 ],
-"prompt": "a single deer, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single deer, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f428",

@@ -8,6 +8,11 @@ have = {}
 for r, _, fs in os.walk(IMG):
     for f in fs:
         if f.endswith('.webp'): have[f[:-5]] = os.path.relpath(os.path.join(r, f), SRC).replace(os.sep, '/')
+# 0.8: اليد اليسرى = صورة اليد اليمنى معكوسة أفقيًا (لا تُولَّد مرتين حتى لا تختلط اليمنى باليسرى)
+if 'obj-hand-right' in have and 'obj-hand-left' not in have:
+    from PIL import Image, ImageOps
+    src_ = os.path.join(SRC, have['obj-hand-right']); dst_ = src_.replace('obj-hand-right', 'obj-hand-left')
+    ImageOps.mirror(Image.open(src_)).save(dst_, 'WEBP', quality=90); have['obj-hand-left'] = have['obj-hand-right'].replace('obj-hand-right', 'obj-hand-left')
 emo, art, review = {}, {}, {}
 REJ = {a['id'] for a in M if a.get('reject')}   # صور رُفضت بعد المراجعة البصرية: لا تُستعمل، ويُنتج بديلها بمعرّف جديد
 for k in REJ: have.pop(k, None)
@@ -22,11 +27,12 @@ for k in have:
 # صور المتجر (الشخصيات الجديدة) تحل محل رموزها أينما ظهرت
 for e, aid in {'🦄': 'avatar-unicorn', '🐉': 'avatar-dragon', '🦖': 'avatar-dino', '🐬': 'avatar-dolphin', '🦚': 'avatar-peacock', '🐯': 'avatar-tiger', '🚀': 'avatar-rocket', '🦅': 'avatar-falcon', '🐫': 'avatar-camel', '🦉': 'avatar-owl'}.items():
     if aid in have: emo.setdefault(e, have[aid])   # عناصر v3 (سراج والجزر...) بأسمائها
+if 'obj-hand-left' in have: emo['🫲'] = have['obj-hand-left']
 # 0.8: أفراد العائلة في شاشات العائلة والمنافسة والملف
 for e, aid in {'👨': 'adult-father', '👩': 'adult-mother', '👴': 'adult-grandpa', '👵': 'adult-grandma'}.items():
     if aid in have: emo.setdefault(e, have[aid])
 # الشروحات: خطوة → صورة (مع إعادة استعمال الصور المتطابقة)
-REUSE = {'wudu': {1: 'wudu-hands'}, 'salah': {7: 'vx-salah-5'}, 'adhan': {2: 'vx-adhan-1', 3: 'vx-adhan-1', 4: 'vx-adhan-1', 5: 'vx-adhan-1', 6: 'vx-adhan-1'},
+REUSE = {'wudu': {1: 'wudu-hands'}, 'salah': {7: 'vx-salah-5'}, 'adhan': {2: 'vx-adhan-1', 3: 'vx-adhan-1', 4: 'vx-adhan-1', 5: 'vx-adhan-1', 7: 'vx-adhan-1'},
          'plant': {0: 'plant-seed', 1: 'vx-plant-roots', 2: 'plant-sprout', 3: 'plant-young', 4: 'plant-flower', 5: 'vx-plant-fruit', 6: 'lesson-ul-03'}, 'body': {7: 'lesson-ul-01'}}
 vx = {}
 for a in M:
