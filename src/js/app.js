@@ -621,7 +621,7 @@
     const slides = L.cards.concat([{ e: '🌟', t: 'مثال: ' + L.example, ex: true }]);
     const top = '<div class="les-top" style="--c:' + s.color + '"><button class="btn icon" data-act="back">✖</button><b>' + L.emoji + ' ' + h(L.title) + '</b><span class="pts-live">+' + st.pts + ' ⭐</span></div>';
     if (st.phase === 'intro') {
-      el.innerHTML = '<div class="pane lesson">' + top + reviewTag(L) + '<div class="les-intro" style="--soft:' + s.soft + '"><div class="big-e">' + L.emoji + '</div><h2>' + h(L.title) + '</h2>' + U.say(L.intro, 'wow') +
+      el.innerHTML = '<div class="pane lesson">' + top + reviewTag(L) + '<div class="les-intro" style="--soft:' + s.soft + '"><div class="big-e">' + (img3('lesson-' + L.id, 'les3') || L.emoji) + '</div><h2>' + h(L.title) + '</h2>' + U.say(L.intro, 'wow') +
         '<button class="btn primary huge" id="start">📖 ابدأ الدرس</button><button class="btn ghost wide" id="show">▶️ شاهد واستمع (عرض مسموع)</button>' +
         (L.vx && C.vx && C.vx[L.vx] && S.vx ? '<button class="btn ghost wide vx-btn" ' + goAttr('vx', { id: L.vx }) + '>🎬 شرح مصوّر تفاعلي: ' + h(C.vx[L.vx].title) + '</button>' : '') +
         '<p class="muted small">⏱️ ' + Math.max(3, Math.min(7, Math.round(slides.length * 0.5 + L.q.length * 0.6))) + ' دقائق تقريبًا</p></div></div>';
@@ -702,7 +702,7 @@
     if (st.i < pages.length) {
       const pg = pages[st.i];
       el.innerHTML = '<div class="pane lesson"><div class="les-top"><button class="btn icon" data-act="back">✖</button><b>📚 ' + h(L.title) + '</b><span>' + (st.i + 1) + '/' + pages.length + '</span></div>' +
-        '<div class="page"><div class="scene">' + pg.e + '</div><p class="slide-t">' + sentHTML(pg.t) + '</p>' + NARR + '</div>' +
+        '<div class="page"><div class="scene">' + ((K.STORY3 && K.STORY3[L.id] && K.STORY3[L.id][st.i]) ? '<img class="scene3" src="' + K.STORY3[L.id][st.i] + '" alt="" decoding="async">' : pg.e) + '</div><p class="slide-t">' + sentHTML(pg.t) + '</p>' + NARR + '</div>' +
         '<div class="row nav"><button class="btn ghost" id="pv"' + (st.i ? '' : ' disabled') + '>→ السابق</button><button class="btn primary" id="nx">' + (st.i === pages.length - 1 ? 'النهاية ←' : 'الصفحة التالية ←') + '</button></div></div>';
       const nx = () => { st.i++; A.go('story', { id: L.id, st: st }, true); };
       const pbox = $('.page', el);

@@ -17,7 +17,31 @@ for a in M:
     if a.get('review'): review[a['id']] = a['review']
 for k in have:
     art.setdefault(k, have[k])   # عناصر v3 (سراج والجزر...) بأسمائها
+# الشروحات: خطوة → صورة (مع إعادة استعمال الصور المتطابقة)
+REUSE = {'wudu': {1: 'wudu-hands'}, 'salah': {7: 'vx-salah-5'}, 'adhan': {2: 'vx-adhan-1', 3: 'vx-adhan-1', 4: 'vx-adhan-1', 5: 'vx-adhan-1', 6: 'vx-adhan-1'},
+         'plant': {0: 'plant-seed', 1: 'vx-plant-roots', 2: 'plant-sprout', 3: 'plant-young', 4: 'plant-flower', 5: 'vx-plant-fruit', 6: 'lesson-ul-03'}, 'body': {7: 'lesson-ul-01'}}
+vx = {}
+for a in M:
+    if a['group'] == 'vx' and a['id'] in have:
+        k = a['src'][0]; v, n = k.rsplit('-', 1)
+        if n.isdigit(): vx.setdefault(v, {})[int(n)] = {'src': have[a['id']], 'review': a.get('review', '')}
+for v, m in REUSE.items():
+    for n, aid in m.items():
+        if aid in have and n not in vx.get(v, {}): vx.setdefault(v, {})[n] = {'src': have[aid], 'review': 'مراجعة شرعية' if v in ('wudu', 'salah', 'adhan') else ''}
+# القصص: صفحة → صورة (المشهد يغطي صفحاته، والصفحات بعده حتى المشهد التالي)
+story = {}
+for a in M:
+    if a['group'] == 'stories' and a['id'] in have:
+        sid, pg = a['src'][0].split(':')
+        if not sid.startswith('qs-'): continue
+        first = int(pg.split('-')[0]); story.setdefault(sid, {})[first] = have[a['id']]
+for sid, m in story.items():
+    ks = sorted(m); filled = {}
+    for i in range(0, 12):
+        prev = [k for k in ks if k <= i]
+        if prev: filled[i] = m[prev[-1]]
+    story[sid] = filled
 js = ('/* مولّد آليًا: tools/art/prod/build_imgmap.py — صور كنوز ثلاثية الأبعاد (Z-Image-Turbo، Apache-2.0). */\n'
-      'K.IMG3=' + json.dumps(emo, ensure_ascii=False) + ';\nK.ART3=' + json.dumps(art, ensure_ascii=False) + ';\nK.ART3_REVIEW=' + json.dumps(review, ensure_ascii=False) + ';\n')
+      'K.IMG3=' + json.dumps(emo, ensure_ascii=False) + ';\nK.VX3=' + json.dumps(vx, ensure_ascii=False) + ';\nK.STORY3=' + json.dumps(story, ensure_ascii=False) + ';\nK.ART3=' + json.dumps(art, ensure_ascii=False) + ';\nK.ART3_REVIEW=' + json.dumps(review, ensure_ascii=False) + ';\n')
 open(os.path.join(SRC, 'js', 'img3d.js'), 'w', encoding='utf-8').write(js)
 print('emoji', len(emo), 'art', len(art), 'review', len(review))

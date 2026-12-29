@@ -961,7 +961,9 @@
       function show(k, noRead) {
         stop(); i = Math.max(0, Math.min(N - 1, k));
         const st = V.steps[i];
-        $('#vxs').innerHTML = art.scene(st.scene, { label: st.k, cls: 'vx-scene' + (art.motionOK() ? ' vx-in' : '') });
+        const p3 = K.VX3 && K.VX3[prm.id] && K.VX3[prm.id][i]; // 0.8: صورة ثلاثية الأبعاد للخطوة إن أُنتجت
+        $('#vxs').innerHTML = p3 ? '<div class="vx-scene vx3' + (art.motionOK() ? ' vx-in' : '') + '"><img src="' + p3.src + '" alt="' + U.esc(st.k) + '" decoding="async">' + (p3.review ? '<span class="rv3">' + U.esc(p3.review) + '</span>' : '') + '</div>'
+          : art.scene(st.scene, { label: st.k, cls: 'vx-scene' + (art.motionOK() ? ' vx-in' : '') });
         $('#vxn').textContent = (i + 1) + '/' + N; $('#vxk').textContent = st.k; $('#vxt').textContent = st.t;
         U.$$('.vx-dot', el).forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('seen', j < i); });
         $('#vxp').disabled = i === 0;
