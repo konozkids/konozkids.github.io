@@ -22,6 +22,9 @@ for k in have:
 # صور المتجر (الشخصيات الجديدة) تحل محل رموزها أينما ظهرت
 for e, aid in {'🦄': 'avatar-unicorn', '🐉': 'avatar-dragon', '🦖': 'avatar-dino', '🐬': 'avatar-dolphin', '🦚': 'avatar-peacock', '🐯': 'avatar-tiger', '🚀': 'avatar-rocket', '🦅': 'avatar-falcon', '🐫': 'avatar-camel', '🦉': 'avatar-owl'}.items():
     if aid in have: emo.setdefault(e, have[aid])   # عناصر v3 (سراج والجزر...) بأسمائها
+# 0.8: أفراد العائلة في شاشات العائلة والمنافسة والملف
+for e, aid in {'👨': 'adult-father', '👩': 'adult-mother', '👴': 'adult-grandpa', '👵': 'adult-grandma'}.items():
+    if aid in have: emo.setdefault(e, have[aid])
 # الشروحات: خطوة → صورة (مع إعادة استعمال الصور المتطابقة)
 REUSE = {'wudu': {1: 'wudu-hands'}, 'salah': {7: 'vx-salah-5'}, 'adhan': {2: 'vx-adhan-1', 3: 'vx-adhan-1', 4: 'vx-adhan-1', 5: 'vx-adhan-1', 6: 'vx-adhan-1'},
          'plant': {0: 'plant-seed', 1: 'vx-plant-roots', 2: 'plant-sprout', 3: 'plant-young', 4: 'plant-flower', 5: 'vx-plant-fruit', 6: 'lesson-ul-03'}, 'body': {7: 'lesson-ul-01'}}
