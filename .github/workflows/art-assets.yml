@@ -1,0 +1,27 @@
+# ينقل صور المكتبة الثلاثية المنتجة سابقًا (ملفات prod-* في artifacts) إلى فرع assets — بموافقة صاحب المشروع 29/12/2026.
+# يُشغَّل يدويًا أو بتعديل tools/art/prod/collect.txt. لا يمس main ولا claude/dev، ولا ينقل أي تسجيل صوتي.
+name: art-assets
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/dev']
+    paths: ['tools/art/prod/collect.txt']
+concurrency: { group: art-assets, cancel-in-progress: false }
+permissions: { contents: write, actions: read }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تنزيل ملفات الصور السابقة
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir -p z out
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|startswith("prod-"))|.id' | sort -u > ids.txt
+          wc -l < ids.txt
+          while read id; do gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > z/$id.zip && unzip -qo z/$id.zip -d out || echo "تعذر $id"; done < ids.txt
+          find out -name '*.webp' | wc -l
+          find out -type f ! -name '*.webp' -delete
+      - name: حفظ في فرع assets
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/art/prod/push_assets.sh out "صور كنوز — نقل الدفعات السابقة"

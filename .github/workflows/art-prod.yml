@@ -1,6 +1,6 @@
 # إنتاج مكتبة كنوز ثلاثية الأبعاد كاملة (اعتمدها صاحب المشروع 28/12/2026): Z-Image-Turbo (Apache-2.0) على معالجات GitHub المجانية.
-# قابل للاستكمال: يتخطى ما أُنتج سابقًا (من أسماء ملفات النتائج)، ويعيد ما فشل. النتائج WebP مضغوطة في ملفات artifacts فقط؛
-# لا يكتب في المستودع، ولا يمس main ولا النسخة العامة، ولا يحوي أي تسجيل صوتي.
+# قابل للاستكمال: يتخطى ما أُنتج سابقًا (من فرع assets ومن أسماء ملفات النتائج)، ويعيد ما فشل.
+# الصور WebP تُحفظ في فرع assets فقط (بموافقة صاحب المشروع 29/12/2026) وفي artifacts احتياطًا؛ لا يمس main ولا النسخة العامة، ولا يحوي أي تسجيل صوتي.
 name: art-prod
 on:
   workflow_dispatch:
@@ -22,11 +22,13 @@ jobs:
         run: |
           mkdir -p done
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.name|select(startswith("prod-"))' | sed 's/^prod-//' | tr '+' '\n' | while read i; do [ -n "$i" ] && touch "done/$i.webp"; done
+          git fetch -q --depth 1 origin assets 2>/dev/null && git ls-tree -r --name-only FETCH_HEAD | grep '\.webp$' | xargs -rn1 basename | while read f; do touch "done/$f"; done || true
           ls done | wc -l
       - id: p
         run: echo "chunks=$(python3 tools/art/prod/plan.py tools/art/prod/manifest.json done 3 200)" >> $GITHUB_OUTPUT
   gen:
     needs: plan
+    permissions: { contents: write, actions: read }
     if: needs.plan.outputs.chunks != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -53,6 +55,10 @@ jobs:
           wait
       - run: pip install -q "rembg[cpu]" pillow
       - run: python3 tools/art/prod/gen_prod.py "$SD" m tools/art/prod/manifest.json '${{ matrix.ids }}' out
+      - name: حفظ الصور في فرع assets
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash tools/art/prod/push_assets.sh out "صور كنوز — مهمة ${{ strategy.job-index }}"
       - id: n
         if: always()
         run: echo "name=prod-$(ls out/*/*.webp 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/.webp$//' | paste -sd+ -)" >> $GITHUB_OUTPUT
