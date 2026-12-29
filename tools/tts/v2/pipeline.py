@@ -20,7 +20,27 @@ ITEMS = [x for i, x in enumerate(ALL) if i % NSH == SHARD]
 LEX = TP.lexicon()
 # جدول المحاولات: 3 نسخ أولًا، ثم حتى 9 بحرارة مختلفة إن لم تنجح أي نسخة
 SCHED = [(0.65, 11), (0.65, 22), (0.65, 33), (0.5, 44), (0.75, 55), (0.55, 66), (0.7, 77), (0.6, 88), (0.8, 99)]
-MIN_TRIES = {'letter_sound': 5}
+MIN_TRIES = {'letter_sound': 5, 'letter_name': 4}
+# الحروف المفردة: تُولَّد داخل جملة قصيرة ثم يُقصّ الحرف وحده (النموذج يضيف حركات للحرف الوحيد)
+CARRIER = {'letter_sound': 'قُلْ مَعِي: ', 'letter_name': 'اسْمُهُ: '}
+def segs_of(y, sr):
+    f = int(0.02 * sr); n = len(y) // f
+    if n < 3: return []
+    rms = np.sqrt(np.mean(y[:n * f].reshape(n, f) ** 2, axis=1) + 1e-12); db = 20 * np.log10(rms)
+    on = db > (db.max() - 32); out = []; st = None
+    for i, v in enumerate(on):
+        if v and st is None: st = i
+        if not v and st is not None: out.append([st * 0.02, i * 0.02]); st = None
+    if st is not None: out.append([st * 0.02, n * 0.02])
+    return [x for x in out if x[1] - x[0] >= 0.04]
+def crop_tail(raw):
+    import soundfile as sf
+    y, sr = sf.read(raw); y = y if y.ndim == 1 else y.mean(1); S = segs_of(y, sr)
+    gaps = [(S[i + 1][0] - S[i][1], i) for i in range(len(S) - 1)]
+    gaps = [g for g in gaps if g[0] >= 0.12 and S[-1][1] - S[g[1] + 1][0] <= 1.6]
+    if not gaps: raise RuntimeError('لم يُعثر على فاصل بين جملة التمهيد والحرف')
+    g, i = max(gaps); a = max(0, S[i + 1][0] - 0.06); b = min(len(y) / sr, S[-1][1] + 0.12)
+    sf.write(raw, y[int(a * sr):int(b * sr)], sr)
 
 def sh(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
 
@@ -64,8 +84,10 @@ if MODE == 'gen':
             c = {'cand': k, 'temp': temp, 'seed': seed}
             try:
                 with torch.inference_mode():
-                    o = TTS.inference(prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
-                sf.write(raw, o['wav'], 24000); post(raw, wav); os.remove(raw)
+                    o = TTS.inference(CARRIER.get(item['kind'], '') + prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
+                sf.write(raw, o['wav'], 24000)
+                if item['kind'] in CARRIER: crop_tail(raw)
+                post(raw, wav); os.remove(raw)
             except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
             cs.append(c); print('gen', item['id'], 'c%d' % k, flush=True)
         save()
@@ -90,6 +112,30 @@ def lev(a, b):
 def base_words(t):
     t = TP.strip(t); t = re.sub('[إأآٱ]', 'ا', t).replace('ى', 'ي').replace('ة', 'ه').replace('ـ', '')
     return re.sub(r'[^\u0621-\u064A ]+', ' ', t).split()
+WASL = [set()]
+def wvariants(ref, i, tanw=()):
+    w = ref[i]; nxt = ref[i + 1] if i + 1 < len(ref) else ''
+    v = {w, w.replace('ه', 'ت')}
+    if i in tanw and w.endswith('ا'): v.add(w[:-1])                          # ألف تنوين الفتح فقط (لا ألف المثنى)
+    if w.endswith('ه'): v |= {w[:-1] + 'ة', w[:-1] + 'ت', w[:-1]}
+    if i in WASL[0] and w[-1:] in 'يوا' and len(w) > 2: v.add(w[:-1])           # المد يقصر قبل همزة الوصل
+    return v
+def word_misses(ref, hyp, tanw=()):
+    """كلمات المرجع التي لم يسمعها المدقق (محاذاة كلمات مع السماح بظواهر الوصل والوقف)."""
+    n, m = len(ref), len(hyp); D = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1): D[i][0] = i
+    for j in range(m + 1): D[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i][j] = min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (hyp[j - 1] not in wvariants(ref, i - 1, tanw)))
+    i, j, miss = n, m, set()
+    while i > 0 and j > 0:
+        if D[i][j] == D[i - 1][j - 1] + (hyp[j - 1] not in wvariants(ref, i - 1, tanw)):
+            if hyp[j - 1] not in wvariants(ref, i - 1, tanw): miss.add(i - 1)
+            i, j = i - 1, j - 1
+        elif D[i][j] == D[i - 1][j] + 1: miss.add(i - 1); i -= 1
+        else: j -= 1
+    miss |= set(range(i)); return miss, max(0, m - n)
 def full_chars(t): return re.sub(r'[^\u0621-\u0652 ]+', '', t.replace('\u0670', '')).replace(' ', '')
 VMAP = {'a': 'a', 'ɑ': 'a', 'æ': 'a', 'ɐ': 'a', 'ʌ': 'a', 'ə': 'a', 'ɛ': 'a', 'i': 'i', 'ɪ': 'i', 'e': 'i', 'u': 'u', 'ʊ': 'u', 'o': 'u', 'ɔ': 'u'}
 def ph_vowels(tokens):
@@ -137,11 +183,18 @@ def verify(wav, item, prep):
     hw = base_words(heard)
     r['w_cer'] = round(min(lev(''.join(rf), ''.join(hw)) / max(1, len(''.join(rf))) for rf in refs), 3)
     r['extra_words'] = max(0, len(hw) - max(len(rf) for rf in refs))
+    rw = base_words(prep['expect_diac']); DT = re.findall('[\u0621-\u0652\u0670]+', item['say'])
+    TW = {i for i, w in enumerate(DT) if '\u064B' in w}; WASL[0] = {i for i in range(len(DT) - 1) if DT[i + 1][0] == 'ا'}
+    m1, _ = word_misses(rw, hw, TW); r['_m1'] = m1
     # 2) Whisper المدرَّب على التشكيل (الحركات مكتوبة)
     try:
         hd = DI(wav)['text'].strip(); r['heard_diac'] = hd
         ref = full_chars(prep['expect_diac']); r['d_cer'] = round(lev(ref, full_chars(hd)) / max(1, len(ref)), 3)
-    except Exception as e: r['d_cer'] = None; r['diac_err'] = repr(e)[:120]
+        m2, _ = word_misses(rw, base_words(hd), TW)
+        miss = sorted(r['_m1'] & m2)                                   # كلمة لم يسمعها المدققان كلاهما = خطأ مؤكد
+        r['missed_words'] = [rw[i] for i in miss]; r['suspect_words'] = [rw[i] for i in sorted(r['_m1'] ^ m2)]
+    except Exception as e: r['d_cer'] = None; r['diac_err'] = repr(e)[:120]; r['missed_words'] = [rw[i] for i in sorted(r['_m1'])]
+    r.pop('_m1', None)
     # 3) نموذج الأصوات (wav2vec2 espeak) — مستقل عن Whisper
     with torch.inference_mode():
         lg = PM(PP(y, sampling_rate=16000, return_tensors='pt').input_values).logits
@@ -174,9 +227,9 @@ def verify(wav, item, prep):
         checks['vowels'] = r['v_err'] <= 0.34
         checks['diac_asr'] = r['d_cer'] is not None and r['d_cer'] <= 0.4
     else:
-        checks['words'] = r['w_cer'] <= 0.10 and r['extra_words'] == 0
-        checks['diac_asr'] = r['d_cer'] is not None and r['d_cer'] <= 0.20
-        checks['vowels'] = r['v_err'] <= 0.25
+        checks['words'] = not r.get('missed_words') and r['extra_words'] == 0 and r['w_cer'] <= 0.10
+        checks['diac_asr'] = r['d_cer'] is not None and r['d_cer'] <= 0.15
+        checks['vowels'] = r['v_err'] <= 0.20
         checks['gap'] = r['max_gap'] <= 0.9
     checks['duration'] = r['dur_ok']; checks['tail'] = not r['tail']; checks['clip'] = r['peak'] < 0.99
     r['checks'] = checks; r['pass'] = all(checks.values())
@@ -207,6 +260,6 @@ for item in ITEMS:
                    'tries': len(cs), 'best': best, 'cands': cs})
 if FINAL:
     json.dump(report, open(os.path.join(OUT, f'report-{SHARD}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    slim = [{k: v for k, v in r.items() if k != 'cands'} | {'cands': [{k: c.get(k) for k in ('cand', 'temp', 'pass', 'score', 'w_cer', 'd_cer', 'v_err', 'c_err', 'checks', 'heard', 'heard_diac', 'error')} for c in r['cands']]} for r in report]
+    slim = [{k: v for k, v in r.items() if k != 'cands'} | {'cands': [{k: c.get(k) for k in ('cand', 'temp', 'pass', 'score', 'w_cer', 'd_cer', 'v_err', 'c_err', 'checks', 'heard', 'heard_diac', 'missed_words', 'suspect_words', 'error')} for c in r['cands']]} for r in report]
     print('REPORT_JSON:' + json.dumps(slim, ensure_ascii=False))
     print('done', SHARD, sum(r['status'] == 'approved_auto' for r in report), '/', len(report))
