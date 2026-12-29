@@ -2,6 +2,51 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "obj-eye",
+"group": "objects",
+"title": "👁️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"👁️"
+],
+"prompt": "a single friendly cartoon human eye seen from the front with white sclera, brown iris, black pupil, eyelashes and an eyebrow above, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-palette",
+"group": "objects",
+"title": "🎨",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🎨"
+],
+"prompt": "a single wooden artist paint palette with a thumb hole and six bright paint blobs in red, yellow, blue, green, orange and purple, with a small paintbrush, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-halfmoon",
+"group": "objects",
+"title": "🌗",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌗"
+],
+"prompt": "a single round moon disc where exactly the right half is bright yellow and the left half is dark grey, first quarter half moon phase, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
 "id": "obj-gazelle",
 "group": "objects",
 "title": "🦌",
@@ -3185,7 +3230,8 @@
 "src": [
 "👁️"
 ],
-"prompt": "a single one eye, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single one eye, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f41b",
@@ -3245,7 +3291,8 @@
 "src": [
 "🌗"
 ],
-"prompt": "a single half moon, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single half moon, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f3a8",
@@ -3260,7 +3307,8 @@
 "src": [
 "🎨"
 ],
-"prompt": "a single paint palette, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single paint palette, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f308",
