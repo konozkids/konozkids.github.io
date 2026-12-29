@@ -137,7 +137,7 @@
   G2.svgPt = function (svg, x, y) { const m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 }; const p = new DOMPoint(x, y).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; };
 
   /* ---------- إطار الشاشة: زر رجوع، عنوان، 🔊، تقدم، ونتيجة بالنجوم ---------- */
-  const G3I = { spot: 'diff', sounds: 'ear', logic: 'riddle', puzzle: 'puzzle', worldmap: 'worldmap', shop: 'shop', lab: 'lab', body: 'quiz' }; // 0.8: أيقونة اللعبة ثلاثية الأبعاد في الشريط
+  const G3I = K.G3I = { spot: 'diff', sounds: 'ear', logic: 'riddle', puzzle: 'puzzle', worldmap: 'worldmap', shop: 'shop', lab: 'lab', body: 'quiz' }; // 0.8: أيقونة اللعبة ثلاثية الأبعاد في الشريط
   G2.frame = function (el, id, prm) {
     const A = K.app, p = A.store.active(), meta = G2.C().meta[id], reg = (K.games2 || []).find((g) => g.id === id) || {};
     const top = document.getElementById('top'), tabs = document.getElementById('tabs');
@@ -1210,7 +1210,7 @@
   K.app._S.g2_hub = function (el) {
     const p = K.app.store.active(); const best = (p && p.g2) || {};
     el.innerHTML = '<div class="pane g2-hub"><button class="btn back" data-act="back">→ رجوع</button><h2>🎲 ألعاب الاكتشاف</h2><div class="g2-hub-grid">' +
-      K.games2.map((g) => '<button class="g2-hub-i" data-g="' + g.id + '">' + (G3I[g.id] && K.ART3 && K.ART3['game-' + G3I[g.id]] ? '<img class="g2-hub3" src="' + K.ART3['game-' + G3I[g.id]] + '" alt="" loading="lazy" decoding="async">' : g.icon) + '<b>' + h(g.t) + '</b><small>' + h(g.d) + '</small>' + (typeof best[g.id] === 'number' ? '<span class="g2-hub-st">' + '★'.repeat(best[g.id]) + '</span>' : '') + '</button>').join('') + '</div></div>';
+      K.games2.map((g) => '<button class="g2-hub-i" data-g="' + g.id + '">' + (K.G3I[g.id] && K.ART3 && K.ART3['game-' + K.G3I[g.id]] ? '<img class="g2-hub3" src="' + K.ART3['game-' + K.G3I[g.id]] + '" alt="" loading="lazy" decoding="async">' : g.icon) + '<b>' + h(g.t) + '</b><small>' + h(g.d) + '</small>' + (typeof best[g.id] === 'number' ? '<span class="g2-hub-st">' + '★'.repeat(best[g.id]) + '</span>' : '') + '</button>').join('') + '</div></div>';
     $$('[data-act=back]', el).forEach((b) => b.onclick = () => K.app.back());
     $$('[data-g]', el).forEach((b) => b.onclick = () => K.app.go('g2_' + b.dataset.g));
   };
