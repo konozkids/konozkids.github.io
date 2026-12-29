@@ -2,6 +2,358 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "g2-bird",
+"group": "objects",
+"title": "bird",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single small brown sparrow bird standing, adult songbird not a chick, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-newmoon",
+"group": "objects",
+"title": "🌑",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌑"
+],
+"prompt": "a single dark grey full round moon disc in shadow with a thin faint glowing rim, night sky new moon phase, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-cookie",
+"group": "objects",
+"title": "🍪",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🍪"
+],
+"prompt": "a single round golden-brown baked cookie with many dark chocolate chips on top, clearly a biscuit, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-school",
+"group": "objects",
+"title": "🏫",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🏫"
+],
+"prompt": "a single school building with a flag pole, a clock above the entrance and a small yellow school bus parked in front, clearly a school not a house, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-pill",
+"group": "objects",
+"title": "💊",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"💊"
+],
+"prompt": "a single medicine capsule pill, elongated two-colour capsule shape, red and white halves, lying flat, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-battery",
+"group": "objects",
+"title": "🔋",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🔋"
+],
+"prompt": "a single AA battery cell, cylinder lying on its side with a green charge bar and a small metal plus terminal at one end, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-juicebox",
+"group": "objects",
+"title": "🧃",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🧃"
+],
+"prompt": "a single small juice box with a bendy drinking straw inserted on top and an orange fruit picture on the front, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-church",
+"group": "objects",
+"title": "⛪",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "رمز ديني لغير المسلمين — مراجعة السياق",
+"src": [
+"⛪"
+],
+"prompt": "a single small white church building with a bell tower topped by a simple cross, arched wooden door, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-fish",
+"group": "objects",
+"title": "fish",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single small orange fish swimming sideways, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-umbrella",
+"group": "objects",
+"title": "umbrella",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single open umbrella with a curved handle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-milk",
+"group": "objects",
+"title": "milk",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single glass of white milk, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-pencil",
+"group": "objects",
+"title": "pencil",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single yellow wooden pencil with a pink eraser tip, lying diagonally, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-juice",
+"group": "objects",
+"title": "juice",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single glass of orange juice with a straw, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-egg",
+"group": "objects",
+"title": "egg",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single white chicken egg, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-wood",
+"group": "objects",
+"title": "wood",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single small block of light brown wood with visible grain, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-leaf",
+"group": "objects",
+"title": "leaf",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single green leaf, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-marble",
+"group": "objects",
+"title": "marble",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single transparent glass marble ball with a blue swirl inside, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-cork",
+"group": "objects",
+"title": "cork",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single bottle cork stopper, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-eraser",
+"group": "objects",
+"title": "eraser",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single rectangular pink rubber eraser, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-coin",
+"group": "objects",
+"title": "coin",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single shiny gold coin with no writing, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-clip",
+"group": "objects",
+"title": "clip",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver metal paper clip, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-needle",
+"group": "objects",
+"title": "needle",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver sewing needle with a thread through its eye, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-screw",
+"group": "objects",
+"title": "screw",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver metal screw, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-spoon",
+"group": "objects",
+"title": "spoon",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver metal spoon, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-nail",
+"group": "objects",
+"title": "nail",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver metal nail with a flat head, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "g2-can",
+"group": "objects",
+"title": "can",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 11,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single shiny silver aluminium drink can with no writing, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
 "id": "siraj-sad",
 "group": "chars",
 "title": "سراج حزين بلطف",
@@ -10801,111 +11153,6 @@
 "🗼"
 ],
 "prompt": "a single tall red and white steel lattice tower with a wide base narrowing to a pointed top, clearly a tower, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-newmoon",
-"group": "objects",
-"title": "🌑",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"🌑"
-],
-"prompt": "a single dark grey full round moon disc in shadow with a thin faint glowing rim, night sky new moon phase, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-cookie",
-"group": "objects",
-"title": "🍪",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"🍪"
-],
-"prompt": "a single round golden-brown baked cookie with many dark chocolate chips on top, clearly a biscuit, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-school",
-"group": "objects",
-"title": "🏫",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"🏫"
-],
-"prompt": "a single school building with a flag pole, a clock above the entrance and a small yellow school bus parked in front, clearly a school not a house, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-pill",
-"group": "objects",
-"title": "💊",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"💊"
-],
-"prompt": "a single medicine capsule pill, elongated two-colour capsule shape, red and white halves, lying flat, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-battery",
-"group": "objects",
-"title": "🔋",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"🔋"
-],
-"prompt": "a single AA battery cell, cylinder lying on its side with a green charge bar and a small metal plus terminal at one end, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-juicebox",
-"group": "objects",
-"title": "🧃",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "",
-"src": [
-"🧃"
-],
-"prompt": "a single small juice box with a bendy drinking straw inserted on top and an orange fruit picture on the front, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
-},
-{
-"id": "obj-church",
-"group": "objects",
-"title": "⛪",
-"cut": true,
-"w": 768,
-"h": 768,
-"seed": 23,
-"out": 512,
-"review": "رمز ديني لغير المسلمين — مراجعة السياق",
-"src": [
-"⛪"
-],
-"prompt": "a single small white church building with a bell tower topped by a simple cross, arched wooden door, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
 }
 ]
 }

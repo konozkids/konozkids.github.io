@@ -71,7 +71,13 @@
     spoon: () => R(29, 28, 6, 29, 3, '#d6a15c') + E(32, 18, 11, 14, '#d6a15c') + E(32, 18, 6, 8, '#c08a48', NS),
     magnet: () => P('M14 14 L14 36 Q14 56 32 56 Q50 56 50 36 L50 14 L38 14 L38 36 Q38 44 32 44 Q26 44 26 36 L26 14Z', '#ef4444') + R(14, 6, 12, 9, 1, '#cbd5e1') + R(38, 6, 12, 9, 1, '#cbd5e1')
   });
-  G2.icon = (k, cls) => G2.svg('0 0 64 64', ICON[k] ? ICON[k]() : '', 'g2-ico ' + (cls || ''), 'aria-hidden="true"');
+  // 0.8: الصور ثلاثية الأبعاد لأيقونات الألعاب — تُستعمل فقط إذا اكتملت كلها، حتى لا تختلط الأنماط في الشاشة نفسها
+  const I3E = { cat: '🐱', sun: '☀️', moon: '🌙', apple: '🍎', tree: '🌳', house: '🏠', car: '🚗', ball: '⚽', bird: '🐦', star: '⭐', flower: '🌸', book: '📖', banana: '🍌', key: '🔑', bread: '🍞', stone: '🪨', ice: '🧊', magnet: '🧲' };
+  const i3 = (k) => (K.ART3 && K.ART3['g2-' + k]) || (I3E[k] && K.IMG3 && (K.IMG3[I3E[k]] || K.IMG3[I3E[k].replace(/\uFE0F/g, '')])) || '';
+  let all3 = null;
+  const use3 = () => (all3 == null ? (all3 = Object.keys(ICON).every((k) => i3(k))) : all3);
+  G2.icon = (k, cls) => (use3() && i3(k) ? '<img class="g2-ico g2-i3 ' + (cls || '') + '" src="' + i3(k) + '" alt="" aria-hidden="true" draggable="false" decoding="async">'
+    : G2.svg('0 0 64 64', ICON[k] ? ICON[k]() : '', 'g2-ico ' + (cls || ''), 'aria-hidden="true"'));
 
   /* ---------- الصوت ---------- */
   const st8 = () => (K.app && K.app.settings && K.app.settings()) || {};
