@@ -21,7 +21,7 @@ jobs:
         run: |
           set -e
           python3 tools/tts/v2/corpus.py corp 40 all
-          R=$(tr -dc 0-9 < tools/tts/v2/vr-round.txt); R=${R:-1}; echo "round=$R" >> $GITHUB_OUTPUT
+          R=$(cat tools/tts/v2/vr-round.txt 2>/dev/null | tr -dc 0-9); R=${R:-1}; echo "round=$R" >> $GITHUB_OUTPUT
           B=$(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=20" --jq '[.workflow_runs[]|select(.name=="art-prod" or .name=="voice-prod")]|length' 2>/dev/null || echo 1)
           if [ "$B" = "0" ]; then echo "par=16" >> $GITHUB_OUTPUT; else echo "par=4" >> $GITHUB_OUTPUT; fi
           mkdir -p rep
