@@ -25,3 +25,4 @@ for x in S:
     out.append({'id': x['id'], 'catt_ed': ed, 'catt_eo': eo, 'diffs': diffs, 'missing': missing_harakat(x['say'])})
     print(x['id'], len(diffs), flush=True)
 json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('CATT_JSON:' + json.dumps(out, ensure_ascii=False))

@@ -205,4 +205,6 @@ for item in ITEMS:
                    'tries': len(cs), 'best': best, 'cands': cs})
 if FINAL:
     json.dump(report, open(os.path.join(OUT, f'report-{SHARD}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    slim = [{k: v for k, v in r.items() if k != 'cands'} | {'cands': [{k: c.get(k) for k in ('cand', 'temp', 'pass', 'score', 'w_cer', 'd_cer', 'v_err', 'c_err', 'checks', 'heard', 'heard_diac', 'error')} for c in r['cands']]} for r in report]
+    print('REPORT_JSON:' + json.dumps(slim, ensure_ascii=False))
     print('done', SHARD, sum(r['status'] == 'approved_auto' for r in report), '/', len(report))
