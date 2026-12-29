@@ -1,0 +1,23 @@
+# تشكيل نصوص كنوز كلها بنموذجين (CATT، Apache-2.0) تمهيدًا للتسجيل الشامل. نصوص فقط، لا صوت. لا يكتب في المستودع.
+name: diac-corpus
+on:
+  push:
+    branches: ['claude/dev']
+    paths: ['tools/tts/v2/catt_corpus.py', '.github/workflows/diac-corpus.yml']
+permissions:
+  contents: read
+jobs:
+  diac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q catt-tashkeel
+      - run: python tools/tts/v2/catt_corpus.py tools/tts/corpus.json diac.jsonl
+      - run: python3 -c "import json;L=[json.loads(l) for l in open('diac.jsonl')];print('items',len(L),'agree',sum(x['agree'] for x in L),'digits',sum(x['digits'] for x in L))"
+      - name: النتيجة في السجل (نص فقط)
+        run: sed 's/^/DIAC:/' diac.jsonl
+      - uses: actions/upload-artifact@v4
+        with: { name: diac-corpus, path: diac.jsonl }
