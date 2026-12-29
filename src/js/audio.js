@@ -271,6 +271,14 @@
         c.onended = () => { if (clipEl === c) { clipEl = null; fin(); } }; c.onerror = fallback;
         c.play().catch((e) => { if (e && e.name === 'AbortError') return; fallback(); });
       };
+      // دون إنترنت: لا نطلب مقطعًا غير محفوظ (كان يظهر خطأ تحميل ثم صمت قصير)؛ نذهب مباشرة إلى البديل
+      if (typeof navigator !== 'undefined' && navigator.onLine === false && typeof caches !== 'undefined') {
+        const u1 = AU.base + AU.clipPath(file, false), u2 = OGG ? AU.base + AU.clipPath(file, true) : null;
+        caches.match(u1, { ignoreSearch: true }).then((h1) => h1 ? 1 : u2 ? caches.match(u2, { ignoreSearch: true }).then((h2) => h2 ? 2 : 0) : 0).then((w) => {
+          if (my !== token) return; if (w === 1) playClip(false); else if (w === 2) playClip(true); else if (S().deviceFallback === false) fin(); else tts(text, it, rate, fin);
+        }).catch(() => playClip(false));
+        return;
+      }
       playClip(false);
       return;
     }
