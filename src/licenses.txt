@@ -7,6 +7,9 @@ Third-party components bundled in the app
    https://github.com/lipis/flag-icons — MIT License — Copyright (c) 2013 Panayiotis Lipiridis.
 3) Tajawal and Amiri Quran fonts — SIL Open Font License 1.1.
 4) World map shapes — Natural Earth (public domain) via world-atlas (ISC).
+5) 3D illustrations (img/3d) — original images created for KONOZ with the Z-Image-Turbo model (Tongyi-MAI, Apache-2.0)
+   run by stable-diffusion.cpp (MIT), with the Qwen3-4B text encoder (Apache-2.0); backgrounds removed with rembg (MIT).
+   No third-party artwork, characters or logos are reproduced. Religious and scientific images are listed for human review.
 
 MIT License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
