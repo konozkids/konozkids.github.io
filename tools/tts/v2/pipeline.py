@@ -78,6 +78,15 @@ if MODE == 'gen':
         if any(c.get('pass') for c in cs) or len(cs) >= len(SCHED): continue
         prep = TP.prepare(item, LEX)
         batch = MIN_TRIES.get(item['kind'], 3) if not cs else 3
+        # كلمات لم يسمعها المدققان في النسخ السابقة: نطيل مدّها الأخير قليلًا في النص المعطى للنموذج (ألف المثنى، ياء المتكلم...)
+        missed = {w for c in cs for w in (c.get('missed_words') or [])}
+        if missed:
+            def emph(m):
+                w = m.group(0); b = re.sub('[\u064B-\u0652\u0670]', '', w).replace('ة', 'ه')
+                b = re.sub('[إأآ]', 'ا', b)
+                return (w + w[-1]) if b in missed and w[-1] in 'اوي' else w
+            prep = dict(prep, tts=re.sub('[\u0621-\u0652\u0670]+', emph, prep['tts']))
+            print('emph', item['id'], sorted(missed), prep['tts'], flush=True)
         for k in range(len(cs), min(len(SCHED), len(cs) + batch)):
             temp, seed = SCHED[k]; torch.manual_seed(seed); np.random.seed(seed)
             raw = os.path.join(OUT, f"{item['id']}.c{k}.raw.wav"); wav = os.path.join(OUT, f"{item['id']}.c{k}.wav")
