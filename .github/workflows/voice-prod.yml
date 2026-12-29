@@ -19,7 +19,7 @@ jobs:
       - id: p
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          python3 tools/tts/v2/corpus.py corp 40
+          python3 tools/tts/v2/corpus.py corp 40 all
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.name|select(startswith("vp-"))' | sed 's/^vp-//' | sort -u > done.txt
           echo "chunks=$(python3 -c "import os,json;d=set(open('done.txt').read().split());print(json.dumps([f[:-5] for f in sorted(os.listdir('corp')) if f[:-5] not in d][:60]))")" >> $GITHUB_OUTPUT
           wc -l < done.txt
@@ -49,7 +49,7 @@ jobs:
       - name: 'الجولات حتى 3 — توليد ثم تحقق، وإعادة التوليد فقط لما لم ينجح'
         env: { KZ_ALL: '1' }
         run: |
-          python3 tools/tts/v2/corpus.py corp 40
+          python3 tools/tts/v2/corpus.py corp 40 all
           S=corp/${{ matrix.chunk }}.json; P=tools/tts/v2/pipeline.py
           for r in 1 2 3; do
             /tmp/vg/bin/python $P gen $S 0 1 out
