@@ -1,15 +1,19 @@
 # يتحقق أن كل جملة ينطقها التطبيق فعليًا موجودة في قائمة التوليد (corpus.json) حتى لا يبقى نص دون صوت مسجّل
-import subprocess, time, sys, json
+import subprocess, time, sys, json, os
+# تقسيم اختياري للتشغيل المتوازي: KZ_SHARD=i/n (الدروس التي ترتيبها % n == i)
+SHARD = [int(x) for x in os.environ.get('KZ_SHARD', '0/1').split('/')]
+PORT = str(8150 + SHARD[0])
 from playwright.sync_api import sync_playwright
-srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8126', '-d', 'dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', PORT, '-d', os.environ.get('KZ_DIST', 'dist')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 corpus = {u['key'] for u in json.load(open('tools/tts/corpus.json'))}
 MOCK = open('tests/audio_e2e.py').read().split('MOCK = """')[1].split('"""')[0].replace('30 + u.text.length * 2', '3')
 HOOK = "window.__units = []; setInterval(() => { if (window.K && K.audio && !K.audio._onUnit) { K.audio._onUnit = (u) => window.__units.push(u); const P = K.audio.play; K.audio.play = (items, o) => P((items || []).map((x) => x && Object.assign({}, x, { pause: 0 })), o); } }, 5);"
+FAST = "HTMLMediaElement.prototype.play = function () { const a = this; setTimeout(() => { try { a.dispatchEvent(new Event('ended')); } catch (e) {} }, 5); return Promise.resolve(); };"
 AUTO = open('tests/e2e.py').read().split('AUTO = """')[1].split('"""')[0]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); ctx = b.new_context(viewport={'width': 390, 'height': 844})
-    ctx.add_init_script(MOCK); ctx.add_init_script(HOOK)
-    pg = ctx.new_page(); pg.add_init_script('window.__KONOZ_TEST__=1'); pg.goto('http://localhost:8126/'); pg.wait_for_timeout(300)
+    ctx.add_init_script(MOCK); ctx.add_init_script(FAST); ctx.add_init_script(HOOK)
+    pg = ctx.new_page(); pg.add_init_script('window.__KONOZ_TEST__=1'); pg.goto('http://localhost:' + PORT + '/'); pg.wait_for_timeout(300)
     pg.click('text=لنبدأ المغامرة'); pg.wait_for_timeout(200); pg.query_selector('#cok') and pg.click('#cok'); pg.wait_for_timeout(300); pg.click('.bubble .speak'); pg.wait_for_timeout(800)
     pg.fill('#nm', 'سمسم'); pg.click('#nx'); pg.wait_for_timeout(200); pg.click('.bubble .speak'); pg.wait_for_timeout(600)
     pg.click('[data-a="6"]'); pg.click('.bubble .speak'); pg.wait_for_timeout(600); pg.click('[data-v="🦁"]'); pg.wait_for_timeout(300)
@@ -26,6 +30,7 @@ with sync_playwright() as p:
         except Exception: pass
     ids = pg.evaluate("K.content.lessons.map(l => l.id)")
     for n, lid in enumerate(ids):
+        if n % SHARD[1] != SHARD[0]: continue
         L = pg.evaluate(f"(() => {{ const L = K.content.byId['{lid}']; return {{ story: !!L.story, n: L.story ? L.story.pages.length : L.cards.length + 1 }}; }})()")
         if L['story']:
             pg.evaluate(f"K.app.go('story', {{id:'{lid}'}})"); drain()
