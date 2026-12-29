@@ -88,7 +88,7 @@ if MODE == 'gen':
             prep = dict(prep, tts=re.sub('[\u0621-\u0652\u0670]+', emph, prep['tts']))
             print('emph', item['id'], sorted(missed), prep['tts'], flush=True)
         for k in range(len(cs), min(len(SCHED), len(cs) + batch)):
-            temp, seed = SCHED[k]; torch.manual_seed(seed); np.random.seed(seed)
+            temp, seed = SCHED[k]; seed += int(os.environ.get("KZ_SEED_OFFSET", "0")); torch.manual_seed(seed); np.random.seed(seed)
             raw = os.path.join(OUT, f"{item['id']}.c{k}.raw.wav"); wav = os.path.join(OUT, f"{item['id']}.c{k}.wav")
             c = {'cand': k, 'temp': temp, 'seed': seed}
             try:

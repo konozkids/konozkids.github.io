@@ -1,0 +1,98 @@
+# إعادة محاولة النصوص المرفوضة آليًا في voice-prod (بذور توليد مختلفة + قص الكلام الزائد + المدققين الثلاثة نفسهم).
+# يقرأ تقارير النتائج النصية فقط من vp-* و vr-* (لا يفك أي تسجيل)، ويجمع ما لم يُعتمد بعد في مقاطع r000..
+# التسجيلات المعتمدة فقط تُرفع، مشفّرة بالمفتاح العام lab_pub.pem. لا قرآن. لا يكتب في المستودع ولا يمس main.
+# التشغيل: workflow_dispatch أو تعديل tools/tts/v2/vr-round.txt (رقم الجولة يغيّر البذور).
+name: voice-retry
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/dev']
+    paths: ['tools/tts/v2/vr-round.txt']
+concurrency: { group: voice-retry, cancel-in-progress: false }
+permissions: { contents: read, actions: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { chunks: '${{ steps.p.outputs.chunks }}', round: '${{ steps.p.outputs.round }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          python3 tools/tts/v2/corpus.py corp 40 all
+          R=$(tr -dc 0-9 < tools/tts/v2/vr-round.txt); R=${R:-1}; echo "round=$R" >> $GITHUB_OUTPUT
+          mkdir -p rep
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|startswith("vp-") or startswith("vr"))|"\(.id) \(.name)"' > arts.txt
+          while read id name; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip 2>/dev/null || continue
+            mkdir -p "rep/$name" && unzip -qo a.zip 'report-*.json' -d "rep/$name" 2>/dev/null || true
+          done < arts.txt
+          python3 - <<'EOF'
+          import json, glob, os
+          ok, bad = set(), set()
+          for f in glob.glob('rep/*/report-*.json'):
+              for r in json.load(open(f, encoding='utf-8')):
+                  (ok if r['status'] == 'approved_auto' else bad).add(r['id'])
+          todo = bad - ok
+          items = [x for f in sorted(glob.glob('corp/c*.json')) for x in json.load(open(f, encoding='utf-8')) if x['id'] in todo]
+          os.makedirs('retry', exist_ok=True)
+          ch = [items[i:i + 30] for i in range(0, len(items), 30)]
+          for k, c in enumerate(ch): json.dump(c, open('retry/r%03d.json' % k, 'w', encoding='utf-8'), ensure_ascii=False)
+          print('approved', len(ok), 'rejected-not-yet-approved', len(todo), 'chunks', len(ch))
+          open(os.environ['GITHUB_OUTPUT'], 'a').write('chunks=' + json.dumps(['r%03d' % k for k in range(len(ch))][:40]) + '\n')
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: { name: 'retry-plan-${{ github.run_id }}', path: retry, if-no-files-found: ignore, retention-days: 7 }
+  gen:
+    needs: plan
+    if: needs.plan.outputs.chunks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'retry-plan-${{ github.run_id }}', path: retry }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - name: بيئتان منفصلتان (التوليد بـ torch 2.5 لـ Fasih، والتحقق بـ torch حديث)
+        run: |
+          python -m venv /tmp/vg && python -m venv /tmp/vv
+          /tmp/vg/bin/pip install -q --upgrade pip && /tmp/vv/bin/pip install -q --upgrade pip
+          /tmp/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa
+          /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer
+      - name: 'إعادة المحاولة ببذور جديدة — حتى 3 جولات توليد وتحقق'
+        env: { KZ_ALL: '1', KZ_SEED_OFFSET: '${{ needs.plan.outputs.round }}000' }
+        run: |
+          S=retry/${{ matrix.chunk }}.json; P=tools/tts/v2/pipeline.py
+          for r in 1 2 3; do
+            /tmp/vg/bin/python $P gen $S 0 1 out
+            /tmp/vv/bin/python $P verify $S 0 1 out
+          done
+          /tmp/vv/bin/python $P verify $S 0 1 out final | grep -v '^REPORT_JSON:'
+      - name: تشفير التسجيلات المعتمدة آليًا فقط (لا تُرفع أي تسجيلات غير مشفرة)
+        if: always()
+        run: |
+          set -e; set +x; mkdir -p pub
+          cp out/report-*.json pub/ 2>/dev/null || true
+          python3 -c "import json,os;r=json.load(open('out/report-0.json'));bad=[x['id'] for x in r if x['status']!='approved_auto'];[os.remove('out/%s.wav'%i) for i in bad if os.path.exists('out/%s.wav'%i)];print('approved',len(r)-len(bad),'rejected',len(bad))" || true
+          rm -f out/*.c[0-9]*.wav
+          if ls out/*.wav >/dev/null 2>&1; then
+            KEY=$(openssl rand -hex 32)
+            tar czf a.tgz -C out $(cd out && ls *.wav)
+            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in a.tgz -out pub/audio.tgz.enc -pass "pass:$KEY"
+            printf '%s' "$KEY" | openssl pkeyutl -encrypt -pubin -inkey tools/tts/v2/lab_pub.pem -pkeyopt rsa_padding_mode:oaep -out pub/key.bin
+            unset KEY; rm -f a.tgz out/*.wav
+          fi
+          ls -la pub
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'vr${{ needs.plan.outputs.round }}-${{ matrix.chunk }}', path: pub, if-no-files-found: ignore, retention-days: 90 }
