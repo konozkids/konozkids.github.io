@@ -1,0 +1,560 @@
+[
+{
+"id": "vx-wudu-0",
+"t": "الوضوء: النية والتسمية",
+"p": "{zaid}, sleeves rolled up above the elbows, standing calmly at a clean sink with a tap, hands together, peaceful expression, about to begin washing",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-0"
+]
+},
+{
+"id": "vx-wudu-2",
+"t": "الوضوء: المضمضة",
+"p": "{zaid}, sleeves rolled up above the elbows, bringing water to his mouth with his cupped right hand to rinse his mouth, at a clean sink, side view",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-2"
+]
+},
+{
+"id": "vx-wudu-3",
+"t": "الوضوء: الاستنشاق",
+"p": "{zaid}, sleeves rolled up above the elbows, holding a little water in his cupped right palm near his nose to sniff it gently, at a clean sink, side view",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-3"
+]
+},
+{
+"id": "vx-wudu-4",
+"t": "الوضوء: غسل الوجه",
+"p": "{zaid}, sleeves rolled up above the elbows, washing his whole face with both hands full of water, at a clean sink, front three-quarter view",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-4"
+]
+},
+{
+"id": "vx-wudu-5",
+"t": "الوضوء: اليدان إلى المرفقين",
+"p": "{zaid}, sleeves rolled up above the elbows, washing his right forearm from the fingers up to and including the elbow with his left hand under running water",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-5"
+]
+},
+{
+"id": "vx-wudu-6",
+"t": "الوضوء: مسح الرأس",
+"p": "{zaid}, sleeves rolled up above the elbows, wiping over his hair with both wet hands moving from the front of the head to the back, no water pouring",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-6"
+]
+},
+{
+"id": "vx-wudu-7",
+"t": "الوضوء: مسح الأذنين",
+"p": "{zaid}, sleeves rolled up above the elbows, wiping his ears with wet fingers: index fingers inside the ears and thumbs behind the ears",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-7"
+]
+},
+{
+"id": "vx-wudu-8",
+"t": "الوضوء: غسل القدمين",
+"p": "{zaid}, sleeves rolled up above the elbows, trousers rolled up to the knees, sitting on a low stool washing his right foot up to the ankle under a low tap, washing between the toes",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-8"
+]
+},
+{
+"id": "vx-wudu-9",
+"t": "الوضوء: الدعاء بعده",
+"p": "{zaid}, sleeves rolled up above the elbows, standing after wudu with clean wet hands, raising his right index finger, eyes calm, gentle light",
+"review": "مراجعة شرعية",
+"src": [
+"wudu-9"
+]
+},
+{
+"id": "vx-salah-0",
+"t": "الصلاة: النية واستقبال القبلة",
+"p": "{khaled} standing upright on a green prayer rug facing forward toward the qibla, arms at his sides, calm, in a bright simple mosque corner",
+"review": "مراجعة شرعية",
+"src": [
+"salah-0"
+]
+},
+{
+"id": "vx-salah-1",
+"t": "الصلاة: تكبيرة الإحرام",
+"p": "{khaled} on a green prayer rug raising both open hands with palms facing forward to the level of his ears for takbir, front three-quarter view",
+"review": "مراجعة شرعية",
+"src": [
+"salah-1"
+]
+},
+{
+"id": "vx-salah-2",
+"t": "الصلاة: القيام",
+"p": "{khaled} standing on a green prayer rug with his right hand placed over his left hand on his chest, eyes looking down at the place of prostration",
+"review": "مراجعة شرعية",
+"src": [
+"salah-2"
+]
+},
+{
+"id": "vx-salah-3",
+"t": "الصلاة: الركوع",
+"p": "side view of {khaled} in ruku bowing on a green prayer rug: back straight and flat parallel to the floor, head level with the back, both hands gripping the knees with fingers spread, legs straight",
+"review": "مراجعة شرعية",
+"src": [
+"salah-3"
+]
+},
+{
+"id": "vx-salah-4",
+"t": "الصلاة: الرفع من الركوع",
+"p": "{khaled} standing straight again on a green prayer rug after ruku, arms at his sides, calm, side three-quarter view",
+"review": "مراجعة شرعية",
+"src": [
+"salah-4"
+]
+},
+{
+"id": "vx-salah-5",
+"t": "الصلاة: السجود",
+"p": "side view of {khaled} in sujood on a green prayer rug: forehead and nose on the rug, both palms flat on the rug beside the head at shoulder level, elbows lifted off the floor and away from the sides, both knees on the rug, toes of both feet on the floor bent forward",
+"review": "مراجعة شرعية",
+"src": [
+"salah-5"
+]
+},
+{
+"id": "vx-salah-6",
+"t": "الصلاة: الجلوس بين السجدتين",
+"p": "side view of {khaled} sitting between the two prostrations on a green prayer rug: sitting on his left foot laid flat, right foot upright with toes bent toward the qibla, both hands resting on his thighs near the knees, back straight",
+"review": "مراجعة شرعية",
+"src": [
+"salah-6"
+]
+},
+{
+"id": "vx-salah-8",
+"t": "الصلاة: التشهد",
+"p": "{khaled} sitting for tashahhud on a green prayer rug, left hand on left thigh, right hand on right thigh with the index finger pointing forward, front three-quarter view",
+"review": "مراجعة شرعية",
+"src": [
+"salah-8"
+]
+},
+{
+"id": "vx-salah-9",
+"t": "الصلاة: التسليم",
+"p": "{khaled} sitting on a green prayer rug turning his head to the right looking over his right shoulder for the salam, hands on thighs",
+"review": "مراجعة شرعية",
+"src": [
+"salah-9"
+]
+},
+{
+"id": "vx-adhan-0",
+"t": "الأذان: نداء الصلاة",
+"p": "a beautiful mosque with a tall minaret in a neighborhood at golden hour, two children on a balcony nearby listening happily",
+"review": "مراجعة شرعية",
+"src": [
+"adhan-0"
+]
+},
+{
+"id": "vx-adhan-1",
+"t": "الأذان: المؤذن",
+"p": "a small far view of a man muezzin standing on a minaret balcony at dawn with his hands raised near his ears, calling the adhan, soft sky",
+"review": "مراجعة شرعية",
+"src": [
+"adhan-1"
+]
+},
+{
+"id": "vx-adhan-7",
+"t": "الأذان: أذان الفجر",
+"p": "a mosque under a deep blue pre-dawn sky with the first light on the horizon, a few stars, houses still sleeping",
+"review": "مراجعة شرعية",
+"src": [
+"adhan-7"
+]
+},
+{
+"id": "vx-adhan-8",
+"t": "الإقامة",
+"p": "men and boys standing shoulder to shoulder in straight rows inside a bright mosque seen from behind, ready for prayer",
+"review": "مراجعة شرعية",
+"src": [
+"adhan-8"
+]
+},
+{
+"id": "vx-adhan-9",
+"t": "ترديد الأذان",
+"p": "{maryam} sitting by a window listening to the adhan with a gentle smile, the mosque minaret visible outside",
+"review": "مراجعة شرعية",
+"src": [
+"adhan-9"
+]
+},
+{
+"id": "vx-water-0",
+"t": "دورة الماء",
+"p": "a clear educational 3D diorama of the water cycle: sea, sun, rising vapor, clouds, rain over mountains and a river flowing back to the sea, no text",
+"review": "مراجعة علمية",
+"src": [
+"water-0"
+]
+},
+{
+"id": "vx-water-1",
+"t": "دورة الماء: حرارة الشمس",
+"p": "a bright sun shining warmly on a calm blue sea with gentle heat shimmer",
+"review": "مراجعة علمية",
+"src": [
+"water-1"
+]
+},
+{
+"id": "vx-water-2",
+"t": "دورة الماء: التبخر",
+"p": "soft wisps of water vapor rising from the warm sea surface toward the sky under the sun",
+"review": "مراجعة علمية",
+"src": [
+"water-2"
+]
+},
+{
+"id": "vx-water-3",
+"t": "دورة الماء: التكاثف",
+"p": "vapor cooling high in the sky and gathering into fluffy white clouds above mountains",
+"review": "مراجعة علمية",
+"src": [
+"water-3"
+]
+},
+{
+"id": "vx-water-4",
+"t": "دورة الماء: المطر",
+"p": "dark heavy clouds raining over green mountains, with some snow on the peaks",
+"review": "مراجعة علمية",
+"src": [
+"water-4"
+]
+},
+{
+"id": "vx-water-5",
+"t": "دورة الماء: الجريان",
+"p": "rainwater flowing down the mountains into a winding river that reaches the sea",
+"review": "مراجعة علمية",
+"src": [
+"water-5"
+]
+},
+{
+"id": "vx-solar-0",
+"t": "المجموعة الشمسية",
+"p": "the solar system: the sun at the side and eight planets in correct order on curved orbits, Saturn with rings, stylized, no text",
+"review": "مراجعة علمية",
+"src": [
+"solar-0"
+]
+},
+{
+"id": "vx-solar-1",
+"t": "الشمس",
+"p": "the sun as a huge glowing star with swirling bright surface, in space",
+"review": "مراجعة علمية",
+"src": [
+"solar-1"
+]
+},
+{
+"id": "vx-solar-2",
+"t": "عطارد",
+"p": "the small grey cratered planet Mercury close to the bright sun",
+"review": "مراجعة علمية",
+"src": [
+"solar-2"
+]
+},
+{
+"id": "vx-solar-3",
+"t": "الأرض",
+"p": "the planet Earth with blue oceans, green and brown land and white clouds, in space",
+"review": "مراجعة علمية",
+"src": [
+"solar-3"
+]
+},
+{
+"id": "vx-solar-4",
+"t": "المريخ",
+"p": "the red planet Mars with reddish dusty surface and white polar cap",
+"review": "مراجعة علمية",
+"src": [
+"solar-4"
+]
+},
+{
+"id": "vx-solar-5",
+"t": "المشتري",
+"p": "the giant planet Jupiter with its colorful bands and the great red spot",
+"review": "مراجعة علمية",
+"src": [
+"solar-5"
+]
+},
+{
+"id": "vx-solar-6",
+"t": "زحل",
+"p": "the planet Saturn with wide beautiful rings",
+"review": "مراجعة علمية",
+"src": [
+"solar-6"
+]
+},
+{
+"id": "vx-solar-7",
+"t": "أورانوس ونبتون",
+"p": "two distant cold planets: pale cyan Uranus with faint rings and deep blue Neptune",
+"review": "مراجعة علمية",
+"src": [
+"solar-7"
+]
+},
+{
+"id": "vx-solar-8",
+"t": "القمر حول الأرض",
+"p": "the moon orbiting the earth with a dotted orbit path, the sun far away",
+"review": "مراجعة علمية",
+"src": [
+"solar-8"
+]
+},
+{
+"id": "vx-plant-roots",
+"t": "النبتة: الجذور",
+"p": "a cross-section cube of soil with a seed sending white roots spreading down into the soil, water drops",
+"review": "مراجعة علمية",
+"src": [
+"plant-roots"
+]
+},
+{
+"id": "vx-plant-fruit",
+"t": "النبتة: الثمرة",
+"p": "a red tomato fruit hanging on a green plant and one tomato cut in half showing its seeds inside",
+"review": "مراجعة علمية",
+"src": [
+"plant-fruit"
+]
+},
+{
+"id": "vx-body-0",
+"t": "جسمي",
+"p": "a friendly 3D Arab child standing with arms open, a soft translucent outline showing the body is wonderful, educational",
+"review": "مراجعة علمية",
+"src": [
+"body-0"
+]
+},
+{
+"id": "vx-body-1",
+"t": "الدماغ",
+"p": "a friendly simplified 3D model of the human brain glowing softly inside a translucent child head silhouette",
+"review": "مراجعة علمية",
+"src": [
+"body-1"
+]
+},
+{
+"id": "vx-body-2",
+"t": "القلب",
+"p": "a friendly simplified anatomical human heart with red and blue vessels, educational, not scary",
+"review": "مراجعة علمية",
+"src": [
+"body-2"
+]
+},
+{
+"id": "vx-body-3",
+"t": "الرئتان",
+"p": "a friendly simplified model of the two human lungs with the windpipe, soft pink, educational",
+"review": "مراجعة علمية",
+"src": [
+"body-3"
+]
+},
+{
+"id": "vx-body-4",
+"t": "المعدة",
+"p": "a friendly simplified model of the human stomach connected to the esophagus, educational",
+"review": "مراجعة علمية",
+"src": [
+"body-4"
+]
+},
+{
+"id": "vx-body-5",
+"t": "العظام",
+"p": "a friendly cartoon child skeleton model standing and waving, educational, not scary",
+"review": "مراجعة علمية",
+"src": [
+"body-5"
+]
+},
+{
+"id": "vx-body-6",
+"t": "العضلات",
+"p": "{omar} running and jumping, with a soft glow highlighting the leg and arm muscles at work",
+"review": "مراجعة علمية",
+"src": [
+"body-6"
+]
+},
+{
+"id": "vx-teeth-0",
+"t": "الأسنان مرتين يوميًا",
+"p": "a toothbrush between a morning sun and a night crescent moon, playful",
+"review": "",
+"src": [
+"teeth-0"
+]
+},
+{
+"id": "vx-teeth-1",
+"t": "قليل من المعجون",
+"p": "a child toothbrush with a pea-sized blob of toothpaste on it, close-up",
+"review": "",
+"src": [
+"teeth-1"
+]
+},
+{
+"id": "vx-teeth-2",
+"t": "الأسنان الأمامية",
+"p": "{salma} brushing her front teeth with small circles, smiling, bathroom mirror",
+"review": "",
+"src": [
+"teeth-2"
+]
+},
+{
+"id": "vx-teeth-3",
+"t": "أسطح المضغ",
+"p": "a close friendly model of molars being brushed back and forth on the chewing surface",
+"review": "",
+"src": [
+"teeth-3"
+]
+},
+{
+"id": "vx-teeth-4",
+"t": "اللسان",
+"p": "{salma} gently brushing her tongue with a soft toothbrush, playful",
+"review": "",
+"src": [
+"teeth-4"
+]
+},
+{
+"id": "vx-teeth-5",
+"t": "الشطف بعد دقيقتين",
+"p": "{salma} rinsing her mouth with a cup of water at the sink, a small sand timer finished beside her",
+"review": "",
+"src": [
+"teeth-5"
+]
+},
+{
+"id": "vx-teeth-6",
+"t": "السواك",
+"p": "a natural miswak stick with its fibrous tip, beside a cup, clean and simple",
+"review": "مراجعة شرعية",
+"src": [
+"teeth-6"
+]
+},
+{
+"id": "vx-street-0",
+"t": "الرصيف",
+"p": "{zaid} walking safely on the sidewalk away from the cars, holding his backpack straps",
+"review": "",
+"src": [
+"street-0"
+]
+},
+{
+"id": "vx-street-1",
+"t": "ممر المشاة",
+"p": "a zebra crossing with white stripes on a road and a pedestrian sign, cars waiting",
+"review": "",
+"src": [
+"street-1"
+]
+},
+{
+"id": "vx-street-2",
+"t": "إشارة السيارات",
+"p": "a traffic light with red, yellow and green lamps on a pole by the road",
+"review": "",
+"src": [
+"street-2"
+]
+},
+{
+"id": "vx-street-3",
+"t": "الإشارة الحمراء",
+"p": "{layan} standing and waiting at the curb while the pedestrian light shows a red standing figure",
+"review": "",
+"src": [
+"street-3"
+]
+},
+{
+"id": "vx-street-4",
+"t": "الإشارة الخضراء",
+"p": "{layan} crossing carefully on the zebra crossing while the pedestrian light shows a green walking figure",
+"review": "",
+"src": [
+"street-4"
+]
+},
+{
+"id": "vx-street-5",
+"t": "ننظر إلى الجهتين",
+"p": "{zaid} at the curb turning his head to look left and right carefully before crossing",
+"review": "",
+"src": [
+"street-5"
+]
+},
+{
+"id": "vx-street-6",
+"t": "يد الكبير",
+"p": "{yaman} holding his mother's hand while crossing a zebra crossing, mother in hijab",
+"review": "",
+"src": [
+"street-6"
+]
+},
+{
+"id": "vx-street-7",
+"t": "حزام الأمان",
+"p": "{salma} sitting in a child booster seat in the back seat of a car wearing a seatbelt, smiling",
+"review": "",
+"src": [
+"street-7"
+]
+}
+]
