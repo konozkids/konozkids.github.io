@@ -18,6 +18,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'diac', 'batch-*.json'))):
             if len(sw) > 1: late.append({'id': x['key'], 'cat': x.get('pack', ''), 'kind': 'text', 'shown': x['text'], 'say': x['say']})   # أرقام بوحدة مكتوبة كلمات
             elif len(bare) == 1 and core == bare and bare in NAMES: late.append({'id': x['key'], 'cat': x.get('pack', ''), 'kind': 'letter_name', 'shown': x['text'], 'say': NAMES[bare]})
             elif len(bare) == 1: late.append({'id': x['key'], 'cat': x.get('pack', ''), 'kind': 'letter_sound', 'shown': x['text'], 'say': core})
+            elif sw: late.append({'id': x['key'], 'cat': x.get('pack', ''), 'kind': 'word', 'shown': x['text'], 'say': x['say']})   # 0.8: عدد أو وقت بكلمة واحدة («6» ← سِتَّةٌ) كان يسقط من القائمة
             continue
         items.append({'id': x['key'], 'cat': x.get('pack', ''), 'kind': kind, 'shown': x['text'], 'say': x['say']})
 chunks = [items[i:i + N] for i in range(0, len(items), N)]
