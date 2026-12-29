@@ -21,7 +21,7 @@ jobs:
         run: |
           python3 tools/tts/v2/corpus.py corp 40 all
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|.name|select(startswith("vp-"))' | sed 's/^vp-//' | sort -u > done.txt
-          echo "chunks=$(python3 -c "import os,json;d=set(open('done.txt').read().split());print(json.dumps([f[:-5] for f in sorted(os.listdir('corp')) if f[:-5] not in d][:60]))")" >> $GITHUB_OUTPUT
+          echo "chunks=$(python3 -c "import os,json;d=set(open('done.txt').read().split());print(json.dumps([f[:-5] for f in sorted(os.listdir('corp')) if f[:-5] not in d]))")" >> $GITHUB_OUTPUT
           wc -l < done.txt
           # توازٍ تلقائي ضمن حد الحساب المجاني (20 مهمة): 7 ما دامت الصور تُنتج، و18 بعد انتهائها
           A=$(gh api "repos/${{ github.repository }}/actions/workflows/art-prod.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
