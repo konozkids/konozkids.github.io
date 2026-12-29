@@ -61,6 +61,10 @@
   /* ---------- المرشد «سِراج»: فانوس صغير مضيء (شخصية أصلية) ---------- */
   U.mascot = function (mood, size) {
     size = size || 96;
+    // 0.8: سراج ثلاثي الأبعاد حسب الحالة متى أُنتجت صوره (يبقى الرسم الحالي احتياطًا)
+    const M3 = { happy: 'siraj-hello', wow: 'siraj-wow', sad: 'siraj-encourage', cheer: 'siraj-cheer', think: 'siraj-think', read: 'siraj-read', point: 'siraj-point', listen: 'siraj-listen', bye: 'siraj-bye', star: 'siraj-star', sleep: 'siraj-sleep' };
+    const a3 = K.ART3 && (K.ART3[M3[mood] || 'siraj-hello'] || K.ART3['siraj-hello']);
+    if (a3) return '<img class="mascot m3' + (set().motion ? ' bob' : '') + '" src="' + a3 + '" width="' + size + '" height="' + Math.round(size * 1.15) + '" alt="سراج" decoding="async">';
     const mouth = mood === 'sad' ? 'M40 70 Q50 63 60 70' : mood === 'wow' ? 'M46 66 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0' : 'M38 64 Q50 76 62 64';
     const cls = set().motion ? 'mascot bob' : 'mascot';
     return '<svg class="' + cls + '" width="' + size + '" height="' + (size * 1.2) + '" viewBox="0 0 100 120" aria-label="سراج">' +

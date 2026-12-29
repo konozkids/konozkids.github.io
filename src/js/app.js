@@ -29,6 +29,37 @@
   const lessonsOf = (s) => C.lessons.filter((l) => l.s === s).sort((a, b) => a.lv - b.lv);
   const sec = (id) => C.sections.find((s) => s.id === id);
   const ico = (s, size) => (K.art && K.art.icon ? K.art.icon(s.id, size || 44) : s.icon); // أيقونات الأقسام المرسومة (0.7)
+  /* 0.8: الهوية ثلاثية الأبعاد — صورة العنصر إن وُجدت، وإلا البديل الحالي */
+  const a3 = (id) => (K.ART3 && K.ART3[id]) || '';
+  const img3 = (id, cls, alt) => a3(id) ? '<img class="' + (cls || 'a3') + '" src="' + a3(id) + '" alt="' + (alt || '') + '" loading="lazy" decoding="async" draggable="false">' : '';
+  const isl = (s, size) => img3('world-' + s.id, 'isl-img', s.world) || '<span class="isl-ico">' + ico(s, size || 72) + '</span>';
+  const young = (p) => (p.age || 8) <= 7;
+  const starsOf = (pct) => '<span class="k3-stars">' + [34, 67, 100].map((t) => '<i class="' + (pct >= t ? 'on' : '') + '"></i>').join('') + '</span>';
+  /* خريطة المغامرات: جزيرة لكل عالم يربطها طريق، والطفل يرى أين وصل */
+  function islandsHTML(p, withStations) {
+    const W = C.sections.concat([{ id: 'games', title: 'مدينة اللعب', world: 'ألعاب ومسابقات', color: '#6366f1', soft: '#e0e7ff', icon: '🎮', play: true }]);
+    const cur = W.findIndex((s) => !s.play && secProgress(p, s.id) < 100);
+    return '<div class="k3-map" data-map>' + '<svg class="k3-path" aria-hidden="true"></svg>' + W.map((s, i) => {
+      const pct = s.play ? 0 : secProgress(p, s.id);
+      const st = withStations && !s.play ? '<div class="k3-stn">' + lessonsOf(s.id).map((L) => { const t = lessonState(p, L); return '<button class="stn ' + t + '" title="' + h(L.title) + '" ' + goAttr(L.story ? 'story' : 'lesson', { id: L.id }) + '></button>'; }).join('') + '</div>' : '';
+      return '<div class="k3-isl ' + (i % 2 ? 'l' : 'r') + (i === cur ? ' cur' : '') + '" style="--c:' + s.color + ';--soft:' + s.soft + '">' +
+        '<button class="k3-isl-b" ' + (s.play ? goAttr('play') : goAttr('section', { s: s.id })) + ' aria-label="' + h(s.world) + '">' + isl(s, 84) +
+        '<span class="k3-plate"><b>' + h(s.world) + '</b><small>' + h(s.title) + '</small>' + (s.play ? '' : starsOf(pct)) + '</span></button>' +
+        (i === cur ? '<span class="k3-me">' + U.avatarHTML(p, 46) + '</span>' : '') + st + '</div>';
+    }).join('') + '</div>';
+  }
+  function drawPath(el) {
+    const m = el.querySelector('[data-map]'); if (!m) return;
+    const go = () => {
+      const svg = m.querySelector('.k3-path'), R = m.getBoundingClientRect(); if (!R.width) return;
+      const pts = [...m.querySelectorAll('.k3-isl-b')].map((b) => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2 - R.left, r.top + r.height * 0.45 - R.top]; });
+      if (pts.length < 2) return; let d = 'M' + pts[0].join(' ');
+      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], my = (a[1] + b[1]) / 2; d += ' C' + a[0] + ' ' + my + ',' + b[0] + ' ' + my + ',' + b[0] + ' ' + b[1]; }
+      svg.setAttribute('viewBox', '0 0 ' + R.width + ' ' + R.height);
+      svg.innerHTML = '<path d="' + d + '" class="p1"/><path d="' + d + '" class="p2"/>';
+    };
+    requestAnimationFrame(go); m.querySelectorAll('img').forEach((im) => { if (!im.complete) im.addEventListener('load', go, { once: true }); });
+  }
   const levelIn = (p, s) => (p.placement && p.placement[s]) || p.band;
   const done = (p, id) => !!p.lessons[id];
   const ready = (p, L) => L.pre.every((x) => done(p, x)) && L.lv <= levelIn(p, L.s);
@@ -350,23 +381,24 @@
     const L = K.levelInfo(p.xp); const wk = K.rewards.weekly(p, now()); if (wk.points) { save(); U.toast('🎯 أنجزت تحدي الأسبوع! +' + wk.points); U.confetti(); }
     const doneCount = plan.items.filter((it) => isDailyDone(p, plan, it)).length;
     const hr = new Date().getHours();
-    el.innerHTML = '<div class="pane">' + U.say((hr < 12 ? 'صباح الخير' : 'مساء الخير') + ' يا ' + p.name + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.'), null, (hr < 12 ? 'صباح الخير' : 'مساء الخير') + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.')) +
-      '<div class="lvl card"><div class="lvl-row"><b>المستوى ' + L.n + ': ' + h(L.title) + '</b><span>' + (L.to ? (L.to - p.xp) + ' نقطة للمستوى التالي' : 'أعلى مستوى!') + '</span></div><div class="progress big"><i style="width:' + L.pct + '%"></i></div></div>' +
-      // وصول سريع بأزرار كبيرة مصوّرة لطفل لا يجيد القراءة (0.7)
-      '<div class="quick">' + [['learn', 'deen', 'تعلّم'], ['play', 'thaka', 'العب'], ['quran', 'quran', 'القرآن'], ['section', 'qasas', 'القصص', { s: 'qasas' }]].map((x) =>
-        '<button class="quick-i" ' + goAttr(x[0], x[3] || {}) + ' data-qs="' + x[2] + '">' + (K.art ? (x[1] === 'quran' ? K.art.badge('quran', 54) : K.art.icon(x[1], 54)) : '') + '<b>' + x[2] + '</b></button>').join('') + '</div>' +
-      '<h3 class="h">🗺️ مغامرة اليوم <small>' + doneCount + ' / ' + plan.items.length + '</small></h3><div class="daily">' +
+    const greet = (hr < 12 ? 'صباح الخير' : 'مساء الخير') + ' يا ' + p.name + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.');
+    el.innerHTML = '<div class="pane k3-home' + (young(p) ? ' yng' : '') + '">' + U.say(greet, null, (hr < 12 ? 'صباح الخير' : 'مساء الخير') + '! ' + (doneCount === plan.items.length ? 'أنهيت مغامرة اليوم كلها، أنت بطل! 🏆' : 'هذه مغامرتك اليوم، حوالي 10 إلى 15 دقيقة.')) +
+      '<div class="lvl card k3-lvl"><div class="lvl-row"><b>المستوى ' + L.n + ': ' + h(L.title) + '</b><span>' + (L.to ? (L.to - p.xp) + ' نقطة للمستوى التالي' : 'أعلى مستوى!') + '</span></div><div class="progress big"><i style="width:' + L.pct + '%"></i></div></div>' +
+      '<h3 class="h">🗺️ مغامرة اليوم <small>' + doneCount + ' / ' + plan.items.length + '</small></h3><div class="daily k3-quests">' +
       plan.items.map((it) => {
         const ok = isDailyDone(p, plan, it); let sub = '';
         if (it.k === 'review') sub = due ? due + ' معلومة تنتظرك' : 'لا مراجعات مستحقة الآن';
         if (it.k === 'lesson') sub = sec(it.s).title;
-        return '<button class="daily-i' + (ok ? ' ok' : '') + '" data-d="' + h(JSON.stringify(it)) + '"><span class="e">' + (ok ? '✅' : it.e) + '</span><span><b>' + h(it.t) + '</b><small>' + h(sub) + '</small></span><span class="go">←</span></button>';
+        const pic = it.k === 'lesson' ? img3('lesson-' + it.id, 'q3') : '';
+        return '<button class="daily-i' + (ok ? ' ok' : '') + '" data-d="' + h(JSON.stringify(it)) + '"><span class="e">' + (pic || (ok ? '✅' : it.e)) + '</span><span><b>' + h(it.t) + '</b><small>' + h(sub) + '</small></span><span class="go">' + (ok ? '✅' : '←') + '</span></button>';
       }).join('') + '</div>' +
+      '<h3 class="h">🏝️ عوالم المعرفة</h3>' + islandsHTML(p, false) +
+      '<div class="quick">' + [['quran', 'quran', 'القرآن'], ['section', 'qasas', 'القصص', { s: 'qasas' }], ['family', 'thaka', 'مع العائلة'], ['map', 'alam', 'الخريطة']].map((x) =>
+        '<button class="quick-i" ' + goAttr(x[0], x[3] || {}) + ' data-qs="' + x[2] + '">' + (K.art ? (x[1] === 'quran' ? K.art.badge('quran', 54) : K.art.icon(x[1], 54)) : '') + '<b>' + x[2] + '</b></button>').join('') + '</div>' +
       '<div class="card week"><b>🎯 تحدي الأسبوع</b><p class="small">أكمل ' + wk.goal.lessons + ' دروس و' + wk.goal.reviews + ' مراجعات هذا الأسبوع (+' + K.config.points.weekly + ')</p>' +
       '<div class="row2"><span>📘 ' + Math.min(wk.lessons, wk.goal.lessons) + '/' + wk.goal.lessons + '</span><span>🔁 ' + Math.min(wk.reviews, wk.goal.reviews) + '/' + wk.goal.reviews + '</span>' + (wk.done ? '<span class="tag ok">مكتمل ✓</span>' : '') + '</div></div>' +
-      knowCard(p) + backupNag() +
-      '<button class="card q-entry" ' + goAttr('quran') + '><span>📖</span><span><b>ركن القرآن</b><small>استمع وردّد واحفظ مع الشيخ آية بآية</small></span><span class="go">←</span></button>' +
-      '<div class="grid two"><button class="card tile" ' + goAttr('map') + '>🗺️<b>خريطة المغامرات</b></button><button class="card tile" ' + goAttr('family') + '>👨‍👩‍👧<b>مسابقة عائلية</b></button></div></div>';
+      knowCard(p) + backupNag() + '</div>';
+    drawPath(el);
     // سراج يرحّب بالطفل بصوته مرة في كل جلسة، ويدلّه على الخطوة التالية (لمن لا يجيد القراءة)
     A._greeted = A._greeted || {};
     if (!A._greeted[p.id] && p.settings.tts !== false) {
@@ -538,7 +570,7 @@
   S.learn = function (el) {
     const p = P();
     el.innerHTML = '<div class="pane"><h2>📚 عوالم المعرفة</h2>' + (S.vxhub ? '<button class="card ar-entry" ' + goAttr('vxhub') + '><span>🎬</span><span><b>شروحات مصوّرة تفاعلية</b><small>الوضوء والصلاة والساعة والنقود وجسم الإنسان وغيرها</small></span><span class="go">←</span></button>' : '') + '<div class="row"><button class="btn ghost" ' + goAttr('map') + '>🗺️ خريطة المغامرات</button><button class="btn ghost" ' + goAttr('quran') + '>📖 ركن القرآن</button></div><div class="grid secs">' +
-      C.sections.map((s) => '<button class="sec" style="--c:' + s.color + ';--soft:' + s.soft + '" ' + goAttr('section', { s: s.id }) + '><span class="sec-i">' + s.icon + '</span><b>' + h(s.title) + '</b><small>' + h(s.world) + '</small>' +
+      C.sections.map((s) => '<button class="sec k3-sec" style="--c:' + s.color + ';--soft:' + s.soft + '" ' + goAttr('section', { s: s.id }) + '><span class="sec-i">' + (img3('world-' + s.id, 'sec-img', s.world) || s.icon) + '</span><b>' + h(s.title) + '</b><small>' + h(s.world) + '</small>' +
         '<div class="progress"><i style="width:' + secProgress(p, s.id) + '%"></i></div><small>' + secProgress(p, s.id) + '% · المستوى ' + levelIn(p, s.id) + '</small></button>').join('') + '</div></div>';
     wire(el);
   };
@@ -546,14 +578,14 @@
     const p = P(), s = sec(prm.s), ls = lessonsOf(s.id);
     const units = []; ls.forEach((L) => { let u = units.find((x) => x.n === L.unit); if (!u) units.push(u = { n: L.unit, ls: [] }); u.ls.push(L); });
     const badge = { done: '✅', next: '⭐', open: '🔓', adv: '🧗' };
-    let html = '<div class="pane">' + backBtn() + '<div class="sec-head" style="--c:' + s.color + ';--soft:' + s.soft + '"><span>' + ico(s, 64) + '</span><div><h2>' + h(s.title) + '</h2><small>' + h(s.world) + ' · مستواك: ' + levelIn(p, s.id) + '</small></div></div>' + (s.id === 'deen' ? reviewTag({ s: 'deen' }) : '');
+    let html = '<div class="pane k3-secp' + (young(p) ? ' yng' : '') + '" style="--c:' + s.color + ';--soft:' + s.soft + '">' + backBtn() + '<div class="sec-head k3-hero" style="--c:' + s.color + ';--soft:' + s.soft + '"><span>' + (img3('world-' + s.id, 'hero-img', s.world) || ico(s, 64)) + '</span><div><h2>' + h(s.title) + '</h2><small>' + h(s.world) + ' · مستواك: ' + levelIn(p, s.id) + '</small></div></div>' + (s.id === 'deen' ? reviewTag({ s: 'deen' }) : '');
     if (s.id === 'qasas') html += C.branchStories.map((b) => '<button class="lesson-i branch" ' + goAttr('branch', { id: b.id }) + '><span class="e">' + b.emoji + '</span><span><b>' + h(b.title) + '</b><small>قصة تختار أنت أحداثها</small></span><span class="st">' + (p.awarded['br:' + b.id] ? '✅' : '🔀') + '</span></button>').join('');
     units.forEach((u) => {
       const allDone = u.ls.every((L) => done(p, L.id));
       const ukey = 'ut:' + s.id + ':' + u.n;
       html += '<h3 class="h">' + h(u.n) + '</h3>' + u.ls.map((L) => {
         const st = lessonState(p, L);
-        return '<button class="lesson-i ' + st + '" ' + goAttr(L.story ? 'story' : 'lesson', { id: L.id }) + '><span class="e">' + L.emoji + '</span><span><b>' + h(L.title) + '</b><small>المستوى ' + L.lv +
+        return '<button class="lesson-i ' + st + '" ' + goAttr(L.story ? 'story' : 'lesson', { id: L.id }) + '><span class="e">' + (img3('lesson-' + L.id, 'li3') || L.emoji) + '</span><span><b>' + h(L.title) + '</b><small>المستوى ' + L.lv +
           (st === 'adv' ? ' · مغامرة متقدمة' : st === 'next' ? ' · مقترح لك الآن' : '') + '</small></span><span class="st">' + badge[st] + '</span></button>';
       }).join('') + (u.ls.length >= 2 ? '<button class="btn ' + (allDone ? 'primary' : 'ghost') + ' wide unit-test" data-unit="' + h(u.n) + '">' + (p.awarded[ukey] ? '🏅 اختبار الوحدة (ناجح)' : allDone ? '📝 اختبار الوحدة (+100)' : '📝 اختبار الوحدة — أكمل الدروس أولًا') + '</button>' : '');
     });
@@ -574,13 +606,9 @@
   /* ===== 6. خريطة المغامرات ===== */
   S.map = function (el) {
     const p = P();
-    el.innerHTML = '<div class="pane">' + backBtn() + '<h2>🗺️ خريطة المغامرات</h2>' + U.say('كل جزيرة عالم جديد، وكل محطة كنز تكتشفه!') +
-      '<div class="map">' + C.sections.map((s, i) => {
-        const ls = lessonsOf(s.id);
-        return '<div class="island ' + (i % 2 ? 'l' : 'r') + '" style="--c:' + s.color + ';--soft:' + s.soft + '"><div class="isl-head"><span>' + s.icon + '</span><b>' + h(s.world) + '</b><small>' + secProgress(p, s.id) + '%</small></div><div class="stations">' +
-          ls.map((L) => { const st = lessonState(p, L); return '<button class="stn ' + st + '" title="' + h(L.title) + '" ' + goAttr(L.story ? 'story' : 'lesson', { id: L.id }) + '>' + (st === 'done' ? '💎' : st === 'next' ? L.emoji : st === 'open' ? '•' : '🔒') + '</button>'; }).join('') + '</div></div>';
-      }).join('<div class="path"></div>') + '</div><p class="muted small center">💎 مكتملة · ⭐ المقترحة متوهجة · 🔒 متقدمة (يمكنك فتحها من صفحة القسم)</p></div>';
-    wire(el);
+    el.innerHTML = '<div class="pane k3-mapscr">' + backBtn() + '<h2>🗺️ خريطة المغامرات</h2>' + U.say('كل جزيرة عالم جديد، وكل محطة كنز تكتشفه!') +
+      islandsHTML(p, true) + '<p class="muted small center k3-legend"><i class="stn done"></i> مكتملة <i class="stn next"></i> المقترحة <i class="stn open"></i> مفتوحة <i class="stn adv"></i> متقدمة</p></div>';
+    drawPath(el); wire(el);
   };
 
   /* ===== 9-10. شاشة الدرس + العرض المسموع ===== */

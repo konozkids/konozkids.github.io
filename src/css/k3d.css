@@ -1,0 +1,76 @@
+/* كنوز 0.8 — الهوية ثلاثية الأبعاد الناعمة (الاتجاه ب): أزرار بارزة، بطاقات ناعمة، لون لكل عالم، خريطة جزر.
+   يُحمَّل بعد style.css ويعيد تصميم المكونات نفسها دون تغيير أي محتوى أو وظيفة. */
+:root {
+  --bg: #f3f7ff; --bg2: #ffe9cf; --sky1: #c9ecff; --sky2: #fff2df;
+  --pri: #ff9f1c; --pri-d: #d97a00; --sec: #14b8a6;
+  --r: 24px; --shadow: 0 6px 0 rgba(40, 30, 90, .08), 0 12px 26px rgba(40, 30, 90, .12);
+  --lift: 0 6px 0 rgba(40, 30, 90, .14), 0 12px 20px rgba(40, 30, 90, .14);
+}
+#app { background: linear-gradient(180deg, var(--sky1) 0, var(--sky2) 420px, var(--bg) 900px); }
+#app.theme-night { --sky1: #2c2759; --sky2: #1e1b3a; }
+@media (prefers-reduced-motion: reduce) { .k3-isl img, .mascot.bob { animation: none !important; } }
+
+/* أزرار وبطاقات بارزة */
+.btn { border-radius: 20px; background: linear-gradient(180deg, #fff, #f5f2ff); box-shadow: 0 6px 0 #ddd6f3, 0 10px 18px rgba(40, 30, 90, .12); }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #ddd6f3, 0 4px 10px rgba(40, 30, 90, .12); }
+.btn.primary { background: linear-gradient(180deg, #ffbe57, var(--pri)); box-shadow: 0 6px 0 var(--pri-d), 0 10px 18px rgba(217, 122, 0, .3); }
+.btn.primary:active { box-shadow: 0 2px 0 var(--pri-d); }
+.card { border-radius: 26px; box-shadow: var(--shadow); }
+.guide .bubble { border-radius: 22px; box-shadow: var(--shadow); }
+img.mascot.m3 { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(201, 135, 0, .35)); height: auto; }
+
+/* مهام اليوم: بطاقات أفقية كبيرة */
+.daily.k3-quests, .k3-quests { display: flex; grid-template-columns: none; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.k3-quests .daily-i { flex: none; width: min(78%, 300px); scroll-snap-align: start; border-radius: 24px; box-shadow: var(--lift); min-height: 84px; }
+.k3-quests .daily-i .e { width: 58px; height: 58px; display: grid; place-items: center; font-size: 2rem; }
+.k3-quests .daily-i img.q3 { width: 58px; height: 58px; object-fit: cover; border-radius: 16px; }
+.k3-quests .daily-i.ok { opacity: .75; }
+
+/* خريطة الجزر */
+.k3-map { position: relative; padding: 6px 0 24px; border-radius: 30px; background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(186, 230, 253, .45)); }
+.k3-path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.k3-path .p1 { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 14; stroke-linecap: round; }
+.k3-path .p2 { fill: none; stroke: #f6b40e; stroke-width: 5; stroke-dasharray: 2 14; stroke-linecap: round; }
+.k3-isl { position: relative; width: 62%; margin: -14px 0 0; z-index: 1; }
+.k3-isl.r { margin-inline-start: 0; margin-inline-end: auto; }
+.k3-isl.l { margin-inline-start: auto; margin-inline-end: 0; }
+.k3-isl:first-of-type { margin-top: 0; }
+.k3-isl-b { border: 0; background: none; padding: 0; width: 100%; text-align: center; display: block; color: inherit; font: inherit; }
+.k3-isl img.isl-img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(30, 40, 90, .25)); animation: k3bob 5s ease-in-out infinite; }
+.k3-isl.l img.isl-img { animation-delay: -2.5s; }
+.k3-isl .isl-ico { display: grid; place-items: center; width: 64%; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--soft)); box-shadow: 0 10px 0 color-mix(in srgb, var(--c) 35%, #fff), 0 18px 24px rgba(30, 40, 90, .18); }
+@keyframes k3bob { 50% { transform: translateY(-7px); } }
+.k3-plate { display: inline-block; margin-top: -8px; position: relative; background: #fff; border-radius: 18px; padding: 4px 14px 6px; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 55%, #000 10%), 0 10px 16px rgba(0, 0, 0, .12); line-height: 1.25; }
+.k3-plate b { display: block; color: color-mix(in srgb, var(--c) 75%, #000); font-size: 1rem; }
+.k3-plate small { display: block; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.k3-stars { display: flex; gap: 3px; justify-content: center; margin-top: 3px; }
+.k3-stars i { width: 15px; height: 15px; background: #d9d4ea; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.k3-stars i.on { background: #f6b40e; }
+.k3-me { position: absolute; top: 4%; inset-inline-end: 4%; z-index: 2; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 8px #f6b40e; animation: k3pulse 1.8s infinite; }
+@keyframes k3pulse { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 12px rgba(246, 180, 14, .35); } }
+.k3-stn { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 8px 6px 0; }
+.k3-stn .stn, .k3-legend .stn { width: 22px; height: 22px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: #e7e3f4; box-shadow: 0 3px 0 #cbc4e3; display: inline-block; vertical-align: middle; }
+.k3-stn .stn.done, .k3-legend .stn.done { background: radial-gradient(circle at 35% 30%, #8ee6a8, #16a34a); box-shadow: 0 3px 0 #0f7a35; }
+.k3-stn .stn.next, .k3-legend .stn.next { background: radial-gradient(circle at 35% 30%, #ffe08a, #f6b40e); box-shadow: 0 3px 0 #c98700, 0 0 0 4px rgba(246, 180, 14, .3); }
+.k3-stn .stn.open, .k3-legend .stn.open { background: radial-gradient(circle at 35% 30%, #fff, var(--soft, #ede9fe)); box-shadow: 0 3px 0 color-mix(in srgb, var(--c, #8b5cf6) 45%, #fff); }
+.k3-legend .stn { margin: 0 4px 0 2px; }
+
+/* عوالم المعرفة */
+.k3-sec .sec-i img.sec-img { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .18)); }
+.k3-sec { border-radius: 26px; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 40%, #fff), 0 12px 20px rgba(40, 30, 90, .12); }
+
+/* صفحة القسم: لون العالم يصبغ الصفحة، وطريق محطات للصغار */
+.k3-secp { background: linear-gradient(180deg, color-mix(in srgb, var(--soft) 70%, transparent), transparent 380px); border-radius: 0 0 30px 30px; }
+.k3-hero { border-radius: 30px; background: linear-gradient(160deg, var(--soft), color-mix(in srgb, var(--c) 45%, #fff)); box-shadow: var(--shadow); overflow: hidden; }
+.k3-hero img.hero-img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .2)); }
+.lesson-i .e img.li3 { width: 54px; height: 54px; object-fit: cover; border-radius: 16px; box-shadow: 0 3px 0 rgba(0, 0, 0, .1); }
+.k3-secp .lesson-i { border-radius: 22px; box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 28%, #fff), 0 8px 14px rgba(40, 30, 90, .08); }
+.k3-secp .lesson-i.next { outline: 3px solid var(--c); }
+/* الصغار (5–7): أزرار أكبر ونص أقل، والدرس بطاقة كبيرة بصورة */
+.yng .lesson-i { min-height: 84px; font-size: 1.08rem; }
+.yng .lesson-i .e img.li3 { width: 70px; height: 70px; }
+.yng .lesson-i small { display: none; }
+.yng .k3-quests .daily-i { width: min(86%, 320px); min-height: 96px; }
+.k3-sec .sec-i { width: auto; height: auto; background: none; box-shadow: none; display: block; margin: 0 auto 4px; }
+.k3-sec { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.k3-sec b { line-height: 1.3; }
