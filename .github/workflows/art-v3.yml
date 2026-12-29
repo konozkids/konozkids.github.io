@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: echo "ids=$(python3 -c "import json;print(json.dumps([a['id'] for a in json.load(open('tools/art/v3/assets.json'))['assets']]))")" >> $GITHUB_OUTPUT
+        run: echo "ids=$(python3 -c "import json,os;o=open('tools/art/v3/only.txt').read().split() if os.path.exists('tools/art/v3/only.txt') else [];print(json.dumps(o or [a['id'] for a in json.load(open('tools/art/v3/assets.json'))['assets']]))")" >> $GITHUB_OUTPUT
   gen:
     needs: plan
     runs-on: ubuntu-latest
