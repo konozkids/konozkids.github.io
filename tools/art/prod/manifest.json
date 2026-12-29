@@ -1197,10 +1197,9 @@
 "seed": 11,
 "out": 512,
 "review": "",
-"src": [
-"🐷"
-],
-"prompt": "a single pig, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"src": [],
+"prompt": "a single pig, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": "المحتوى يقصد الحصّالة لا الحيوان، والخنزير غير مناسب ثقافيًا"
 },
 {
 "id": "obj-1f9fa",
@@ -1392,10 +1391,9 @@
 "seed": 11,
 "out": 512,
 "review": "",
-"src": [
-"📢"
-],
-"prompt": "a single public address loudspeaker, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"src": [],
+"prompt": "a single public address loudspeaker, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": "الصورة الأولى لم تكن واضحة (بدت كحلقة)"
 },
 {
 "id": "obj-1f9cd",
@@ -10752,6 +10750,36 @@
 "br-05:g"
 ],
 "prompt": "Layan, an Arab girl about 8 years old, light brown skin, soft lilac hijab neatly covering her hair, long-sleeve mustard yellow top, long denim skirt, purple sneakers photographing flowers with a camera in the forest, butterflies and bees around, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+},
+{
+"id": "obj-moneybox",
+"group": "objects",
+"title": "🐷",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🐷"
+],
+"prompt": "a single round ceramic money box jar with a coin slot on top and three shiny gold coins beside it, no animal shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-megaphone",
+"group": "objects",
+"title": "📢",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"📢"
+],
+"prompt": "a single classic cone-shaped handheld megaphone with a handle, the wide bell end pointing to the side, clearly recognizable, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
 }
 ]
 }

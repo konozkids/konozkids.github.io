@@ -9,6 +9,8 @@ for r, _, fs in os.walk(IMG):
     for f in fs:
         if f.endswith('.webp'): have[f[:-5]] = os.path.relpath(os.path.join(r, f), SRC).replace(os.sep, '/')
 emo, art, review = {}, {}, {}
+REJ = {a['id'] for a in M if a.get('reject')}   # صور رُفضت بعد المراجعة البصرية: لا تُستعمل، ويُنتج بديلها بمعرّف جديد
+for k in REJ: have.pop(k, None)
 for a in M:
     if a['id'] not in have: continue
     art[a['id']] = have[a['id']]
