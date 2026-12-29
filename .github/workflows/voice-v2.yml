@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['tools/tts/v2/**', '.github/workflows/voice-v2.yml']
+    paths: ['tools/tts/v2/pipeline.py', 'tools/tts/v2/textproc.py', 'tools/tts/v2/samples50.json', 'tools/tts/v2/lexicon.json', 'tools/tts/v2/only.txt', '.github/workflows/voice-v2.yml']
 permissions:
   contents: read
 jobs:
