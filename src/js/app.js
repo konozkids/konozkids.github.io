@@ -808,18 +808,19 @@
   /* ===== 11. اللعب: الألعاب والمسابقات ===== */
   S.play = function (el) {
     const p = P(); const dcDone = p.awarded['dc:' + K.dayKey(now())];
-    const tile = (go, e, t, sub) => '<button class="card tile" ' + go + '><span class="tile-e">' + e + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+    const tile = (go, e, t, sub, gid) => '<button class="card tile' + (gid && a3('game-' + gid) ? ' k3-tile' : '') + '" ' + go + '><span class="tile-e">' + (gid && img3('game-' + gid, 'g3') || e) + '</span><b>' + t + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+    const G3 = { spot: 'diff', sounds: 'ear', logic: 'riddle', puzzle: 'puzzle', worldmap: 'worldmap', shop: 'shop', lab: 'lab' };
     el.innerHTML = '<div class="pane"><h2>🎮 مدينة اللعب</h2>' +
-      '<div class="grid two">' + tile(goAttr('session', { kind: 'daily' }), '🌞', 'تحدي اليوم', dcDone ? 'أنجزته اليوم ✓' : '5 أسئلة منوّعة') + tile(goAttr('session', { kind: 'qotd' }), '❓', 'سؤال اليوم') + '</div>' +
+      '<div class="grid two">' + tile(goAttr('session', { kind: 'daily' }), '🌞', 'تحدي اليوم', dcDone ? 'أنجزته اليوم ✓' : '5 أسئلة منوّعة', 'quiz') + tile(goAttr('session', { kind: 'qotd' }), '❓', 'سؤال اليوم', '', 'riddle') + '</div>' +
       '<button class="card ar-entry" ' + goAttr('arena') + '><span>🏟️</span><span><b>ساحة التحدي</b><small>6 ألعاب · وحدك، أو تحدٍّ على جهاز واحد، أو من جوالين</small></span><span class="go">←</span></button>' +
       '<button class="card ar-entry board-entry" ' + goAttr('board') + '><span>🏆</span><span><b>لوحة الأبطال</b><small>من الأول والثاني والثالث؟ ترتيب العائلة والترتيب العام</small></span><span class="go">←</span></button>' +
-      (K.games2 && K.games2.length ? '<h3 class="h">🎯 ألعاب المغامرة الجديدة</h3><div class="grid two g2-grid">' + K.games2.map((g) => '<button class="card tile g2-tile" ' + goAttr('g2_' + g.id) + '><span class="tile-e">' + (g.icon || '🎮') + '</span><b>' + h(g.t) + '</b><small>' + h(g.d || '') + '</small></button>').join('') + '</div>' : '') +
-      '<h3 class="h">🧩 ألعاب الذكاء</h3><div class="grid two">' + tile(goAttr('game', { g: 'memory' }), '🃏', 'بطاقات الذاكرة') + tile(goAttr('game', { g: 'maze' }), '🌀', 'متاهة الكنز') +
-      tile(goAttr('session', { kind: 'quiz', theme: 'pattern', label: '🔴 أكمل النمط' }), '🔴', 'أكمل النمط') + tile(goAttr('session', { kind: 'quiz', theme: 'math', label: '🔢 حساب سريع' }), '🔢', 'حساب سريع') + '</div>' +
+      (K.games2 && K.games2.length ? '<h3 class="h">🎯 ألعاب المغامرة الجديدة</h3><div class="grid two g2-grid">' + K.games2.map((g) => '<button class="card tile g2-tile' + (G3[g.id] && a3('game-' + G3[g.id]) ? ' k3-tile' : '') + '" ' + goAttr('g2_' + g.id) + '><span class="tile-e">' + ((G3[g.id] && img3('game-' + G3[g.id], 'g3')) || g.icon || '🎮') + '</span><b>' + h(g.t) + '</b><small>' + h(g.d || '') + '</small></button>').join('') + '</div>' : '') +
+      '<h3 class="h">🧩 ألعاب الذكاء</h3><div class="grid two">' + tile(goAttr('game', { g: 'memory' }), '🃏', 'بطاقات الذاكرة', '', 'memory') + tile(goAttr('game', { g: 'maze' }), '🌀', 'متاهة الكنز') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'pattern', label: '🔴 أكمل النمط' }), '🔴', 'أكمل النمط', '', 'pattern') + tile(goAttr('session', { kind: 'quiz', theme: 'math', label: '🔢 حساب سريع' }), '🔢', 'حساب سريع', '', 'math') + '</div>' +
       '<h3 class="h">🏆 المسابقات</h3><div class="grid two">' +
-      tile(goAttr('session', { kind: 'quiz', theme: 'general', label: '💡 مسابقة الثقافة العامة' }), '💡', 'الثقافة العامة') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'general', label: '💡 مسابقة الثقافة العامة' }), '💡', 'الثقافة العامة', '', 'tf') +
       tile(goAttr('session', { kind: 'quiz', theme: 'deen', label: '🕌 المسابقة الدينية' }), '🕌', 'المسابقة الدينية') +
-      tile(goAttr('session', { kind: 'quiz', theme: 'capitals', label: '🏙️ مسابقة العواصم' }), '🏙️', 'العواصم') +
+      tile(goAttr('session', { kind: 'quiz', theme: 'capitals', label: '🏙️ مسابقة العواصم' }), '🏙️', 'العواصم', '', 'capitals') +
       tile(goAttr('session', { kind: 'quiz', theme: 'flags', label: '🚩 مسابقة الأعلام' }), '🚩', 'الأعلام') +
       tile(goAttr('session', { kind: 'quiz', theme: 'science', label: '🔬 مسابقة العلوم' }), '🔬', 'العلوم') +
       tile(goAttr('session', { kind: 'quiz', theme: 'lugha', label: '🔤 مسابقة لغتي العربية' }), '🔤', 'لغتي العربية') +
@@ -827,7 +828,7 @@
       tile(goAttr('session', { kind: 'quiz', theme: 'tarikh', label: '🏛️ مسابقة التاريخ' }), '🏛️', 'التاريخ والحضارات') +
       tile(goAttr('session', { kind: 'quiz', theme: 'life', label: '🤝 مسابقة المواقف والأخلاق' }), '🤝', 'المواقف والأخلاق') +
       tile(goAttr('session', { kind: 'quiz', theme: 'all', label: '🌈 الاختبار الشامل' }), '🌈', 'الاختبار الشامل', 'من كل الأقسام') + '</div>' +
-      '<h3 class="h">👨‍👩‍👧 مع العائلة</h3><div class="grid two">' + tile(goAttr('family', { mode: 'vs' }), '⚔️', 'منافسة عائلية', 'بالتناوب على الجهاز نفسه') + tile(goAttr('family', { mode: 'coop' }), '🤜🤛', 'تحدٍّ تعاوني', 'نعمل معًا كفريق') + '</div>' +
+      '<h3 class="h">👨‍👩‍👧 مع العائلة</h3><div class="grid two">' + tile(goAttr('family', { mode: 'vs' }), '⚔️', 'منافسة عائلية', 'بالتناوب على الجهاز نفسه', 'family') + tile(goAttr('family', { mode: 'coop' }), '🤜🤛', 'تحدٍّ تعاوني', 'نعمل معًا كفريق', 'coop') + '</div>' +
       '<p class="muted small center">⏱️ المؤقت ' + (p.settings.timer ? 'مفعّل' : 'متوقف') + ' في المسابقات — يمكن تغييره من الإعدادات.</p></div>';
     wire(el);
   };
@@ -904,19 +905,21 @@
   };
 
   /* ===== 16-17. الجوائز والمتجر ===== */
+  const BADGE3 = { first: 'badge-first', ten: 'badge-ten', deen: 'badge-deen', geo: 'badge-alam', animals: 'badge-animals', science: 'badge-ulum', akhlaq: 'badge-akhlaq', brain: 'badge-thaka',
+    stories: 'badge-qasas', master10: 'reward-crown', review20: 'reward-scroll', memorize: 'badge-quran', family: 'reward-box', team: 'reward-stars', days7: 'badge-streak' };
   S.rewards = function (el) {
     const p = P(); const L = K.levelInfo(p.xp); p.badges = p.badges || {};
-    el.innerHTML = '<div class="pane"><h2>🏆 كنوزي وجوائزي</h2>' +
+    el.innerHTML = '<div class="pane"><div class="k3-hero">' + img3('reward-box', 'hero3') + '<h2>🏆 كنوزي وجوائزي</h2></div>' +
       '<div class="card lvl"><div class="lvl-row"><b>المستوى ' + L.n + ': ' + h(L.title) + '</b><span>⭐ ' + p.xp + '</span></div><div class="progress big"><i style="width:' + L.pct + '%"></i></div>' +
       '<div class="ladder">' + K.config.levels.map((l, i) => '<span class="' + (i < L.n ? 'on' : '') + '">' + h(l.t) + '</span>').join('') + '</div></div>' +
       '<button class="btn primary wide" ' + goAttr('store') + '>🛍️ متجر المكافآت — رصيدك 🪙 ' + p.coins + '</button>' +
-      '<h3 class="h">🏅 الأوسمة</h3><div class="grid badges">' + C.badges.map((b) => '<div class="badge' + (p.badges[b.id] ? ' on' : '') + '"><span>' + b.e + '</span><b>' + h(b.t) + '</b><small>' + h(b.d) + '</small></div>').join('') + '</div></div>';
+      '<h3 class="h">🏅 الأوسمة</h3><div class="grid badges">' + C.badges.map((b) => '<div class="badge' + (p.badges[b.id] ? ' on' : '') + '"><span>' + (img3(BADGE3[b.id] || '', 'b3') || b.e) + '</span><b>' + h(b.t) + '</b><small>' + h(b.d) + '</small></div>').join('') + '</div></div>';
     wire(el);
   };
   S.store = function (el) {
     const p = P();
     const kinds = [['avatar', 'شخصيات جديدة'], ['frame', 'إطارات'], ['theme', 'ألوان التطبيق']];
-    el.innerHTML = '<div class="pane">' + backBtn() + '<h2>🛍️ متجر المكافآت</h2><p class="muted">رصيدك: <b>🪙 ' + p.coins + '</b> — استخدام الرصيد لا يقلل مستواك أو نقاط خبرتك. لا توجد أموال حقيقية هنا أبدًا.</p>' +
+    el.innerHTML = '<div class="pane">' + backBtn() + '<div class="k3-hero">' + img3('reward-key', 'hero3') + '<h2>🛍️ متجر المكافآت</h2></div><p class="muted">رصيدك: <b>🪙 ' + p.coins + '</b> — استخدام الرصيد لا يقلل مستواك أو نقاط خبرتك. لا توجد أموال حقيقية هنا أبدًا.</p>' +
       kinds.map((k) => '<h3 class="h">' + k[1] + '</h3><div class="grid shop">' + C.store.filter((i) => i.kind === k[0]).map((i) => {
         const owned = p.owned.indexOf(i.id) >= 0; const eq = (i.kind === 'avatar' && p.avatar === i.v) || (i.kind === 'frame' && p.equipped.frame === i.v) || (i.kind === 'theme' && p.equipped.theme === i.v);
         const prev = i.kind === 'avatar' ? i.v : i.kind === 'frame' ? '<span class="avatar frame-' + i.v + '" style="--s:48px">' + h(p.avatar) + '</span>' : '<span class="swatch t-' + i.v + '"></span>';

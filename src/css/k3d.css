@@ -80,3 +80,15 @@ img.mascot.m3 { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(201, 13
 .vx-scene.vx3 { position: relative; border-radius: 22px; overflow: hidden; }
 .vx-scene.vx3 img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 .vx-scene .rv3 { position: absolute; bottom: 8px; inset-inline-start: 8px; background: #fff7d6; color: #7a4b00; border-radius: 99px; padding: 2px 10px; font-size: .75rem; font-weight: 800; }
+
+/* مدينة اللعب والجوائز والمتجر (0.8): صور الألعاب والأوسمة ثلاثية الأبعاد */
+.tile.k3-tile .tile-e { width: 100%; height: auto; display: block; }
+.tile img.g3 { width: 84px; height: 84px; object-fit: contain; display: block; margin: 0 auto 4px; filter: drop-shadow(0 8px 8px rgba(40, 30, 90, .18)); transition: transform .2s; }
+.tile.k3-tile:active img.g3 { transform: scale(.94); }
+.badge img.b3 { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(120, 80, 0, .25)); }
+.badge:not(.on) img.b3 { filter: grayscale(1) opacity(.45); }
+.k3-hero { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.k3-hero img.hero3 { width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(40, 30, 90, .2)); animation: k3bob 5s ease-in-out infinite; }
+.k3-hero h2 { margin: 0; }
+.avatar span.em3 { width: 1em; height: 1em; }
+.shop-i .prev span.em3 { width: 64px; height: 64px; }
