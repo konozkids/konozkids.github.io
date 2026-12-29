@@ -1,0 +1,335 @@
+{
+ "model": "Z-Image-Turbo (Apache-2.0)",
+ "assets": [
+  {
+   "id": "siraj-hello",
+   "title": "سراج يرحب",
+   "group": "siraj",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 7,
+   "prompt": "Siraj, a cute small mascot character: a traditional Arabic lantern (fanous) with a golden brass frame, a rounded dome top with a small ring handle, simple star-shaped cut-out patterns on the brass, a round glowing warm-yellow glass body with a tiny soft flame inside, a friendly face on the glass with big round glossy dark eyes, small rosy cheeks and a small smile, short rounded brass arms, two small round brass feet, waving hello with one arm, happy, full body front view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold and amber with soft teal accents, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "siraj-think",
+   "title": "سراج يفكر",
+   "group": "siraj",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 7,
+   "prompt": "Siraj, a cute small mascot character: a traditional Arabic lantern (fanous) with a golden brass frame, a rounded dome top with a small ring handle, simple star-shaped cut-out patterns on the brass, a round glowing warm-yellow glass body with a tiny soft flame inside, a friendly face on the glass with big round glossy dark eyes, small rosy cheeks and a small smile, short rounded brass arms, two small round brass feet, thinking with one hand on his chin, curious eyes looking up, full body front view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold and amber with soft teal accents, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "siraj-cheer",
+   "title": "سراج يحتفل",
+   "group": "siraj",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 7,
+   "prompt": "Siraj, a cute small mascot character: a traditional Arabic lantern (fanous) with a golden brass frame, a rounded dome top with a small ring handle, simple star-shaped cut-out patterns on the brass, a round glowing warm-yellow glass body with a tiny soft flame inside, a friendly face on the glass with big round glossy dark eyes, small rosy cheeks and a small smile, short rounded brass arms, two small round brass feet, jumping with both arms raised in celebration, joyful, tiny golden sparkles around him, full body front view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold and amber with soft teal accents, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "siraj-encourage",
+   "title": "سراج يشجع",
+   "group": "siraj",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 7,
+   "prompt": "Siraj, a cute small mascot character: a traditional Arabic lantern (fanous) with a golden brass frame, a rounded dome top with a small ring handle, simple star-shaped cut-out patterns on the brass, a round glowing warm-yellow glass body with a tiny soft flame inside, a friendly face on the glass with big round glossy dark eyes, small rosy cheeks and a small smile, short rounded brass arms, two small round brass feet, gentle kind smile, giving a thumbs up, encouraging, full body front view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold and amber with soft teal accents, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "siraj-read",
+   "title": "سراج يقرأ",
+   "group": "siraj",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 7,
+   "prompt": "Siraj, a cute small mascot character: a traditional Arabic lantern (fanous) with a golden brass frame, a rounded dome top with a small ring handle, simple star-shaped cut-out patterns on the brass, a round glowing warm-yellow glass body with a tiny soft flame inside, a friendly face on the glass with big round glossy dark eyes, small rosy cheeks and a small smile, short rounded brass arms, two small round brass feet, holding a small closed blue book with both arms, calm smile, full body front view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold and amber with soft teal accents, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "kid-zaid",
+   "title": "الشخصية المتكررة: زيد",
+   "group": "kids",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 21,
+   "prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, standing, waving, full body front view, character design sheet pose, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, teal, navy and warm skin tones, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "kid-layan",
+   "title": "الشخصية المتكررة: ليان",
+   "group": "kids",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 22,
+   "prompt": "Layan, an Arab girl about 8 years old, light brown skin, soft lilac hijab neatly covering her hair, long-sleeve mustard yellow top, long denim skirt, purple sneakers, bright smile, standing, holding a small notebook, full body front view, character design sheet pose, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, lilac, mustard and denim blue, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-deen",
+   "title": "عالم: ديني الجميل",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a small white mosque with a green dome and one slender minaret, palm trees, a small fountain and a green garden with flowers, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, fresh green, white and soft gold, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-lugha",
+   "title": "عالم: لغتي العربية",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a desert oasis with palm trees, a small turquoise pond, soft sand dunes, a giant open blank book standing on the sand, a reed pen and an ink pot, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm orange, turquoise and sand, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-riyada",
+   "title": "عالم: الرياضيات",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a tiny city built from colorful geometric blocks: cubes, cylinders, cones and pyramids, a big wooden abacus with colorful beads, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright blue, cyan, yellow and red, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-thaqafa",
+   "title": "عالم: ثقافتي العامة",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a cheerful lighthouse with red and white stripes, a tree whose fruits are small glowing light bulbs, a pile of colorful books, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, sunny yellow, coral and sky blue, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-alam",
+   "title": "عالم: حول العالم",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a tiny round planet with green hills, blue ocean, snowy mountains, small clouds and a colorful hot air balloon floating above, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, sky blue, ocean blue and grass green, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-ulum",
+   "title": "عالم: العلوم",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a small science lab with a big microscope, colorful glowing flasks, a large green leaf, a red horseshoe magnet and a small telescope, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, violet, teal and lime green, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-tarikh",
+   "title": "عالم: التاريخ",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a small classical museum with columns, a big brass astrolabe, a large hourglass and old rolled paper scrolls, a stone arch, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, terracotta, sandstone and deep teal, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-akhlaq",
+   "title": "عالم: الأخلاق",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a cozy little village with colorful round houses, a small wooden bridge over a stream, flowers and a big friendly tree with a swing, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, rose pink, peach and mint, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-thaka",
+   "title": "عالم: الذكاء والتفكير",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a hill made of giant jigsaw puzzle pieces, a small green hedge maze, colorful gears and a big magnifying glass, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, crimson red, orange and purple, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-qasas",
+   "title": "عالم: عالم القصص",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: an enchanted forest with a magical treehouse shaped like a giant open book, glowing fireflies, mushrooms and a winding path, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, emerald, teal and magical glowing gold, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "world-games",
+   "title": "عالم: مدينة اللعب",
+   "group": "worlds",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 31,
+   "prompt": "a floating island diorama in the sky, rounded grassy top and rocky underside, on top: a mini amusement park with a small colorful ferris wheel, a curly slide, balloons and bunting flags, isometric three-quarter view, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, candy pink, sky blue and yellow, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "map-sky",
+   "title": "خلفية خريطة المغامرات",
+   "group": "bg",
+   "cut": false,
+   "w": 768,
+   "h": 1344,
+   "seed": 5,
+   "prompt": "a dreamy sky background seen from above with soft fluffy clouds, a calm turquoise sea far below with gentle waves and small sparkles, soft sunrise light, empty space for islands, no islands, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, turquoise, soft blue and peach, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+  },
+  {
+   "id": "wudu-hands",
+   "title": "الوضوء: غسل الكفين وتخليل الأصابع",
+   "group": "lessons",
+   "cut": false,
+   "w": 832,
+   "h": 832,
+   "seed": 41,
+   "prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, washing both hands together under a running tap, fingers of both hands interlaced to wash between the fingers, clean white sink with blue tiles, calm happy expression, side three-quarter view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, clean aqua, white and teal, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+  },
+  {
+   "id": "salah-sujud",
+   "title": "الصلاة: السجود",
+   "group": "lessons",
+   "cut": false,
+   "w": 832,
+   "h": 832,
+   "seed": 43,
+   "prompt": "side view of an Arab boy about 9 years old wearing a long-sleeve plain white shirt and long grey trousers, performing sujood prostration on a green prayer rug: forehead and nose touching the rug, both palms flat on the rug beside the head at shoulder level, elbows lifted off the floor and away from the sides, both knees on the rug, toes of both feet touching the floor and bent forward, back slightly raised, peaceful, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, soft green, cream and warm wood, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+  },
+  {
+   "id": "salah-qiyam-girl",
+   "title": "الصلاة: القيام (بنت)",
+   "group": "lessons",
+   "cut": false,
+   "w": 832,
+   "h": 832,
+   "seed": 44,
+   "prompt": "an Arab girl about 8 years old standing calmly in prayer wearing a loose full-length plain white prayer garment that covers her hair and whole body except face and hands, right hand placed over left hand on her chest, eyes looking down at the prayer rug, standing on a lilac prayer rug, front three-quarter view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, soft lilac, white and warm light, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+  },
+  {
+   "id": "plant-seed",
+   "title": "نمو النبات 1: البذرة في التربة",
+   "group": "lessons",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 51,
+   "prompt": "a cross-section cube of brown soil with one bean seed inside and a tiny white root starting to grow down, nothing above the soil, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, earthy brown, fresh green and yellow, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "plant-sprout",
+   "title": "نمو النبات 2: الإنبات",
+   "group": "lessons",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 51,
+   "prompt": "a cross-section cube of soil with a small sprout just coming out of the soil with two small round seed leaves, roots below, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, earthy brown, fresh green and yellow, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "plant-young",
+   "title": "نمو النبات 3: نبتة صغيرة",
+   "group": "lessons",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 51,
+   "prompt": "a cross-section cube of soil with a young green plant with a thin stem and four true leaves, roots below, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, earthy brown, fresh green and yellow, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "plant-flower",
+   "title": "نمو النبات 4: نبتة مزهرة",
+   "group": "lessons",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 51,
+   "prompt": "a cross-section cube of soil with a healthy grown plant with several leaves and two open yellow flowers, roots below, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, earthy brown, fresh green and yellow, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "apple",
+   "title": "تفاحة (للعدّ)",
+   "group": "lessons",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 61,
+   "prompt": "one shiny red apple with a short brown stem and one green leaf, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, red and fresh green, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "story-wallet",
+   "title": "قصة: المحفظة الضائعة",
+   "group": "lessons",
+   "cut": false,
+   "w": 960,
+   "h": 704,
+   "seed": 71,
+   "prompt": "Layan, an Arab girl about 8 years old, light brown skin, soft lilac hijab neatly covering her hair, long-sleeve mustard yellow top, long denim skirt, purple sneakers, bright smile, finding a lost brown leather wallet on the sidewalk near a colorful traditional market with lanterns and fruit stalls, holding the wallet and looking around kindly for its owner, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm coral, turquoise and lantern gold, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+  },
+  {
+   "id": "reward-chest",
+   "title": "جائزة: صندوق الكنز",
+   "group": "rewards",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 81,
+   "prompt": "an open wooden treasure chest with gold trim overflowing with golden stars, shiny gems and gold coins, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, gold, ruby red and emerald, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "reward-medal",
+   "title": "جائزة: وسام ذهبي",
+   "group": "rewards",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 81,
+   "prompt": "a shiny gold medal with a star in the middle hanging on a red and teal ribbon, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, gold, red and teal, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "reward-gem",
+   "title": "جائزة: جوهرة",
+   "group": "rewards",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 81,
+   "prompt": "a single faceted glowing purple-blue gem crystal, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, violet and electric blue, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "reward-coin",
+   "title": "جائزة: عملة النجمة",
+   "group": "rewards",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 81,
+   "prompt": "a single thick gold coin with an embossed star on its face, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, warm gold, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  },
+  {
+   "id": "reward-trophy",
+   "title": "جائزة: كأس البطل",
+   "group": "rewards",
+   "cut": true,
+   "w": 832,
+   "h": 832,
+   "seed": 81,
+   "prompt": "a shiny golden trophy cup with two handles on a teal base, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, gold and teal, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+  }
+ ]
+}
