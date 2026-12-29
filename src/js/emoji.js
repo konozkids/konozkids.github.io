@@ -11,8 +11,8 @@
   const look = (e) => look3(e) || K.EMO[e] || K.EMO[e.replace(/\uFE0F/g, '')] || K.EMO[e + '\uFE0F'];
   function make(e, d) {
     if (typeof d === 'string') { // صورة ثلاثية الأبعاد: النص الأصلي يبقى داخل العنصر (مخفيًا) فلا تتغير مفاتيح النطق
-      const w = document.createElement('span'); w.className = 'em em3'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', e);
-      w.innerHTML = '<img src="' + d + '" alt="" loading="lazy" decoding="async" draggable="false"><span class="em3t">' + e + '</span>'; return w;
+      const w = document.createElement('span'); w.className = 'em em3'; w.dataset.noem = ''; w.setAttribute('role', 'img'); w.setAttribute('aria-label', e);
+      w.innerHTML = '<img src="' + d + '" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add(\'off\')"><span class="em3t">' + e + '</span>'; return w;
     }
     const s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]); s.setAttribute('class', d[3] ? 'em em-flag' : 'em');
@@ -40,7 +40,9 @@
     for (let n = w.nextNode(); n; n = w.nextNode()) if (TEST.test(n.nodeValue)) list.push(n);
     list.forEach(fix);
   }
-  K.emoji = { walk: walk, svg: (e, cls) => { const d = look(e); if (!d) return e; return '<svg class="em' + (d[3] ? ' em-flag' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 ' + d[0] + ' ' + d[1] + '" role="img" aria-label="' + e + '"><title>' + e + '</title>' + d[2] + '</svg>'; } };
+  K.emoji = { walk: walk, svg: (e, cls) => { const d = look(e); if (!d) return e;
+    if (typeof d === 'string') return '<span class="em em3' + (cls ? ' ' + cls : '') + '" data-noem role="img" aria-label="' + e + '"><img src="' + d + '" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.parentNode.classList.add(\'off\')"><span class="em3t">' + e + '</span></span>';
+    return '<svg class="em' + (d[3] ? ' em-flag' : '') + (cls ? ' ' + cls : '') + '" viewBox="0 0 ' + d[0] + ' ' + d[1] + '" role="img" aria-label="' + e + '"><title>' + e + '</title>' + d[2] + '</svg>'; } };
   const start = () => {
     walk(document.body);
     new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') fix(m.target); else m.addedNodes.forEach(walk); } })
