@@ -8,7 +8,8 @@ S = json.load(open(sys.argv[1], encoding='utf-8'))
 from catt_tashkeel import CATTEncoderDecoder, CATTEncoderOnly
 ED, EO = CATTEncoderDecoder(), CATTEncoderOnly()
 W = re.compile('[\u0621-\u0652\u0670]+')
-def norm(w): return w.replace('\u0670', '')
+import unicodedata
+def norm(w): return unicodedata.normalize('NFC', w.replace('\u0670', '').replace('إ', 'إ'))
 def internal(w): return re.sub('[\u064B-\u0652]+$', '', w)   # بدون حركة الإعراب الأخيرة
 out = []
 for x in S:

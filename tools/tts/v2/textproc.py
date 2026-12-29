@@ -47,16 +47,17 @@ def waqf_word(w):
     if SHADDA in marks: return body + SHADDA                                  # الظلُّ ← الظلّ
     return body + SUKUN
 
-def waqf(text, protect=False):
-    """يطبّق الوقف قبل علامات الوقف وفي آخر النص. protect=True للحروف المفردة (لا وقف)."""
+def waqf(text, protect=False, all_pauses=False):
+    """يطبّق الوقف قبل علامات الوقف وفي آخر النص. protect=True للحروف المفردة (لا وقف). all_pauses=True: الوقف عند الفواصل أيضًا (العدّ والقوائم)."""
     if protect: return text
+    P = PAUSE + (SOFT if all_pauses else '')
     toks = re.split('([' + re.escape(PAUSE + SOFT) + '«»"]+|\\s+)', text)
     out = []; words = [i for i, t in enumerate(toks) if LETTERS.search(t or '')]
     for i, t in enumerate(toks):
         if i in words:
             nxt = ''.join(toks[i + 1:i + 3])
             is_last = i == words[-1]
-            if is_last or re.match('[«»"\\s]*[' + re.escape(PAUSE) + ']', nxt): t = waqf_word(t)
+            if is_last or re.match('[«»"\\s]*[' + re.escape(P) + ']', nxt): t = waqf_word(t)
         out.append(t)
     return ''.join(out)
 
@@ -137,7 +138,7 @@ def vowels(ph): return [p for p in ph if p[0] in 'aiu']
 def prepare(item, lex=None):
     """يُرجع ما يُعطى للنموذج وما نتوقع سماعه."""
     protect = item.get('kind') == 'letter_sound'
-    said = waqf(item['say'], protect)
+    said = waqf(item['say'], protect, item.get('waqf_all', False))
     return {'tts': apply_lexicon(said, lex), 'expect_diac': said, 'expect_ph': g2p(said),
             'missing': missing_harakat(item['say']) if item.get('kind') != 'letter_sound' else []}
 
