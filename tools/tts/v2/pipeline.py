@@ -189,12 +189,24 @@ def post(raw, wav):
     sh('-i', tmp, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true'.format(**js), '-ar', '24000', '-ac', '1', wav)
     os.remove(tmp); return True
 
-def verify(wav, item, prep):
+def trim_to(wav, end):
+    import soundfile as sf
+    y0, sr0 = sf.read(wav); sf.write(wav, y0[:int(min(len(y0) / sr0, end) * sr0)], sr0)
+def verify(wav, item, prep, trimmed=False):
     y, sr = librosa.load(wav, sr=16000); dur = len(y) / sr; segs = vad(y, sr)
     r = {'dur': round(dur, 2)}; kind = item['kind']
     # 1) Whisper large-v3 (الكلمات)
-    ws, _ = WH.transcribe(wav, language='ar', beam_size=5, condition_on_previous_text=False, vad_filter=False)
+    ws, _ = WH.transcribe(wav, language='ar', beam_size=5, condition_on_previous_text=False, vad_filter=False, word_timestamps=True)
+    ws = list(ws); wl = [w for s in ws for w in (s.words or [])]
     heard = ' '.join(s.text for s in ws).strip(); r['heard'] = heard
+    # ذيل زائد: إذا نطق النموذج الجملة كاملة ثم أضاف كلامًا بعدها، نقصّ بعد آخر كلمة متوقعة ونعيد الفحص كاملًا بالمدققين الثلاثة
+    if not trimmed and kind != 'letter_sound':
+        rfw = base_words(prep['expect_diac']); hwl = [base_words(w.word) for w in wl]
+        flat = [(x, w.end) for w, b in zip(wl, hwl) for x in b]
+        if len(flat) > len(rfw) and lev(''.join(rfw), ''.join(x for x, _ in flat[:len(rfw)])) <= 0.1 * max(1, len(''.join(rfw))):
+            trim_to(wav, flat[len(rfw) - 1][1] + 0.18); r2 = verify(wav, item, prep, True); r2['trimmed'] = 'extra_words'; return r2
+        if len(segs) > 1 and segs[-1][0] - segs[-2][1] > 0.35 and flat and len(flat) <= len(rfw) and flat[-1][1] <= segs[-2][1] + 0.1:
+            trim_to(wav, segs[-2][1] + 0.18); r2 = verify(wav, item, prep, True); r2['trimmed'] = 'tail'; return r2
     refs = [base_words(prep['expect_diac']), base_words(item['shown'])]
     hw = base_words(heard)
     r['w_cer'] = round(min(lev(''.join(rf), ''.join(hw)) / max(1, len(''.join(rf))) for rf in refs), 3)
