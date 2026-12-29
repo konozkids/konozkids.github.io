@@ -1087,6 +1087,21 @@
     }).catch(() => false).finally(() => { caching = null; });
     return caching;
   }
+  /* 0.8: صور المكتبة ثلاثية الأبعاد تُحفظ كذلك في ذاكرة ثابتة (بهدوء، ملفان معًا) لتظهر دون إنترنت */
+  let cachingImg = null;
+  function cacheAllImages() {
+    if (cachingImg || !('caches' in window) || !navigator.onLine || !K.ART3) return cachingImg || Promise.resolve(false);
+    const files = Array.from(new Set(Object.values(K.ART3))); const n = files.length;
+    if (!n || (store.state.meta.imgCached || 0) >= n) return Promise.resolve(true);
+    cachingImg = caches.open('kimg-v1').then(async (c) => {
+      let i = 0, fail = 0; const base = new URL('.', location.href).href;
+      const worker = async () => { while (i < files.length) { if (!navigator.onLine) { fail++; break; } const url = base + files[i++]; try { if (!(await c.match(url))) { const r = await fetch(url); if (r.ok) await c.put(url, r); else fail++; } } catch (e) { fail++; } } };
+      await Promise.all([worker(), worker()]);
+      if (!fail) { store.state.meta.imgCached = n; save(); }
+      return !fail;
+    }).catch(() => false).finally(() => { cachingImg = null; });
+    return cachingImg;
+  }
   function wirePacks(el) {
     const b = $('#dlall', el);
     if (b) b.onclick = () => { b.disabled = true; b.textContent = '⏳ جارٍ الحفظ…'; store.state.meta.audioCached = 0;
@@ -1207,7 +1222,7 @@
       render();
       if (K.memoryOnly) setTimeout(() => U.toast('⚠️ الحفظ غير متاح في هذا المتصفح، سيضيع التقدم عند الإغلاق'), 800);
     };
-    K.audio.loadManifest().then(() => setTimeout(() => { const n = Object.values(packGroups()).reduce((x, f) => x + f.length, 0); const cn = navigator.connection || {}; if (n && !window.Capacitor && !cn.saveData && cn.type !== 'cellular' && (store.state.meta.audioCached || 0) < n) cacheAllAudio(); }, 4000)); // 0.7: لا حفظ تلقائي داخل تطبيق Android (الأصوات مضمّنة) ولا على بيانات الجوال
+    K.audio.loadManifest().then(() => setTimeout(() => { const n = Object.values(packGroups()).reduce((x, f) => x + f.length, 0); const cn = navigator.connection || {}; if (n && !window.Capacitor && !cn.saveData && cn.type !== 'cellular' && (store.state.meta.audioCached || 0) < n) cacheAllAudio().then(() => setTimeout(cacheAllImages, 3000)); else if (!window.Capacitor && !cn.saveData && cn.type !== 'cellular') setTimeout(cacheAllImages, 3000); }, 4000)); // الصور بعد الأصوات حتى لا تتزاحم // 0.7: لا حفظ تلقائي داخل تطبيق Android (الأصوات مضمّنة) ولا على بيانات الجوال
     // إن كان التخزين الأساسي فارغًا نحاول الاستعادة من النسخة المرآتية
     if (!store.list().length && typeof indexedDB !== 'undefined') {
       IDB.get().then((json) => { try { if (json && store.replaceState(JSON.parse(json))) U.toast('تمت استعادة التقدم المحفوظ ✅'); } catch (e) {} boot(); });

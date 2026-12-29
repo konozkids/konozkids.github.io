@@ -1,6 +1,6 @@
 /* عامل خدمة كنوز: الصفحة من الشبكة أولًا (لتصل التحديثات)، والصوت والأيقونات من الذاكرة أولًا (للعمل دون إنترنت).
    بيانات الأطفال لا تمر من هنا أبدًا؛ التقدّم الكامل في localStorage وIndexedDB، وملخّصه فقط يُرسل لـ Firestore (cloud.js). غيّر VERSION عند كل نشر. */
-const VERSION = 'konoz-v0.7.1';
+const VERSION = 'konoz-v0.8.0-dev';
 const SFX = ['open','tap','select','correct','wrong','points','star','win','badge','chest','lesson','levelup','match','gamewin','daily','achieve'].map((n) => 'audio/sfx/' + n + '.mp3');
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'audio/narration/manifest.json', 'audio/quran/manifest.json'].concat(SFX);
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -24,7 +24,8 @@ self.addEventListener('fetch', (e) => {
   }
   if (/\/audio\/samples\//.test(u.pathname)) { e.respondWith(fetch(r).catch(() => caches.match(r))); return; } // العينات تتغير: من الشبكة أولًا
   // الملفات الصوتية (الراوي والتلاوة) في ذاكرة منفصلة لا تُمسح عند تحديث التطبيق
-  const bucket = /\/audio\/(narration|quran|samples)\//.test(u.pathname) ? 'kaudio-v1' : VERSION;
+  // وصور المكتبة ثلاثية الأبعاد كذلك (أسماؤها ثابتة، والصورة المرفوضة يحل محلها اسم جديد)، فلا يُعاد تنزيلها مع كل تحديث
+  const bucket = /\/audio\/(narration|quran|samples)\//.test(u.pathname) ? 'kaudio-v1' : /\/img\/3d\//.test(u.pathname) ? 'kimg-v1' : VERSION;
   e.respondWith(caches.match(r, { ignoreSearch: true }).then((hit) => hit || fetch(r).then((res) => {
     if (res.ok && res.status === 200) { const cp = res.clone(); caches.open(bucket).then((c) => c.put(r, cp)); }
     return res;
