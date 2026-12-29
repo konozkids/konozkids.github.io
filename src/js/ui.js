@@ -62,8 +62,9 @@
   U.mascot = function (mood, size) {
     size = size || 96;
     // 0.8: سراج ثلاثي الأبعاد حسب الحالة متى أُنتجت صوره (يبقى الرسم الحالي احتياطًا)
-    const M3 = { happy: 'siraj-hello', wow: 'siraj-wow', sad: 'siraj-encourage', cheer: 'siraj-cheer', think: 'siraj-think', read: 'siraj-read', point: 'siraj-point', listen: 'siraj-listen', bye: 'siraj-bye', star: 'siraj-star', sleep: 'siraj-sleep' };
-    const a3 = K.ART3 && (K.ART3[M3[mood] || 'siraj-hello'] || K.ART3['siraj-hello']);
+    // لكل حالة بدائل من الوضعيات نفسها المعنى، فلا يعود الرسم القديم ما دام لسراج أي صورة مناسبة
+    const M3 = { happy: ['siraj-hello', 'siraj-star', 'siraj-cheer'], wow: ['siraj-wow', 'siraj-star'], sad: ['siraj-encourage', 'siraj-listen', 'siraj-think'], cheer: ['siraj-cheer', 'siraj-star', 'siraj-wow'], think: ['siraj-think', 'siraj-listen'], read: ['siraj-read', 'siraj-point'], point: ['siraj-point'], listen: ['siraj-listen'], bye: ['siraj-bye', 'siraj-hello'], star: ['siraj-star', 'siraj-cheer'], sleep: ['siraj-sleep'] };
+    const a3 = K.ART3 && (M3[mood] || M3.happy).concat(['siraj-hello', 'siraj-star']).map((k) => K.ART3[k]).find(Boolean);
     if (a3) return '<img class="mascot m3' + (set().motion ? ' bob' : '') + '" src="' + a3 + '" width="' + size + '" height="' + Math.round(size * 1.15) + '" alt="سراج" decoding="async">';
     const mouth = mood === 'sad' ? 'M40 70 Q50 63 60 70' : mood === 'wow' ? 'M46 66 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0' : 'M38 64 Q50 76 62 64';
     const cls = set().motion ? 'mascot bob' : 'mascot';

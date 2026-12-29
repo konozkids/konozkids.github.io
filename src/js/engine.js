@@ -170,7 +170,7 @@
         if (!ok && opts.requeue && !retried[q.id]) { retried[q.id] = true; queue.push(q); again = '<p class="muted">🔁 سنعود إلى هذا السؤال بعد قليل</p>'; }
         const phrase = AU.phrase(ok ? (streak >= 3 && streak % 3 === 0 ? 'streak' : 'correct') : 'wrong');
         fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
-        fb.innerHTML = '<div class="fb-row">' + U.mascot(ok ? 'happy' : 'sad', 54) + '<div><b class="fb-phrase">' + U.esc(phrase) + '</b>' +
+        fb.innerHTML = '<div class="fb-row">' + U.mascot(ok ? (streak >= 3 ? 'cheer' : 'happy') : 'sad', 54) + '<div><b class="fb-phrase">' + U.esc(phrase) + '</b>' +
           (pts ? ' <span class="pts">+' + pts + ' ⭐</span>' : '') +
           (!ok ? '<p class="fb-ans">الإجابة الصحيحة: <b>' + U.esc(answerText(q)) + '</b></p>' : '') + extra +
           (q.e ? '<p class="explain">💡 ' + U.esc(q.e) + '</p>' : '') + again +

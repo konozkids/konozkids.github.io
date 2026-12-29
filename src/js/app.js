@@ -795,7 +795,7 @@
     const pct = Math.round((prm.score / prm.total) * 100);
     if (pct >= 50) { U.sfx(prm.kind === 'daily' ? 'daily' : 'win'); U.confetti(); }
     if (A.settings().tts !== false) setTimeout(() => { if (el.isConnected) K.audio.siraj(pct >= 50 ? 'contestWin' : 'wrong'); }, 1300);
-    el.innerHTML = '<div class="pane center">' + U.mascot(pct >= 50 ? 'happy' : 'wow', 110) + '<h2>' + h(prm.title) + '</h2>' +
+    el.innerHTML = '<div class="pane center">' + U.mascot(pct === 100 ? 'star' : pct >= 50 ? 'cheer' : 'sad', 110) + '<h2>' + h(prm.title) + '</h2>' +
       '<div class="score-ring" style="--p:' + pct + '"><b>' + prm.score + '/' + prm.total + '</b></div>' +
       '<p>' + (pct === 100 ? 'كاملة! أنت بطل حقيقي 🏆' : pct >= 70 ? 'نتيجة رائعة! 🌟' : pct >= 40 ? 'جيد! واصل التدريب وستصبح أقوى 💪' : 'كل بطل يبدأ هكذا. سنراجعها معًا 🌱') + '</p>' +
       (prm.unitPass === false ? '<p class="muted">تحتاج 70% لاجتياز الوحدة. راجع الدروس ثم حاول مجددًا، لا يوجد أي خصم للنقاط.</p>' : '') +
@@ -958,12 +958,12 @@
     const masteredQ = all.filter((id) => K.srs.status(p, id, t) === 'mastered').slice(0, 8).map((id) => C.qById[id]);
     const verified = C.lessons.filter((Ls) => Ls.q.every((q) => K.srs.status(p, q.id, t) === 'mastered'));
     const DN = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
-    el.innerHTML = '<div class="pane"><div class="me-head">' + U.avatarHTML(p, 84) + '<div><h2>' + h(p.name) + '</h2><p>' + p.age + ' سنوات · ' + h(L.title) + '</p><p>⭐ ' + p.xp + ' · 🪙 ' + p.coins + ' · 🏅 ' + Object.keys(p.badges).length + '</p></div></div>' +
+    el.innerHTML = '<div class="pane k3-me-p"><div class="me-head k3-mehead">' + U.avatarHTML(p, 84) + '<div><h2>' + h(p.name) + '</h2><p>' + p.age + ' سنوات · ' + h(L.title) + '</p><p>⭐ ' + p.xp + ' · 🪙 ' + p.coins + ' · 🏅 ' + Object.keys(p.badges).length + '</p></div></div>' +
       '<div class="grid four stat"><div><b>' + Object.keys(p.lessons).length + '</b><small>درس مكتمل</small></div><div><b>' + cnt.mastered + '</b><small>معلومة متقنة</small></div><div><b>' + cnt.due + '</b><small>تحتاج مراجعة</small></div><div><b>' + mins(p.timeSec) + '</b><small>دقيقة تعلّم</small></div></div>' +
       '<p class="muted small">حالة المعلومات: 🆕 لم تُتعلّم ' + cnt.new + ' · 🌱 قيد التعلّم ' + cnt.learning + ' · 🔁 للمراجعة ' + cnt.due + ' · 💎 متقنة ' + cnt.mastered + '</p>' +
       '<button class="btn ghost wide" ' + goAttr('knowledge') + '>💎 ماذا تعلّمت؟ وما الذي أحتاج إلى مراجعته؟</button>' +
       (cnt.due ? '<button class="btn primary wide" ' + goAttr('review') + '>🔁 ابدأ المراجعة (' + cnt.due + ')</button>' : '') +
-      '<h3 class="h">📊 التقدم في الأقسام</h3><div class="card">' + C.sections.map((s) => '<div class="bar-row"><span>' + s.icon + ' ' + h(s.title) + '</span><div class="progress"><i style="width:' + secProgress(p, s.id) + '%;background:' + s.color + '"></i></div><small>' + secProgress(p, s.id) + '%</small></div>').join('') + '</div>' +
+      '<h3 class="h">📊 التقدم في الأقسام</h3><div class="card">' + C.sections.map((s) => '<div class="bar-row"><span>' + (img3('world-' + s.id, 'bar3', s.world) || s.icon) + ' ' + h(s.title) + '</span><div class="progress"><i style="width:' + secProgress(p, s.id) + '%;background:' + s.color + '"></i></div><small>' + secProgress(p, s.id) + '%</small></div>').join('') + '</div>' +
       '<h3 class="h">📅 سجل الإنجاز</h3><div class="card"><div class="chart">' + days.map((x) => '<div class="col"><i style="height:' + Math.round((x.L.xp / maxXp) * 100) + '%"></i><small>' + DN[new Date(x.d + 'T12:00').getDay()] + '</small></div>').join('') + '</div>' +
       '<p class="small">هذا الأسبوع: ⭐ ' + w.xp + ' · 📘 ' + w.les + ' دروس · ⏱️ ' + mins(w.sec) + ' د<br>آخر 30 يومًا: ⭐ ' + m.xp + ' · 📘 ' + m.les + ' دروس · ⏱️ ' + mins(m.sec) + ' د</p></div>' +
       '<h3 class="h">💪 نقاط القوة وما يحتاج إلى تحسين</h3><div class="card small">' +
