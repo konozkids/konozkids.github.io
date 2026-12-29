@@ -65,3 +65,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.n.outputs.name != 'prod-'
         with: { name: '${{ steps.n.outputs.name }}', path: out, retention-days: 90 }
+  # بعد انتهاء التشغيل: تُدمج الصور الجديدة في فرع التطوير claude/dev تلقائيًا (src/img/3d + خريطة الصور) — لا يمس main
+  integrate:
+    needs: [plan, gen]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/dev, fetch-depth: 1 }
+      - run: |
+          git fetch -q --depth 1 origin assets
+          mkdir -p /tmp/as && git archive FETCH_HEAD 3d | tar -x -C /tmp/as
+          cp -r --update=none /tmp/as/3d/. src/img/3d/
+          python3 tools/art/prod/build_imgmap.py
+          git add src/img/3d src/js/img3d.js
+          if git diff --cached --quiet; then echo "لا جديد"; exit 0; fi
+          git -c user.name="konoz-bot" -c user.email="konoz-bot@users.noreply.github.com" commit -qm "دمج تلقائي لصور جديدة من فرع assets ($(git diff --cached --name-only -- src/img/3d | wc -l) صورة)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin claude/dev && git push -q origin HEAD:claude/dev && break; sleep 5; done
