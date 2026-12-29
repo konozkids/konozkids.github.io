@@ -2,6 +2,7 @@
 import json, os, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 M = json.load(open(os.path.join(ROOT, 'tools', 'art', 'prod', 'manifest.json'), encoding='utf-8'))['assets']
+M = [a for a in M if not a.get('reject')]   # المرفوض بعد المراجعة لا يظهر ولا يُحسب
 IMG, OUT = sys.argv[1], sys.argv[2]
 have = {}
 for r, _, fs in os.walk(IMG):
