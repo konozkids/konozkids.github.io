@@ -14,7 +14,7 @@ MODE, SAMPLES, SHARD, NSH, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int
 FINAL = len(sys.argv) > 6 and sys.argv[6] == 'final'
 SPEED = float(os.environ.get('KZ_SPEED', '1.2'))
 os.makedirs(OUT, exist_ok=True)
-ONLY = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')).read().split() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')) else []
+ONLY = [] if os.environ.get('KZ_ALL') else (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')).read().split() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')) else [])
 ALL = [x for x in json.load(open(SAMPLES, encoding='utf-8')) if not ONLY or x['id'] in ONLY]
 ITEMS = [x for i, x in enumerate(ALL) if i % NSH == SHARD]
 LEX = TP.lexicon()
