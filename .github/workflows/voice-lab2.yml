@@ -38,7 +38,7 @@ jobs:
             chatterbox_v3) pip install -q "git+https://github.com/resemble-ai/chatterbox" ;;
             silma) bash tools/tts/lab/install.sh silma ;;
             habibi_msa) pip install -q habibi-tts soundfile && pip install -q --force-reinstall --no-deps torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu ;;
-            fasih) pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six ;;
+            fasih|fasih_speeds) pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six ;;
             piper) pip install -q piper-tts ;;
           esac
       - run: python tools/tts/lab2/run2.py ${{ matrix.voice }} out/${{ matrix.voice }}

@@ -33,9 +33,9 @@ try:
 except Exception as e:
     print('diacritic ASR unavailable', repr(e)[:200]); D = None
 out = {}
-for vd in sorted(glob.glob(os.path.join(ROOT, '*'))):
-    if not os.path.isdir(vd): continue
-    v = os.path.basename(vd).replace('lab2-', ''); out[v] = {}
+DIRS = sorted({os.path.dirname(w) for w in glob.glob(os.path.join(ROOT, '**', '*.wav'), recursive=True)})
+for vd in DIRS:
+    v = os.path.relpath(vd, ROOT).replace('lab2-', '').replace(os.sep, '/'); out[v] = {}
     for w in sorted(glob.glob(os.path.join(vd, '*.wav'))):
         i = os.path.basename(w).split('.')[0]; x = TEXTS.get(i)
         if not x: continue

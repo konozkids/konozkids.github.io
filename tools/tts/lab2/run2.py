@@ -55,7 +55,7 @@ def synth_fn():
             wav, sr, _ = infer_process(ra, rt, t, ema, voc, mel_spec_type='vocos', device='cpu', nfe_step=32)
             sf.write(w, wav, sr)
         return syn
-    if VOICE == 'fasih':
+    if VOICE in ('fasih', 'fasih_speeds'):
         import torch
         from huggingface_hub import snapshot_download
         from TTS.tts.configs.xtts_config import XttsConfig
@@ -66,8 +66,9 @@ def synth_fn():
         m = Xtts.init_from_config(cfg); m.load_checkpoint(cfg, checkpoint_path=os.path.join(p, 'model.pth'), vocab_path=os.path.join(p, 'vocab.json'), use_deepspeed=False); m.eval()
         lat = torch.load(os.path.join(p, 'speaker_latents.pt'), map_location='cpu')
         g, s = (lat['gpt_cond_latent'], lat['speaker_embedding']) if isinstance(lat, dict) else lat
-        def syn(t, w):
-            with torch.inference_mode(): o = m.inference(t, 'ar', g, s, temperature=0.65, repetition_penalty=2.0)
+        def syn(t, w, speed=1.0):
+            # السرعة من النموذج نفسه (speed في XTTS) لا تمطيط لاحق، فتبقى طبقة الصوت ووضوح النطق كما هي
+            with torch.inference_mode(): o = m.inference(t, 'ar', g, s, temperature=0.65, repetition_penalty=2.0, speed=speed)
             sf.write(w, o['wav'], 24000)
         return syn
     if VOICE == 'piper':
@@ -78,6 +79,14 @@ def synth_fn():
     raise SystemExit('صوت غير معروف: ' + VOICE)
 
 t0 = time.time(); syn = synth_fn(); load_s = round(time.time() - t0); res = []
+if VOICE == 'fasih_speeds':  # عينات Fasih بالسرعة الطبيعية و+5% و+10% و+15%
+    for sp in (1.0, 1.05, 1.10, 1.15):
+        d = os.path.join(OUT, 's%d' % round(sp * 100)); os.makedirs(d, exist_ok=True)
+        for x in TEXTS:
+            raw = os.path.join(d, x['id'] + '.raw.wav'); base = os.path.join(d, x['id'])
+            try: syn(x['text'], raw, sp); finish(raw, base); os.remove(raw); print('✓', sp, x['id'], flush=True)
+            except Exception as e: print('✗', sp, x['id'], repr(e)[:300], flush=True)
+    raise SystemExit(0)
 for x in TEXTS:
     raw = os.path.join(OUT, x['id'] + '.raw.wav'); base = os.path.join(OUT, x['id'])
     try:
