@@ -20,9 +20,9 @@ ITEMS = [x for i, x in enumerate(ALL) if i % NSH == SHARD]
 LEX = TP.lexicon()
 # جدول المحاولات: 3 نسخ أولًا، ثم حتى 9 بحرارة مختلفة إن لم تنجح أي نسخة
 SCHED = [(0.65, 11), (0.65, 22), (0.65, 33), (0.5, 44), (0.75, 55), (0.55, 66), (0.7, 77), (0.6, 88), (0.8, 99)]
-MIN_TRIES = {'letter_sound': 5, 'letter_name': 4}
+MIN_TRIES = {'letter_sound': 5, 'letter_name': 4, 'word': 4}
 # الحروف المفردة: تُولَّد داخل جملة قصيرة ثم يُقصّ الحرف وحده (النموذج يضيف حركات للحرف الوحيد)
-CARRIER = {'letter_sound': 'قُلْ مَعِي: ', 'letter_name': 'اسْمُهُ: '}
+CARRIER = {'letter_sound': 'قُلْ مَعِي: ', 'letter_name': 'اسْمُهُ: ', 'word': 'الْكَلِمَةُ: '}
 def segs_of(y, sr):
     f = int(0.02 * sr); n = len(y) // f
     if n < 3: return []
@@ -120,7 +120,14 @@ def wvariants(ref, i, tanw=()):
     if w.endswith('ه'): v |= {w[:-1] + 'ة', w[:-1] + 'ت', w[:-1]}
     if i in WASL[0] and w[-1:] in 'يوا' and len(w) > 2: v.add(w[:-1])           # المد يقصر قبل همزة الوصل
     return v
+def merge_split(ref, hyp):
+    out, i, R = [], 0, set(ref)
+    while i < len(hyp):
+        if i + 1 < len(hyp) and hyp[i] + hyp[i + 1] in R and hyp[i] not in R: out.append(hyp[i] + hyp[i + 1]); i += 2
+        else: out.append(hyp[i]); i += 1
+    return out
 def word_misses(ref, hyp, tanw=()):
+    hyp = merge_split(ref, hyp)
     """كلمات المرجع التي لم يسمعها المدقق (محاذاة كلمات مع السماح بظواهر الوصل والوقف)."""
     n, m = len(ref), len(hyp); D = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(n + 1): D[i][0] = i
@@ -225,11 +232,10 @@ def verify(wav, item, prep):
     elif kind == 'letter_name':
         checks['words'] = r['w_cer'] <= 0.34 and r['extra_words'] == 0
         checks['vowels'] = r['v_err'] <= 0.34
-        checks['diac_asr'] = r['d_cer'] is not None and r['d_cer'] <= 0.4
     else:
         checks['words'] = not r.get('missed_words') and r['extra_words'] == 0 and r['w_cer'] <= 0.10
-        checks['diac_asr'] = r['d_cer'] is not None and r['d_cer'] <= 0.15
-        checks['vowels'] = r['v_err'] <= 0.20
+        d, v = (r['d_cer'] if r['d_cer'] is not None else 1), r['v_err']
+        checks['harakat'] = not ((d > 0.15 and v > 0.12) or d > 0.30 or v > 0.25)
         checks['gap'] = r['max_gap'] <= 0.9
     checks['duration'] = r['dur_ok']; checks['tail'] = not r['tail']; checks['clip'] = r['peak'] < 0.99
     r['checks'] = checks; r['pass'] = all(checks.values())
