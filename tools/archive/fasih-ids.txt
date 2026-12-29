@@ -1,0 +1,6 @@
+# artifacts فيها تسجيلات Fasih غير مشفرة: تُؤرشف مشفّرة ثم تُحذف الأصول بموافقة صاحب المشروع (28/12/2026)
+18092937593 lab2-fasih
+18092703060 lab2-results(fasih)
+18099419574 lab2-fasih_speeds
+18102975581 lab2-results(fasih_speeds)
+18101503961 konoz-lab-bundle(mixed)

@@ -1,0 +1,40 @@
+# أرشفة تسجيلات Fasih التجريبية قبل حذفها من صفحات التشغيل العامة (الترخيص لم يُحسم):
+# 1) نسخة مشفرة كاملة بالمفتاح العام tools/tts/v2/lab_pub.pem  2) نسخة من الملف المجمّع بدون Fasih (تبقى الأصوات الأخرى والصور كما هي).
+# لا يحذف شيئًا ولا يكتب في المستودع؛ الحذف يتم يدويًا بعد التحقق من هذه النسخ.
+name: fasih-archive
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/archive/fasih-ids.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: تنزيل الأصول
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e; mkdir -p src
+          for id in $(grep -oE '^[0-9]+' tools/archive/fasih-ids.txt); do
+            gh api repos/${{ github.repository }}/actions/artifacts/$id/zip > src/$id.zip; ls -la src/$id.zip
+          done
+      - name: نسخة مشفرة كاملة
+        run: |
+          set -e; set +x; mkdir -p pub
+          tar cf all.tar -C src .; sha256sum all.tar | cut -d' ' -f1 > pub/sha256.txt
+          KEY=$(openssl rand -hex 32)
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in all.tar -out pub/fasih-archive.tar.enc -pass "pass:$KEY"
+          printf '%s' "$KEY" | openssl pkeyutl -encrypt -pubin -inkey tools/tts/v2/lab_pub.pem -pkeyopt rsa_padding_mode:oaep -out pub/fasih-archive.key.bin
+          unset KEY; rm all.tar; ls -la pub
+      - name: الملف المجمّع بدون Fasih
+        run: |
+          set -e; mkdir -p nf && cd nf && unzip -q ../src/18101503961.zip
+          rm -rf 52414340783; find . -iname '*fasih*' -prune -exec rm -rf {} +
+          find . -maxdepth 3 | head -50; du -sh .
+      - uses: actions/upload-artifact@v4
+        with: { name: fasih-archive-encrypted, path: pub, retention-days: 90 }
+      - uses: actions/upload-artifact@v4
+        with: { name: konoz-lab-bundle-nofasih, path: nf, retention-days: 90 }
