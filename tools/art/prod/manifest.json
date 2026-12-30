@@ -2,6 +2,174 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "obj-snowman",
+"group": "objects",
+"title": "☃️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"☃️"
+],
+"prompt": "a single snowman made of three snowballs with a carrot nose, coal eyes, a red scarf, stick arms and a small black hat, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-window",
+"group": "objects",
+"title": "🪟",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🪟"
+],
+"prompt": "a single house window with a wooden frame, four glass panes, open curtains and a view of blue sky, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-mirror",
+"group": "objects",
+"title": "🪞",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🪞"
+],
+"prompt": "a single standing hand mirror with a reflective silver glass surface showing a soft reflection and a decorated handle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-tissue",
+"group": "objects",
+"title": "🧻",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🧻"
+],
+"prompt": "a single roll of white toilet paper standing upright with a little sheet hanging down, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-eagle",
+"group": "objects",
+"title": "🦅",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🦅"
+],
+"prompt": "a single majestic brown eagle with a white head and a hooked yellow beak, wings spread wide, adult bird of prey, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-salad",
+"group": "objects",
+"title": "🥗",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🥗"
+],
+"prompt": "a single bowl full of fresh green salad with lettuce leaves, cherry tomatoes and cucumber slices, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-robot",
+"group": "objects",
+"title": "🤖",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🤖"
+],
+"prompt": "a single friendly toy robot with a square head, two round glowing eyes, a small antenna, metal arms and legs, standing, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-chestnut",
+"group": "objects",
+"title": "🌰",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌰"
+],
+"prompt": "a single shiny brown chestnut nut with a pale flat base and a pointed top, next to its spiky green open husk, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "lesson-deen-25-b",
+"group": "lessons",
+"title": "deen-25",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"deen-25"
+],
+"prompt": "a desert valley in old Mecca with a small spring of clear water gushing between smooth rocks into a little pool, a few palm trees, clear blue sky with soft clouds, no animals, no people, peaceful, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-deen-25"
+},
+{
+"id": "lesson-ar-01-b",
+"group": "lessons",
+"title": "ar-01",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "",
+"src": [
+"ar-01"
+],
+"prompt": "soft 3D smooth wooden tiles in different colours, each tile decorated only with one, two or three round glowing dots and small curved strokes, no letters of any alphabet, no Latin letters, no symbols, floating playfully, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ar-01"
+},
+{
+"id": "lesson-ak-12-b",
+"group": "lessons",
+"title": "ak-12",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "مراجعة سلامة",
+"src": [
+"ak-12"
+],
+"prompt": "a safe home scene with no writing anywhere: a closed medicine cabinet high on the wall, an electrical outlet with a plastic safety cover, a staircase with a small safety gate, a fire extinguisher, no text, no labels, no letters on any object, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ak-12"
+},
+{
 "id": "obj-fountain",
 "group": "objects",
 "title": "⛲",
@@ -5653,7 +5821,8 @@
 "src": [
 "🪞"
 ],
-"prompt": "a single mirror, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single mirror, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f575",
@@ -5728,7 +5897,8 @@
 "src": [
 "☃️"
 ],
-"prompt": "a single snowman, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single snowman, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f3d6",
@@ -5834,7 +6004,8 @@
 "src": [
 "🤖"
 ],
-"prompt": "a single friendly robot, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single friendly robot, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f469-1f4bb",
@@ -5999,7 +6170,8 @@
 "src": [
 "🌰"
 ],
-"prompt": "a single chestnut, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single chestnut, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f315",
@@ -6059,7 +6231,8 @@
 "src": [
 "🥗"
 ],
-"prompt": "a single green salad bowl, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single green salad bowl, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f95b",
@@ -6119,7 +6292,8 @@
 "src": [
 "🧻"
 ],
-"prompt": "a single roll of paper, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single roll of paper, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f944",
@@ -6164,7 +6338,8 @@
 "src": [
 "🪟"
 ],
-"prompt": "a single window, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single window, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f52c",
@@ -6284,7 +6459,8 @@
 "src": [
 "🦅"
 ],
-"prompt": "a single eagle, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single eagle, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f312",
@@ -7206,7 +7382,8 @@
 "src": [
 "ak-12"
 ],
-"prompt": "a safe home scene: medicine cabinet high and closed, electrical outlet with a safety cover, Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers pointing at it while his mother nods approvingly, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a safe home scene: medicine cabinet high and closed, electrical outlet with a safety cover, Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers pointing at it while his mother nods approvingly, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-ak-13",
@@ -7791,7 +7968,8 @@
 "src": [
 "deen-25"
 ],
-"prompt": "a desert valley with the Zamzam water spring gushing between rocks and two small hills, a small whale in a calm sea under the night sky on the other side, symbolic, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a desert valley with the Zamzam water spring gushing between rocks and two small hills, a small whale in a calm sea under the night sky on the other side, symbolic, no people, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-ar-01",
@@ -7806,7 +7984,8 @@
 "src": [
 "ar-01"
 ],
-"prompt": "soft 3D wooden letter-like tiles with dots on them floating playfully, the dots glowing, no real letters, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "soft 3D wooden letter-like tiles with dots on them floating playfully, the dots glowing, no real letters, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-ar-02",

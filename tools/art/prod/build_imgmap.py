@@ -19,6 +19,7 @@ for k in REJ: have.pop(k, None)
 for a in M:
     if a['id'] not in have: continue
     art[a['id']] = have[a['id']]
+    if a.get('replaces'): art[a['replaces']] = have[a['id']]   # 0.8: بديل صورة مرفوضة يأخذ مكانها
     if a['group'] in ('objects', 'people', 'faces'):
         for e in a['src']: emo[e] = have[a['id']]
     if a.get('review'): review[a['id']] = a['review']
