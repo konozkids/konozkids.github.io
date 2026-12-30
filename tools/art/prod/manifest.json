@@ -2,6 +2,141 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "obj-fountain",
+"group": "objects",
+"title": "⛲",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"⛲"
+],
+"prompt": "a single stone water fountain with a round basin and water spraying up and falling in arcs, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-pickaxe",
+"group": "objects",
+"title": "⛏️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"⛏️"
+],
+"prompt": "a single pickaxe with a wooden handle and a curved pointed metal head with a point on both sides, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-tea",
+"group": "objects",
+"title": "☕",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"☕"
+],
+"prompt": "a single glass cup of hot tea with a handle on a small saucer, amber tea and steam rising, a mint leaf on the saucer, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-keyboard",
+"group": "objects",
+"title": "⌨️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"⌨️"
+],
+"prompt": "a single computer keyboard with many square grey keys in rows and a long space bar, seen from above at an angle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-hook",
+"group": "objects",
+"title": "🪝",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🪝"
+],
+"prompt": "a single silver metal J-shaped hook hanging from a small ring, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-barrier",
+"group": "objects",
+"title": "🚧",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🚧"
+],
+"prompt": "a single road construction barrier with red and white diagonal stripes on a board standing on two legs, with an orange traffic cone beside it, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-clap",
+"group": "objects",
+"title": "👏",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"👏"
+],
+"prompt": "two cartoon hands clapping together with small motion lines around them, fingers pointing up and slightly apart, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-stadium",
+"group": "objects",
+"title": "🏟️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🏟️"
+],
+"prompt": "a single football stadium seen from above at an angle: green grass pitch with white lines surrounded by rows of red and blue seats and four tall floodlights, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "obj-milkyway",
+"group": "objects",
+"title": "🌌",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌌"
+],
+"prompt": "a dark blue night sky panel filled with many small white stars and a glowing band of the milky way galaxy across it, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
 "id": "obj-feather",
 "group": "objects",
 "title": "🪶",
@@ -4670,7 +4805,8 @@
 "src": [
 "🌌"
 ],
-"prompt": "a single milky way starry night sky, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single milky way starry night sky, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f468-1f469-1f466",
@@ -4805,7 +4941,8 @@
 "src": [
 "🪝"
 ],
-"prompt": "a single hook, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single hook, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f986",
@@ -5030,7 +5167,8 @@
 "src": [
 "☕"
 ],
-"prompt": "a single cup of tea, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single cup of tea, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "face-shy",
@@ -5150,7 +5288,8 @@
 "src": [
 "👏"
 ],
-"prompt": "a single two hands clapping, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single two hands clapping, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f3c5",
@@ -5225,7 +5364,8 @@
 "src": [
 "🚧"
 ],
-"prompt": "a single construction barrier, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single construction barrier, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f4d3",
@@ -5405,7 +5545,8 @@
 "src": [
 "⛏️"
 ],
-"prompt": "a single pickaxe, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single pickaxe, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f6d5",
@@ -5450,7 +5591,8 @@
 "src": [
 "⛲"
 ],
-"prompt": "a single fountain, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single fountain, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f3df",
@@ -5465,7 +5607,8 @@
 "src": [
 "🏟️"
 ],
-"prompt": "a single stadium, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single stadium, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f9ea",
@@ -5660,7 +5803,8 @@
 "src": [
 "⌨️"
 ],
-"prompt": "a single keyboard, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single keyboard, simple iconic shape, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true
 },
 {
 "id": "obj-1f5a5",
