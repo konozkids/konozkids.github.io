@@ -12,7 +12,7 @@ for aid in IDS.split(','):
     W, H = (640, 640) if (a['w'], a['h']) == (768, 768) and a['out'] <= 512 else (a['w'], a['h'])
     base = [SD, '--diffusion-model', os.path.join(M, 'z.gguf'), '--llm', os.path.join(M, 'llm.gguf'), '--vae', os.path.join(M, 'ae.safetensors'),
             '-p', a['prompt'], '--cfg-scale', '1.0', '--sampling-method', 'euler', '--steps', '8', '-W', str(W), '-H', str(H),
-            '-s', str(a['seed']), '-t', str(os.cpu_count() or 4), '-o', png]
+            '-s', str(a['seed']), '-t', str(os.cpu_count() or 4), '-o', png] + os.environ.get('KZ_SD_EXTRA', '').split()   # Kaggle: إعدادات ذاكرة الكرت عند الحاجة
     r = None
     if FA[0]:
         r = subprocess.run(base + ['--diffusion-fa'], capture_output=True, text=True)

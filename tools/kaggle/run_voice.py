@@ -19,14 +19,21 @@ caps = subprocess.run(['nvidia-smi', '--query-gpu=name,compute_cap', '--format=c
 if not caps: raise SystemExit('✋ لا يوجد كرت شاشة: اختاري Accelerator = GPU T4 x2')
 print('GPU:', caps, flush=True)
 sh('apt-get -qq update >/dev/null && apt-get -qq install -y espeak-ng ffmpeg >/dev/null')
+# بيئتان بـ Python 3.11 كما على GitHub (uv يجلب 3.11 مهما كان إصدار Kaggle)، والمكتبات نفسها بنسخ CUDA
+sh(f'{sys.executable} -m pip install -q uv')
+UV = f'{sys.executable} -m uv'
 if not os.path.exists('/tmp/kgl/vg/bin/python'):
-    sh('python -m venv /tmp/kgl/vg && /tmp/kgl/vg/bin/pip install -q --upgrade pip && '
-       '/tmp/kgl/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121 && '
-       '/tmp/kgl/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa')
+    sh(f'{UV} venv -q --python 3.11 /tmp/kgl/vg && '
+       f'{UV} pip install -q --python /tmp/kgl/vg/bin/python torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121 && '
+       f'{UV} pip install -q --python /tmp/kgl/vg/bin/python "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa')
 if not os.path.exists('/tmp/kgl/vv/bin/python'):
-    sh('python -m venv /tmp/kgl/vv && /tmp/kgl/vv/bin/pip install -q --upgrade pip && '
-       '/tmp/kgl/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cu124 && '
-       '/tmp/kgl/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer nvidia-cudnn-cu12==9.* nvidia-cublas-cu12')
+    sh(f'{UV} venv -q --python 3.11 /tmp/kgl/vv && '
+       f'{UV} pip install -q --python /tmp/kgl/vv/bin/python torch --index-url https://download.pytorch.org/whl/cu124 && '
+       f'{UV} pip install -q --python /tmp/kgl/vv/bin/python "transformers<5" faster-whisper librosa soundfile phonemizer "nvidia-cudnn-cu12==9.*" nvidia-cublas-cu12')
+for py in ('/tmp/kgl/vg/bin/python', '/tmp/kgl/vv/bin/python'):
+    x = subprocess.run([py, '-c', 'import torch; assert torch.cuda.is_available(), "no cuda"; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0), torch.cuda.device_count())'], capture_output=True, text=True)
+    if x.returncode: raise SystemExit(f'✋ {py}: torch لا يرى كرت الشاشة: ' + (x.stderr or '')[-400:])
+    print(py, '→', x.stdout.strip(), flush=True)
 sh(f'cd {KZ} && python3 tools/tts/v2/corpus.py corp 40 all > /dev/null')
 CH = [c for c in open(f'{KZ}/tools/kaggle/voice_chunks.txt').read().split(',') if c]
 os.makedirs(KEEP, exist_ok=True); lock = threading.Lock()
@@ -100,6 +107,20 @@ def run_chunk(gpu, c):
 
 
 tot = [0, 0, 0]; errs = []
+
+def smoke():
+    import json as J
+    items = J.load(open(f'{KZ}/corp/{CH[0]}.json'))[:2]
+    os.makedirs('/tmp/kgl/smoke', exist_ok=True); S = '/tmp/kgl/smoke/s.json'; J.dump(items, open(S, 'w'), ensure_ascii=False)
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='0', KZ_GPU='1', KZ_ALL='1', KZ_FIRST='1', KZ_EARLY='0.85', LD_LIBRARY_PATH=cudnn_env())
+    P = f'{KZ}/tools/tts/v2/pipeline.py'; t0 = time.time()
+    for py, mode in (('/tmp/kgl/vg/bin/python', 'gen'), ('/tmp/kgl/vv/bin/python', 'verify')):
+        x = subprocess.run([py, P, mode, S, '0', '1', '/tmp/kgl/smoke/out'], env=env, cwd=KZ, capture_output=True, text=True)
+        if x.returncode: raise SystemExit(f'✋ فشل الاختبار التمهيدي ({mode}): ' + (x.stderr or x.stdout)[-1500:])
+    print(f'✓ الاختبار التمهيدي نجح: نصّان في {round(time.time() - t0)} ثانية (يشمل تحميل النماذج)', flush=True)
+    subprocess.run(['rm', '-rf', '/tmp/kgl/smoke'])
+
+smoke()
 
 
 def worker(gpu):
