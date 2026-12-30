@@ -1,0 +1,116 @@
+"""أصوات كنوز على Kaggle (كرتا T4) — خط الإنتاج نفسه المستعمل على GitHub (Fasih +20%، ثلاثة مدققين، بوابة القبول نفسها)، لكن على كرت الشاشة.
+- يأخذ المقاطع من tools/kaggle/voice_chunks.txt (من منتصف القائمة، أبعدها عن مسارَي GitHub)، ويتخطى ما أنجزه GitHub (يقرأ أسماء نتائجه العامة).
+- لا تُحفظ في المخرجات إلا التسجيلات المعتمدة آليًا، مشفّرة بالمفتاح العام lab_pub.pem، مع تقرير كل مقطع (نصوص فقط).
+- الصوت غير المشفّر يبقى في /tmp ولا يُحفظ في مخرجات الدفتر.
+المخرجات: /kaggle/working/konoz-voice.zip (مجلد vk-cNNN لكل مقطع) — تُحدَّث بعد كل مقطع.
+"""
+import json, os, subprocess, sys, time, zipfile, threading, urllib.request
+
+KZ, WORK, ZIP = '/tmp/kgl/kz', '/tmp/kgl/vwork', '/kaggle/working/konoz-voice.zip'
+KEEP = '/kaggle/working/vk'          # المشفّر فقط
+
+
+def sh(c):
+    print('$', c[:160], flush=True); subprocess.run(c, shell=True, check=True)
+
+
+if not os.path.isdir(KZ): sh(f'git clone -q --depth 1 -b claude/dev https://github.com/konozkids/konozkids.github.io {KZ}')
+sh('apt-get -qq update >/dev/null && apt-get -qq install -y espeak-ng ffmpeg >/dev/null')
+if not os.path.exists('/tmp/kgl/vg/bin/python'):
+    sh('python -m venv /tmp/kgl/vg && /tmp/kgl/vg/bin/pip install -q --upgrade pip && '
+       '/tmp/kgl/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121 && '
+       '/tmp/kgl/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa')
+if not os.path.exists('/tmp/kgl/vv/bin/python'):
+    sh('python -m venv /tmp/kgl/vv && /tmp/kgl/vv/bin/pip install -q --upgrade pip && '
+       '/tmp/kgl/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cu124 && '
+       '/tmp/kgl/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer nvidia-cudnn-cu12==9.* nvidia-cublas-cu12')
+sh(f'cd {KZ} && python3 tools/tts/v2/corpus.py corp 40 all > /dev/null')
+CH = [c for c in open(f'{KZ}/tools/kaggle/voice_chunks.txt').read().split(',') if c]
+os.makedirs(KEEP, exist_ok=True); lock = threading.Lock()
+
+
+def github_done():
+    names, page = set(), 1
+    while page < 15:
+        try:
+            with urllib.request.urlopen(f'https://api.github.com/repos/konozkids/konozkids.github.io/actions/artifacts?per_page=100&page={page}', timeout=30) as r:
+                arts = json.load(r)['artifacts']
+        except Exception as e:
+            print('github?', e); break
+        names |= {a['name'][3:] for a in arts if a['name'].startswith('vp-') and not a['expired']}
+        if len(arts) < 100: break
+        page += 1
+    return names
+
+
+def cudnn_env():
+    # مكتبات cuDNN 9 من pip لبيئة التحقق (faster-whisper على كرت الشاشة)
+    import glob
+    libs = glob.glob('/tmp/kgl/vv/lib/python*/site-packages/nvidia/*/lib')
+    return ':'.join(libs + [os.environ.get('LD_LIBRARY_PATH', '')])
+
+
+def pack():
+    with lock, zipfile.ZipFile(ZIP + '.tmp', 'w', zipfile.ZIP_STORED) as z:
+        for root, _, fs in os.walk(KEEP):
+            for f in fs: z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), KEEP))
+    os.replace(ZIP + '.tmp', ZIP)
+
+
+taken, gd, gd_t = set(), set(), [0]
+
+
+def next_chunk():
+    with lock:
+        if time.time() - gd_t[0] > 900: gd.clear(); gd.update(github_done()); gd_t[0] = time.time()
+        for c in CH:
+            if c in taken or c in gd or os.path.exists(f'{KEEP}/vk-{c}/report-0.json'): continue
+            taken.add(c); return c
+
+
+def run_chunk(gpu, c):
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), KZ_GPU='1', KZ_ALL='1', KZ_FIRST='1', KZ_EARLY='0.85', LD_LIBRARY_PATH=cudnn_env())
+    out = f'{WORK}/{c}'; os.makedirs(out, exist_ok=True)
+    S, P = f'{KZ}/corp/{c}.json', f'{KZ}/tools/tts/v2/pipeline.py'
+    for r in range(4):
+        subprocess.run(['/tmp/kgl/vg/bin/python', P, 'gen', S, '0', '1', out], env=env, cwd=KZ, capture_output=True)
+        subprocess.run(['/tmp/kgl/vv/bin/python', P, 'verify', S, '0', '1', out], env=env, cwd=KZ, capture_output=True)
+    fin = subprocess.run(['/tmp/kgl/vv/bin/python', P, 'verify', S, '0', '1', out, 'final'], env=env, cwd=KZ, capture_output=True, text=True)
+    rep = json.load(open(f'{out}/report-0.json'))
+    bad = [x['id'] for x in rep if x['status'] != 'approved_auto']
+    for i in bad:
+        if os.path.exists(f'{out}/{i}.wav'): os.remove(f'{out}/{i}.wav')
+    subprocess.run(f'rm -f {out}/*.c[0-9]*.wav', shell=True)
+    keep = f'{KEEP}/vk-{c}'; os.makedirs(keep, exist_ok=True)
+    wavs = sorted(f for f in os.listdir(out) if f.endswith('.wav'))
+    if wavs:
+        key = os.urandom(32).hex()
+        subprocess.run(['tar', 'czf', f'{out}/a.tgz', '-C', out] + wavs, check=True)
+        subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-salt', '-in', f'{out}/a.tgz', '-out', f'{keep}/audio.tgz.enc', '-pass', 'pass:' + key], check=True)
+        subprocess.run(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', f'{KZ}/tools/tts/v2/lab_pub.pem', '-pkeyopt', 'rsa_padding_mode:oaep', '-out', f'{keep}/key.bin'], input=key.encode(), check=True)
+        del key
+    subprocess.run(['cp', f'{out}/report-0.json', f'{keep}/report-0.json'])
+    subprocess.run(['rm', '-rf', out])            # لا يبقى صوت غير مشفّر
+    return len(rep) - len(bad), len(bad)
+
+
+tot = [0, 0, 0]
+
+
+def worker(gpu):
+    while True:
+        c = next_chunk()
+        if not c: return
+        t0 = time.time()
+        try:
+            a, b = run_chunk(gpu, c)
+        except Exception as e:
+            print(f'GPU{gpu} {c} خطأ: {e}', flush=True); continue
+        with lock: tot[0] += 1; tot[1] += a; tot[2] += b
+        pack()
+        print(f'GPU{gpu} {c}: مقبول {a} مرفوض {b} — {round((time.time() - t0) / 60, 1)} د — المجموع {tot[0]} مقطعًا ({tot[1]}/{tot[2]})', flush=True)
+
+
+ths = [threading.Thread(target=worker, args=(g,)) for g in (0, 1)]
+[t.start() for t in ths]; [t.join() for t in ths]
+pack(); print('انتهى', tot)

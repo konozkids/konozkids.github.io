@@ -10,6 +10,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textproc as TP
 
+GPU = os.environ.get('KZ_GPU') == '1'   # 0.8: يُفعَّل على Kaggle فقط
+
 MODE, SAMPLES, SHARD, NSH, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 FINAL = len(sys.argv) > 6 and sys.argv[6] == 'final'
 SPEED = float(os.environ.get('KZ_SPEED', '1.2'))
@@ -74,6 +76,7 @@ if MODE == 'gen':
     TTS = Xtts.init_from_config(cfg); TTS.load_checkpoint(cfg, checkpoint_path=os.path.join(p, 'model.pth'), vocab_path=os.path.join(p, 'vocab.json'), use_deepspeed=False); TTS.eval()
     lat = torch.load(os.path.join(p, 'speaker_latents.pt'), map_location='cpu')
     G, SPK = (lat['gpt_cond_latent'], lat['speaker_embedding']) if isinstance(lat, dict) else lat
+    if GPU: TTS.cuda(); G, SPK = G.cuda(), SPK.cuda()   # 0.8: Kaggle — كرت الشاشة؛ GitHub يبقى على المعالج كما هو
 
     for item in ITEMS:
         st = state[item['id']]; cs = st['cands']
@@ -106,11 +109,12 @@ if MODE == 'gen':
 
 import torch, librosa
 from faster_whisper import WhisperModel
-WH = WhisperModel('large-v3', device='cpu', compute_type='int8')                          # مدقق 1: الكلمات
+WH = WhisperModel('large-v3', device='cuda' if GPU else 'cpu', compute_type='float16' if GPU else 'int8')                          # مدقق 1: الكلمات
 from transformers import pipeline, Wav2Vec2ForCTC, Wav2Vec2Processor
-DI = pipeline('automatic-speech-recognition', model='NightPrince/stt-arabic-whisper-finetuned-diactires', device='cpu')  # مدقق 2: الحركات مكتوبة
+DI = pipeline('automatic-speech-recognition', model='NightPrince/stt-arabic-whisper-finetuned-diactires', device=0 if GPU else 'cpu')  # مدقق 2: الحركات مكتوبة
 PP = Wav2Vec2Processor.from_pretrained('facebook/wav2vec2-xlsr-53-espeak-cv-ft')            # مدقق 3: الأصوات (حركات قصيرة/طويلة)
 PM = Wav2Vec2ForCTC.from_pretrained('facebook/wav2vec2-xlsr-53-espeak-cv-ft').eval()
+if GPU: PM = PM.cuda()
 
 
 def lev(a, b):
@@ -227,7 +231,8 @@ def verify(wav, item, prep, trimmed=False):
     r.pop('_m1', None)
     # 3) نموذج الأصوات (wav2vec2 espeak) — مستقل عن Whisper
     with torch.inference_mode():
-        lg = PM(PP(y, sampling_rate=16000, return_tensors='pt').input_values).logits
+        iv = PP(y, sampling_rate=16000, return_tensors='pt').input_values
+        lg = PM(iv.cuda() if GPU else iv).logits.cpu()
     toks = PP.batch_decode(torch.argmax(lg, dim=-1))[0].split(); r['phones'] = ' '.join(toks)
     ev, hv = TP.vowels([p[0] for p in prep['expect_ph']]), ph_vowels(toks)
     ev = [v[0] for v in ev]
