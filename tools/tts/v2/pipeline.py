@@ -10,6 +10,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import textproc as TP
 
+WAQF_SOFT = os.environ.get('KZ_WAQF_SOFT', '1') == '1'
 GPU = os.environ.get('KZ_GPU') == '1'   # 0.8: يُفعَّل على Kaggle فقط
 
 MODE, SAMPLES, SHARD, NSH, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
@@ -237,6 +238,16 @@ def verify(wav, item, prep, trimmed=False):
     ev, hv = TP.vowels([p[0] for p in prep['expect_ph']]), ph_vowels(toks)
     ev = [v[0] for v in ev]
     r['v_err'] = round(lev(ev, hv) / max(1, len(ev)), 3)
+    # 0.8 (بقرار صاحب المشروع 30/12): الوقف الصحيح عند الفاصلة («الله أكبرْ، مرتينْ») نطق عربي سليم، فيُقبل بديلًا للوصل.
+    # يُقارن التسجيل بالصيغتين ويؤخذ الأقرب، والبوابة نفسها لم تتغير. لا يُطبَّق على الحروف ولا على دروس اللغة
+    # (الحروف والتشكيل والإعراب) حيث الحركة الأخيرة جزء من الهدف التعليمي، ولا يمس الوقف في آخر الجملة المطبَّق أصلًا.
+    if WAQF_SOFT and kind not in ('letter_sound', 'letter_name') and item.get('cat') != 'lugha' and re.search('[،,؛]', item.get('say', '')):
+        alt = TP.waqf(item['say'], False, True)
+        if alt != prep['expect_diac'] and r.get('d_cer') is not None:
+            refA = full_chars(alt); dA = lev(refA, full_chars(r.get('heard_diac') or '')) / max(1, len(refA))
+            evA = [v[0] for v in TP.vowels([p[0] for p in TP.g2p(alt)])]; vA = lev(evA, hv) / max(1, len(evA))
+            if dA + vA < r['d_cer'] + r['v_err']:
+                r['strict'] = {'d_cer': r['d_cer'], 'v_err': r['v_err']}; r['d_cer'], r['v_err'] = round(dA, 3), round(vA, 3); r['waqf_soft'] = True
     ec = [CLS.get(p, '?') for p in prep['expect_ph'] if p[0] not in 'aiu']
     r['c_err'] = round(lev(ec, ph_cons(toks)) / max(1, len(ec)), 3)
     # 4) فحوص صوتية: المدة، كلام زائد بعد صمت طويل، صمت داخلي طويل، تقطيع
