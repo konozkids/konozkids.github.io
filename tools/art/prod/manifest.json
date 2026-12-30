@@ -2,6 +2,38 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "lesson-ma-10-b",
+"group": "lessons",
+"title": "ma-10",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "",
+"src": [
+"ma-10"
+],
+"prompt": "a big friendly round wall clock with no numbers at all, only twelve small dots around the edge, a short thick hour hand and a long thin minute hand, colourful frame, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ma-10"
+},
+{
+"id": "lesson-ma-05-b",
+"group": "lessons",
+"title": "ma-05",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "",
+"src": [
+"ma-05"
+],
+"prompt": "four separate soft 3D flat shapes lying on a table, clearly different: one yellow triangle with three corners, one green square with four equal sides, one long blue rectangle twice as wide as it is tall, and one solid red circle disc (not a ring), high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ma-05"
+},
+{
 "id": "obj-snowman",
 "group": "objects",
 "title": "☃️",
@@ -8570,7 +8602,8 @@
 "src": [
 "ma-05"
 ],
-"prompt": "soft 3D flat shapes: a triangle, a square, a rectangle and a circle in bright colors, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "soft 3D flat shapes: a triangle, a square, a rectangle and a circle in bright colors, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-ma-06",
@@ -8645,7 +8678,8 @@
 "src": [
 "ma-10"
 ],
-"prompt": "a big friendly wall clock with a short hand and a long hand, numbers replaced by dots, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a big friendly wall clock with a short hand and a long hand, numbers replaced by dots, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-ma-11",
