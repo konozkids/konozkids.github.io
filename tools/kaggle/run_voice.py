@@ -15,6 +15,9 @@ def sh(c):
 
 
 if not os.path.isdir(KZ): sh(f'git clone -q --depth 1 -b claude/dev https://github.com/konozkids/konozkids.github.io {KZ}')
+caps = subprocess.run(['nvidia-smi', '--query-gpu=name,compute_cap', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip()
+if not caps: raise SystemExit('✋ لا يوجد كرت شاشة: اختاري Accelerator = GPU T4 x2')
+print('GPU:', caps, flush=True)
 sh('apt-get -qq update >/dev/null && apt-get -qq install -y espeak-ng ffmpeg >/dev/null')
 if not os.path.exists('/tmp/kgl/vg/bin/python'):
     sh('python -m venv /tmp/kgl/vg && /tmp/kgl/vg/bin/pip install -q --upgrade pip && '
@@ -73,9 +76,11 @@ def run_chunk(gpu, c):
     out = f'{WORK}/{c}'; os.makedirs(out, exist_ok=True)
     S, P = f'{KZ}/corp/{c}.json', f'{KZ}/tools/tts/v2/pipeline.py'
     for r in range(4):
-        subprocess.run(['/tmp/kgl/vg/bin/python', P, 'gen', S, '0', '1', out], env=env, cwd=KZ, capture_output=True)
-        subprocess.run(['/tmp/kgl/vv/bin/python', P, 'verify', S, '0', '1', out], env=env, cwd=KZ, capture_output=True)
+        for py, mode in (('/tmp/kgl/vg/bin/python', 'gen'), ('/tmp/kgl/vv/bin/python', 'verify')):
+            x = subprocess.run([py, P, mode, S, '0', '1', out], env=env, cwd=KZ, capture_output=True, text=True)
+            if x.returncode: raise RuntimeError(f'{mode} فشل: ' + (x.stderr or x.stdout)[-600:])
     fin = subprocess.run(['/tmp/kgl/vv/bin/python', P, 'verify', S, '0', '1', out, 'final'], env=env, cwd=KZ, capture_output=True, text=True)
+    if fin.returncode or not os.path.exists(f'{out}/report-0.json'): raise RuntimeError('final فشل: ' + (fin.stderr or fin.stdout)[-600:])
     rep = json.load(open(f'{out}/report-0.json'))
     bad = [x['id'] for x in rep if x['status'] != 'approved_auto']
     for i in bad:
@@ -94,7 +99,7 @@ def run_chunk(gpu, c):
     return len(rep) - len(bad), len(bad)
 
 
-tot = [0, 0, 0]
+tot = [0, 0, 0]; errs = []
 
 
 def worker(gpu):
@@ -105,7 +110,10 @@ def worker(gpu):
         try:
             a, b = run_chunk(gpu, c)
         except Exception as e:
-            print(f'GPU{gpu} {c} خطأ: {e}', flush=True); continue
+            print(f'GPU{gpu} {c} خطأ: {e}', flush=True)
+            with lock: errs.append(c)
+            if len(errs) >= 3 and tot[0] == 0: return           # الخطأ يتكرر: نتوقف ونُبلغ بدل إهدار الحصة
+            continue
         with lock: tot[0] += 1; tot[1] += a; tot[2] += b
         pack()
         print(f'GPU{gpu} {c}: مقبول {a} مرفوض {b} — {round((time.time() - t0) / 60, 1)} د — المجموع {tot[0]} مقطعًا ({tot[1]}/{tot[2]})', flush=True)
@@ -113,4 +121,5 @@ def worker(gpu):
 
 ths = [threading.Thread(target=worker, args=(g,)) for g in (0, 1)]
 [t.start() for t in ths]; [t.join() for t in ths]
-pack(); print('انتهى', tot)
+pack(); print('انتهى', tot, 'أخطاء:', errs)
+if tot[0] == 0: raise SystemExit('✋ فشل: لم يكتمل أي مقطع')

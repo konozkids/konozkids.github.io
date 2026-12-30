@@ -29,7 +29,13 @@ for n in ('build/bin/sd-cli', 'build/bin/sd'):
     if os.path.exists(f'{SDD}/{n}'): SD = f'{SDD}/{n}'
 if not SD:
     if not os.path.isdir(SDD): sh(f'git clone -q --recursive https://github.com/leejet/stable-diffusion.cpp {SDD}')
-    sh(f'cd {SDD} && cmake -B build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="60;75" -DCMAKE_BUILD_TYPE=Release > /tmp/cm.log && cmake --build build -j4 --config Release > /tmp/build.log 2>&1 || (tail -30 /tmp/build.log; false)')
+    # المعمارية من كرت الشاشة الفعلي (T4 = 7.5 ← 75)، لا قائمة ثابتة: nvcc الحديث لا يدعم 60
+    caps = sorted({c.strip().replace('.', '') for c in subprocess.run(['nvidia-smi', '--query-gpu=compute_cap', '--format=csv,noheader'], capture_output=True, text=True).stdout.split() if c.strip()})
+    if not caps: raise SystemExit('✋ لا يوجد كرت شاشة: اختاري Accelerator = GPU T4 x2')
+    sh('nvcc --version | tail -2; nvidia-smi -L')
+    print('CUDA architectures:', caps, flush=True)
+    sh(f'cd {SDD} && cmake -B build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="{";".join(caps)}" -DCMAKE_BUILD_TYPE=Release > /tmp/cm.log 2>&1 || (tail -30 /tmp/cm.log; false)')
+    sh(f'cd {SDD} && cmake --build build -j4 --config Release > /tmp/build.log 2>&1 || (tail -30 /tmp/build.log; false)')
     SD = next(f'{SDD}/{n}' for n in ('build/bin/sd-cli', 'build/bin/sd') if os.path.exists(f'{SDD}/{n}'))
 
 # 3) النماذج (Apache-2.0) — الملفات نفسها المستعملة على GitHub
@@ -41,7 +47,7 @@ for f, u in [('z.gguf', 'https://huggingface.co/leejet/Z-Image-Turbo-GGUF/resolv
 sh('pip install -q "rembg[cpu]" pillow')
 
 # 4) عاملان، واحد لكل كرت شاشة، بدفعات صغيرة
-lock = threading.Lock(); done = [0]
+lock = threading.Lock(); done = [0]; fails = []
 
 
 def pack():
@@ -59,6 +65,14 @@ def worker(gpu, ids):
         r = subprocess.run([sys.executable, f'{KZ}/tools/art/prod/gen_prod.py', SD, M, f'{KZ}/tools/art/prod/manifest.json', ','.join(part), OUT],
                            env=env, capture_output=True, text=True)
         done[0] += len(part)
+        G = {a['id']: a['group'] for a in man}
+        miss = [i for i in part if not os.path.exists(f'{OUT}/{G[i]}/{i}.webp')]
+        if r.returncode or miss:
+            fails.append(miss or part)
+            errs = [json.load(open(f'{OUT}/logs/{i}.json')).get('err', '')[-300:] for i in miss if os.path.exists(f'{OUT}/logs/{i}.json')]
+            print(f'✗ GPU{gpu}: لم تُنتج {miss}', errs[:1] or (r.stderr or r.stdout)[-300:], flush=True)
+            if len(fails) >= 3 and sum(1 for _, _, fs in os.walk(OUT) for f in fs if f.endswith('.webp')) == 0:
+                raise SystemExit('✋ فشل متكرر قبل أي صورة')
         print(f'GPU{gpu}: {part} — {round(time.time() - t0)}ث — {done[0]}/{len(todo)}', (r.stderr or '')[-200:] if r.returncode else '', flush=True)
         if done[0] % 6 < 3: pack()
 
@@ -67,4 +81,6 @@ ths = [threading.Thread(target=worker, args=(g, todo[g::2])) for g in (0, 1)]
 [t.start() for t in ths]; [t.join() for t in ths]
 pack()
 n = sum(1 for _, _, fs in os.walk(OUT) for f in fs if f.endswith('.webp'))
-print(f'انتهى: {n} صورة في {ZIP}')
+print(f'انتهى: {n} صورة في {ZIP}، ودفعات فاشلة: {len(fails)}')
+if todo and n == 0: raise SystemExit('✋ فشل: لم تُنتج أي صورة')
+if sum(len(f) for f in fails) > len(todo) / 2: raise SystemExit(f'✋ فشل: أكثر من نصف الدفعات فشلت {fails[:5]}')
