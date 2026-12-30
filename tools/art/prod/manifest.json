@@ -2,6 +2,38 @@
 "style": "high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, {pal}, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "assets": [
 {
+"id": "lesson-tk-10-b",
+"group": "lessons",
+"title": "tk-10",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "",
+"src": [
+"tk-10"
+],
+"prompt": "a magnifying glass over a newspaper and a mobile phone, a detective cap, critical thinking theme, no readable text, absolutely no text, no letters, no words, no writing anywhere in the image, blank pages and blank labels, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-tk-10"
+},
+{
+"id": "lesson-tk-09-b",
+"group": "lessons",
+"title": "tk-09",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 49,
+"out": 768,
+"review": "",
+"src": [
+"tk-09"
+],
+"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers planning a picnic with a checklist and a basket, steps laid out on the floor, absolutely no text, no letters, no words, no writing anywhere in the image, blank pages and blank labels, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-tk-09"
+},
+{
 "id": "lesson-ma-10-b",
 "group": "lessons",
 "title": "ma-10",
@@ -9039,7 +9071,8 @@
 "src": [
 "tk-09"
 ],
-"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers planning a picnic with a checklist and a basket, steps laid out on the floor, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers planning a picnic with a checklist and a basket, steps laid out on the floor, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-tk-10",
@@ -9054,7 +9087,8 @@
 "src": [
 "tk-10"
 ],
-"prompt": "a magnifying glass over a newspaper and a mobile phone, a detective cap, critical thinking theme, no readable text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a magnifying glass over a newspaper and a mobile phone, a detective cap, critical thinking theme, no readable text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true
 },
 {
 "id": "lesson-th-01",
