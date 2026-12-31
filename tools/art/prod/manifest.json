@@ -12786,7 +12786,9 @@
 "qs-15:5-6"
 ],
 "prompt": "close-up of white flour sprinkled on the ground around a blue water bowl, with many tiny three-toed bird footprints printed in the flour, no birds, no animals, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-15-3"
+"replaces": "story-qs-15-3",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-15-4-b",
@@ -12850,7 +12852,9 @@
 "⛏️"
 ],
 "prompt": "a single pickaxe tool: a long wooden handle with a long thin curved grey metal head on top, the head pointed and sharp on BOTH ends like a crescent, no hammer face, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-pickaxe"
+"replaces": "obj-pickaxe",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل مرتين، يبقى الرمز التعبيري"
 },
 {
 "id": "obj-keyboard-b",
@@ -12866,7 +12870,9 @@
 "⌨️"
 ],
 "prompt": "a single computer keyboard seen from above at an angle, many small square grey keys in neat rows and a long space bar, blank keys with no letters and no symbols, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-keyboard"
+"replaces": "obj-keyboard",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل مرتين، يبقى الرمز التعبيري"
 },
 {
 "id": "obj-bone-b",
@@ -12914,7 +12920,9 @@
 "🌄"
 ],
 "prompt": "a calm dawn landscape before sunrise: deep blue sky with a few fading stars fading down to a thin soft band of pale white light along a flat horizon above dark low hills, no sun, no sun disc, no glow circle, no rays, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-fajr"
+"replaces": "obj-fajr",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-ruku-b",
@@ -12930,7 +12938,9 @@
 "🙇"
 ],
 "prompt": "side view of an Arab boy about 8 years old in a clean white thobe STANDING on his feet on a green prayer rug in the ruku bowing position: both legs straight and vertical, feet on the rug, upper body bent forward 90 degrees at the hips with his back flat and horizontal like a table, both palms resting on his knees, head in line with the back, not kneeling, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-ruku"
+"replaces": "obj-ruku",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل مرتين، يبقى الرمز التعبيري"
 },
 {
 "id": "story-br-01-f-b",
@@ -13038,7 +13048,9 @@
 "🪞"
 ],
 "prompt": "a single round hand mirror with an orange handle, its glass face clearly showing a shiny silvery reflective surface with a soft sky-blue reflection and a white shine highlight, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-mirror"
+"replaces": "obj-mirror",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل مرتين، يبقى الرمز التعبيري"
 },
 {
 "id": "lesson-ul-06-c",
@@ -13151,6 +13163,38 @@
 ],
 "prompt": "a simple friendly educational diagram: a small round bite of sandwich travelling down a soft pink curved tube into a pink bean-shaped stomach, with small arrows showing the way down, plain light background, no face, no text, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-qs-13-2"
+},
+{
+"id": "story-qs-15-3-c",
+"group": "stories",
+"title": "qs-15 ص5-6",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 354,
+"out": 960,
+"review": "",
+"src": [
+"qs-15:5-6"
+],
+"prompt": "close-up of white flour sprinkled on the ground around a blue water bowl, with many small bird footprints in the flour, each footprint is three thin straight lines spreading forward from one point like an arrow, like chicken tracks, no round paw pads, no birds, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-15-3"
+},
+{
+"id": "obj-fajr-c",
+"group": "objects",
+"title": "🌄",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 335,
+"out": 512,
+"review": "",
+"src": [
+"🌄"
+],
+"prompt": "a peaceful desert landscape at dawn: dark navy sky with a few small stars at the top, the sky turning light pale blue near the flat sandy horizon, soft dim light, dark sand dunes in the foreground, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-fajr"
 }
 ]
 }
