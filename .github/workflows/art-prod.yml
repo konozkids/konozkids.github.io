@@ -78,6 +78,7 @@ jobs:
           git fetch -q --depth 1 origin assets
           mkdir -p /tmp/as && git archive FETCH_HEAD 3d | tar -x -C /tmp/as
           cp -r --update=none /tmp/as/3d/. src/img/3d/
+          python3 -c "import json,os,glob;R={a['id'] for a in json.load(open('tools/art/prod/manifest.json'))['assets'] if a.get('reject')};[os.remove(f) for f in glob.glob('src/img/3d/*/*.webp') if os.path.basename(f)[:-5] in R and not os.popen('git ls-files '+f).read()]"   # لا تُضاف صور مرفوضة
           python3 tools/art/prod/build_imgmap.py
           git add src/img/3d src/js/img3d.js
           if git diff --cached --quiet; then echo "لا جديد"; exit 0; fi
