@@ -13195,6 +13195,74 @@
 ],
 "prompt": "a peaceful desert landscape at dawn: dark navy sky with a few small stars at the top, the sky turning light pale blue near the flat sandy horizon, soft dim light, dark sand dunes in the foreground, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
 "replaces": "obj-fajr"
+},
+{
+"id": "obj-ruku-svg",
+"group": "people",
+"title": "🙇",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "هيئة الجلوس",
+"src": [
+"🙇"
+],
+"prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-ruku.svg) بعد فشل التوليد مرتين",
+"replaces": "obj-ruku",
+"svg": "tools/art/svg/obj-ruku.svg"
+},
+{
+"id": "obj-mirror-svg",
+"group": "objects",
+"title": "🪞",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🪞"
+],
+"prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-mirror.svg) بعد فشل التوليد مرتين",
+"replaces": "obj-mirror",
+"svg": "tools/art/svg/obj-mirror.svg"
+},
+{
+"id": "obj-pickaxe-svg",
+"group": "objects",
+"title": "⛏️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"⛏️"
+],
+"prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-pickaxe.svg) بعد فشل التوليد مرتين",
+"replaces": "obj-pickaxe",
+"svg": "tools/art/svg/obj-pickaxe.svg"
+},
+{
+"id": "obj-keyboard-svg",
+"group": "objects",
+"title": "⌨️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"⌨️"
+],
+"prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-keyboard.svg) بعد فشل التوليد مرتين",
+"replaces": "obj-keyboard",
+"svg": "tools/art/svg/obj-keyboard.svg"
 }
 ]
 }
