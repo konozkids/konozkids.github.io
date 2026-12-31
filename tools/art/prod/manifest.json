@@ -13190,7 +13190,9 @@
 "qs-15:5-6"
 ],
 "prompt": "close-up of white flour sprinkled on the ground around a blue water bowl, with many small bird footprints in the flour, each footprint is three thin straight lines spreading forward from one point like an arrow, like chicken tracks, no round paw pads, no birds, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-15-3"
+"replaces": "story-qs-15-3",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل ثالث، رسم SVG"
 },
 {
 "id": "obj-fajr-c",
@@ -13206,7 +13208,9 @@
 "🌄"
 ],
 "prompt": "a peaceful desert landscape at dawn: dark navy sky with a few small stars at the top, the sky turning light pale blue near the flat sandy horizon, soft dim light, dark sand dunes in the foreground, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
-"replaces": "obj-fajr"
+"replaces": "obj-fajr",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: فشل ثالث، رسم SVG"
 },
 {
 "id": "obj-ruku-svg",
@@ -13373,6 +13377,40 @@
 ],
 "prompt": "Rahaf, an Arab girl about 7 with two big curly brown pigtails tied with pink ribbons on the sides of her uncovered head, no headscarf, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-qs-12-5"
+},
+{
+"id": "obj-fajr-svg",
+"group": "objects",
+"title": "🌄",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 23,
+"out": 512,
+"review": "",
+"src": [
+"🌄"
+],
+"prompt": "رسم SVG يدوي دقيق بعد فشل التوليد ثلاث مرات",
+"replaces": "obj-fajr",
+"svg": "tools/art/svg/obj-fajr.svg"
+},
+{
+"id": "story-qs-15-3-svg",
+"group": "stories",
+"title": "qs-15 ص5-6",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 42,
+"out": 960,
+"review": "",
+"src": [
+"qs-15:5-6"
+],
+"prompt": "رسم SVG يدوي دقيق بعد فشل التوليد ثلاث مرات",
+"replaces": "story-qs-15-3",
+"svg": "tools/art/svg/story-qs-15-3.svg"
 }
 ]
 }
