@@ -13066,7 +13066,9 @@
 "ul-06"
 ],
 "prompt": "the bright glowing sun on the left and a few small colourful planets on thin curved orbit lines around it in dark space, the blue and green Earth clearly visible with a tiny grey moon, simple and clean, no rings on any planet except one, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "lesson-ul-06"
+"replaces": "lesson-ul-06",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "vx-solar-0-c",
@@ -13082,7 +13084,9 @@
 "solar-0"
 ],
 "prompt": "the bright glowing sun on the left and a few small colourful planets on thin curved orbit lines around it in dark space, the blue and green Earth clearly visible with a tiny grey moon, simple and clean, no rings on any planet except one, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "vx-solar-0"
+"replaces": "vx-solar-0",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-05-1-c",
@@ -13098,7 +13102,9 @@
 "qs-05:0"
 ],
 "prompt": "Samer, an Arab boy about 8 years old with short brown hair fully visible, bare head, absolutely no headscarf, no ghutra, no cap, wearing a yellow t-shirt and blue jeans, standing outside a shop and looking happily at a shiny blue bicycle behind the shop window glass, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-05-1"
+"replaces": "story-qs-05-1",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-11-1-c",
@@ -13114,7 +13120,9 @@
 "qs-11:0"
 ],
 "prompt": "Yazan, an Arab boy about 9 with short black hair fully visible, bare head, absolutely no headscarf, no headband, no cap, wearing blue pajamas, standing on a home balcony at night looking at the full moon through a small modern telescope on a tripod, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-11-1"
+"replaces": "story-qs-11-1",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-12-4-c",
@@ -13130,7 +13138,9 @@
 "qs-12:4-5"
 ],
 "prompt": "Rahaf, an Arab girl about 7 with long curly brown hair fully visible and uncovered, no headscarf, no hood, no hijab, wearing a pink dress, standing next to a white baby crib and singing softly to a tiny newborn baby boy in a light blue onesie lying in the crib, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-12-4"
+"replaces": "story-qs-12-4",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-12-5-c",
@@ -13146,7 +13156,9 @@
 "qs-12:7"
 ],
 "prompt": "Rahaf, an Arab girl about 7 with long curly brown hair fully visible and uncovered, no headscarf, no hood, no hijab, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-12-5"
+"replaces": "story-qs-12-5",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-13-2-c",
@@ -13263,6 +13275,104 @@
 "prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-keyboard.svg) بعد فشل التوليد مرتين",
 "replaces": "obj-keyboard",
 "svg": "tools/art/svg/obj-keyboard.svg"
+},
+{
+"id": "lesson-ul-06-svg",
+"group": "lessons",
+"title": "ul-06",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 42,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-06"
+],
+"prompt": "رسم SVG يدوي دقيق للمجموعة الشمسية: الشمس ثم الكواكب الثمانية بالترتيب، زحل وحده بحلقات، المشتري الأكبر",
+"replaces": "lesson-ul-06",
+"svg": "tools/art/svg/solar.svg"
+},
+{
+"id": "vx-solar-0-svg",
+"group": "vx",
+"title": "المجموعة الشمسية",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 42,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"solar-0"
+],
+"prompt": "رسم SVG يدوي دقيق للمجموعة الشمسية: الشمس ثم الكواكب الثمانية بالترتيب، زحل وحده بحلقات، المشتري الأكبر",
+"replaces": "vx-solar-0",
+"svg": "tools/art/svg/solar.svg"
+},
+{
+"id": "story-qs-05-1-d",
+"group": "stories",
+"title": "qs-05 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 661,
+"out": 960,
+"review": "",
+"src": [
+"qs-05:0"
+],
+"prompt": "Samer, an Arab boy about 8 years old with thick short brown hair covering the whole top of his head like a full mop, not bald, no headwear, wearing a yellow t-shirt and blue jeans, standing outside a shop and looking happily at a shiny blue bicycle behind the shop window glass, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-05-1"
+},
+{
+"id": "story-qs-11-1-d",
+"group": "stories",
+"title": "qs-11 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 661,
+"out": 960,
+"review": "",
+"src": [
+"qs-11:0"
+],
+"prompt": "Yazan, an Arab boy about 9 with thick short black hair covering the whole top of his head, not bald, no headwear, wearing blue pajamas, standing on a home balcony at night looking at the full moon through a small modern telescope on a tripod, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-11-1"
+},
+{
+"id": "story-qs-12-4-d",
+"group": "stories",
+"title": "qs-12 ص4-5",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 661,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:4-5"
+],
+"prompt": "Rahaf, an Arab girl about 7 with two big curly brown pigtails tied with pink ribbons on the sides of her uncovered head, no headscarf, wearing a pink dress, standing next to a white baby crib and singing softly to a tiny newborn baby boy in a light blue onesie lying in the crib, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-4"
+},
+{
+"id": "story-qs-12-5-d",
+"group": "stories",
+"title": "qs-12 ص7",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 661,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:7"
+],
+"prompt": "Rahaf, an Arab girl about 7 with two big curly brown pigtails tied with pink ribbons on the sides of her uncovered head, no headscarf, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-5"
 }
 ]
 }
