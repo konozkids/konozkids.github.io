@@ -11496,7 +11496,9 @@
 "src": [
 "qs-14:7"
 ],
-"prompt": "the children and their uncle walking out of the cave into the sunshine happily, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the children and their uncle walking out of the cave into the sunshine happily, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-15-1",
@@ -11526,7 +11528,9 @@
 "src": [
 "qs-15:1-4"
 ],
-"prompt": "the two children looking puzzled at an almost empty water bowl with wet soil around it, thinking like detectives, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the two children looking puzzled at an almost empty water bowl with wet soil around it, thinking like detectives, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-15-3",
@@ -11541,7 +11545,9 @@
 "src": [
 "qs-15:5-6"
 ],
-"prompt": "tiny bird footprints in flour sprinkled around a water bowl, close-up, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "tiny bird footprints in flour sprinkled around a water bowl, close-up, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-15-4",
@@ -11556,7 +11562,9 @@
 "src": [
 "qs-15:7-8"
 ],
-"prompt": "sparrows drinking and bathing in a water bowl, splashing, the two children hiding behind a tree smiling, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "sparrows drinking and bathing in a water bowl, splashing, the two children hiding behind a tree smiling, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-16-1",
@@ -11631,7 +11639,9 @@
 "src": [
 "qs-16:7-8"
 ],
-"prompt": "the grandmother and the girl planting a small olive sapling in a pot on a balcony in the morning, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the grandmother and the girl planting a small olive sapling in a pot on a balcony in the morning, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-br-01-a",
@@ -11661,7 +11671,9 @@
 "src": [
 "br-01:d"
 ],
-"prompt": "two children digging under a palm tree and finding a wooden chest full of old books, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "two children digging under a palm tree and finding a wooden chest full of old books, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-br-01-f",
@@ -12687,6 +12699,102 @@
 ],
 "prompt": "inside a cool dark cave with stalactites hanging from the ceiling and water drops, an Arab boy about 10 in a green jacket and a helmet and his sister about 8 in a lilac hijab and a helmet and the uncle, an Arab man with a short black beard, bare head, wearing an orange guide vest walking with flashlights, bright flashlight beams, no creatures, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-qs-14-3"
+},
+{
+"id": "story-qs-14-5-b",
+"group": "stories",
+"title": "qs-14 ص7",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-14:7"
+],
+"prompt": "an Arab boy about 10 in a green jacket and his sister about 8 in a lilac hijab, each with a helmet and flashlight, walking out of a rocky cave entrance into the sunshine happily together with their uncle, an Arab man with a short black beard, bare head, wearing an orange guide vest, only these three people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-14-5"
+},
+{
+"id": "story-qs-15-2-b",
+"group": "stories",
+"title": "qs-15 ص1-4",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-15:1-4"
+],
+"prompt": "a boy about 9 with short brown hair in a white t-shirt and his sister about 8 in a blue hijab and a pink long-sleeve top, crouching and looking puzzled at an almost empty blue water bowl on the grass with wet soil around it, thinking like detectives, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-15-2"
+},
+{
+"id": "story-qs-15-3-b",
+"group": "stories",
+"title": "qs-15 ص5-6",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-15:5-6"
+],
+"prompt": "close-up of white flour sprinkled on the ground around a blue water bowl, with many tiny three-toed bird footprints printed in the flour, no birds, no animals, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-15-3"
+},
+{
+"id": "story-qs-15-4-b",
+"group": "stories",
+"title": "qs-15 ص7-8",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-15:7-8"
+],
+"prompt": "three sparrows drinking and bathing in a blue water bowl in a garden, splashing water, while a boy about 9 with short brown hair in a white t-shirt and his sister about 8 in a blue hijab and a pink long-sleeve top hide behind a tree trunk smiling, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-15-4"
+},
+{
+"id": "story-qs-16-5-b",
+"group": "stories",
+"title": "qs-16 ص7-8",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-16:7-8"
+],
+"prompt": "a grandmother in a white hijab and a grey long dress and her granddaughter, an Arab girl about 8 with long black hair, in a white top, planting a small olive sapling in a terracotta pot together on a sunny balcony in the morning, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-16-5"
+},
+{
+"id": "story-br-01-d-b",
+"group": "stories",
+"title": "br-01 d",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"br-01:d"
+],
+"prompt": "an Arab boy about 9 wearing a white ghutra headscarf and a teal t-shirt and his friend, an Arab girl in a lilac hijab and a purple long dress, kneeling and digging in the sand under a palm tree and finding an open wooden chest full of old books, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-br-01-d"
 }
 ]
 }
