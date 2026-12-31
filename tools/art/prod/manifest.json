@@ -11176,7 +11176,9 @@
 "src": [
 "qs-11:0"
 ],
-"prompt": "Yazan, an Arab boy about 9 with black hair, looking at the moon through a small telescope on a balcony at night, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Yazan, an Arab boy about 9 with black hair, looking at the moon through a small telescope on a balcony at night, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-11-2",
@@ -11236,7 +11238,9 @@
 "src": [
 "qs-11:6-7"
 ],
-"prompt": "two child astronauts on the moon looking at the blue earth in the black sky, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "two child astronauts on the moon looking at the blue earth in the black sky, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-11-6",
@@ -11281,7 +11285,9 @@
 "src": [
 "qs-12:2"
 ],
-"prompt": "Rahaf sitting alone on her bed feeling a little jealous, a soft lamp light, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Rahaf sitting alone on her bed feeling a little jealous, a soft lamp light, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-12-3",
@@ -11296,7 +11302,9 @@
 "src": [
 "qs-12:3"
 ],
-"prompt": "the mother hugging Rahaf warmly on her bed, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the mother hugging Rahaf warmly on her bed, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-12-4",
@@ -11311,7 +11319,9 @@
 "src": [
 "qs-12:4-5"
 ],
-"prompt": "Rahaf singing to the baby in the crib, the baby holding her finger, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Rahaf singing to the baby in the crib, the baby holding her finger, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-12-5",
@@ -11326,7 +11336,9 @@
 "src": [
 "qs-12:7"
 ],
-"prompt": "Rahaf reading a story book to her baby brother in the evening, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Rahaf reading a story book to her baby brother in the evening, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-13-1",
@@ -11356,7 +11368,9 @@
 "src": [
 "qs-13:1-3"
 ],
-"prompt": "a friendly simplified 3D cutaway of the mouth, teeth and esophagus with a food piece moving down, educational, no text, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a friendly simplified 3D cutaway of the mouth, teeth and esophagus with a food piece moving down, educational, no text, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-13-3",
@@ -11401,7 +11415,9 @@
 "src": [
 "qs-13:8"
 ],
-"prompt": "Sara with her mother eating vegetables and fruits and drinking water, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Sara with her mother eating vegetables and fruits and drinking water, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-14-1",
@@ -11431,7 +11447,9 @@
 "src": [
 "qs-14:2"
 ],
-"prompt": "the uncle tying a colorful string at the cave entrance, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the uncle tying a colorful string at the cave entrance, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-14-3",
@@ -11446,7 +11464,9 @@
 "src": [
 "qs-14:3-4"
 ],
-"prompt": "inside a cool cave with stalactites hanging from the ceiling and water drops, flashlight beams, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "inside a cool cave with stalactites hanging from the ceiling and water drops, flashlight beams, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-qs-14-4",
@@ -12507,6 +12527,166 @@
 ],
 "prompt": "flocks of small dark birds flying high in the sky over the desert, each bird holding a tiny brown pebble in its beak and in its feet, wide view of the sky, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-qs-07-3"
+},
+{
+"id": "story-qs-11-1-b",
+"group": "stories",
+"title": "qs-11 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-11:0"
+],
+"prompt": "Yazan, an Arab boy about 9 with short black hair, bare head with no headwear, wearing blue pajamas, standing on a home balcony at night looking at the full moon through a small modern telescope on a tripod, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-11-1"
+},
+{
+"id": "story-qs-11-5-b",
+"group": "stories",
+"title": "qs-11 ص6-7",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-11:6-7"
+],
+"prompt": "two child astronauts in white space suits standing on the grey moon surface, looking up at one single small blue and green Earth in the black starry sky, only one Earth, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-11-5"
+},
+{
+"id": "story-qs-12-2-b",
+"group": "stories",
+"title": "qs-12 ص2",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:2"
+],
+"prompt": "Rahaf, an Arab girl about 7 with curly brown hair, bare head with no hijab, wearing a pink dress, sitting alone on her bed hugging her knees, looking a little sad and jealous, a soft warm lamp light, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-2"
+},
+{
+"id": "story-qs-12-3-b",
+"group": "stories",
+"title": "qs-12 ص3",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:3"
+],
+"prompt": "her mother wearing a blue hijab and a long dress sitting on the bed and hugging Rahaf, an Arab girl about 7 with curly brown hair, bare head with no hijab, wearing a pink dress warmly, both smiling, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-3"
+},
+{
+"id": "story-qs-12-4-b",
+"group": "stories",
+"title": "qs-12 ص4-5",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:4-5"
+],
+"prompt": "Rahaf, an Arab girl about 7 with curly brown hair, bare head with no hijab, wearing a pink dress, standing next to a white baby crib and singing softly to a tiny newborn baby boy in a light blue onesie lying in the crib, the baby holding her finger, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-4"
+},
+{
+"id": "story-qs-12-5-b",
+"group": "stories",
+"title": "qs-12 ص7",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:7"
+],
+"prompt": "Rahaf, an Arab girl about 7 with curly brown hair, bare head with no hijab, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-5"
+},
+{
+"id": "story-qs-13-2-b",
+"group": "stories",
+"title": "qs-13 ص1-3",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-13:1-3"
+],
+"prompt": "a friendly simplified 3D side cutaway of a child head and neck showing the mouth with teeth and tongue and a pink tube of the esophagus going down the neck, one small round piece of food sliding down inside the esophagus, educational, no text, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-13-2"
+},
+{
+"id": "story-qs-13-5-b",
+"group": "stories",
+"title": "qs-13 ص8",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-13:8"
+],
+"prompt": "Sara, an Arab girl about 9 wearing a blue hijab and a long-sleeve top, sitting at a dining table with her mother, wearing a blue hijab and a long dress, both eating colorful vegetables and fruits and holding glasses of water, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-13-5"
+},
+{
+"id": "story-qs-14-2-b",
+"group": "stories",
+"title": "qs-14 ص2",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-14:2"
+],
+"prompt": "the uncle, an Arab man with a short black beard, bare head, wearing an orange guide vest, kneeling at the rocky cave entrance and tying a long colorful string to a rock, while an Arab boy about 10 in a green jacket and a helmet and his sister about 8 in a lilac hijab and a helmet watch, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-14-2"
+},
+{
+"id": "story-qs-14-3-b",
+"group": "stories",
+"title": "qs-14 ص3-4",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-14:3-4"
+],
+"prompt": "inside a cool dark cave with stalactites hanging from the ceiling and water drops, an Arab boy about 10 in a green jacket and a helmet and his sister about 8 in a lilac hijab and a helmet and the uncle, an Arab man with a short black beard, bare head, wearing an orange guide vest walking with flashlights, bright flashlight beams, no creatures, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-14-3"
 }
 ]
 }
