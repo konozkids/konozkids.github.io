@@ -661,7 +661,9 @@
 "src": [
 "🌑"
 ],
-"prompt": "a single dark grey full round moon disc in shadow with a thin faint glowing rim, night sky new moon phase, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single dark grey full round moon disc in shadow with a thin faint glowing rim, night sky new moon phase, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-cookie",
@@ -881,7 +883,9 @@
 "out": 512,
 "review": "",
 "src": [],
-"prompt": "a single bottle cork stopper, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single bottle cork stopper, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "g2-eraser",
@@ -946,7 +950,9 @@
 "out": 512,
 "review": "",
 "src": [],
-"prompt": "a single silver metal screw, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single silver metal screw, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "g2-spoon",
@@ -12065,7 +12071,9 @@
 "src": [
 "🔤"
 ],
-"prompt": "three colourful toy alphabet blocks, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "three colourful toy alphabet blocks, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-1f451",
@@ -12939,6 +12947,66 @@
 ],
 "prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, bare head with no headwear, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, standing kindly beside the new boy, an Arab boy about 9 with straight black hair, bare head, wearing a red t-shirt and grey trousers in the school yard, Zaid smiling and offering friendship, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-br-03-b"
+},
+{
+"id": "obj-newmoon-b",
+"group": "objects",
+"title": "🌑",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"🌑"
+],
+"prompt": "a single very dark charcoal-black round moon disc, almost invisible against a deep navy night sky square, the whole face in shadow with no lit part, only a thin faint silver glowing outline around its edge, new moon phase, not a full moon, not a crescent, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-newmoon"
+},
+{
+"id": "g2-cork-b",
+"group": "objects",
+"title": "cork",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 112,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single cylindrical light brown cork bottle stopper with a porous speckled texture, slightly tapered, standing upright, clearly a cork, not a mushroom, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "g2-cork"
+},
+{
+"id": "g2-screw-b",
+"group": "objects",
+"title": "screw",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 112,
+"out": 512,
+"review": "",
+"src": [],
+"prompt": "a single silver metal wood screw lying diagonally: a round flat head with a cross slot, a long threaded shaft with spiral threads, ending in a sharp point, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "g2-screw"
+},
+{
+"id": "obj-1f524-b",
+"group": "objects",
+"title": "🔤",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 112,
+"out": 512,
+"review": "",
+"src": [
+"🔤"
+],
+"prompt": "three colourful wooden toy building blocks stacked, red, yellow and blue cubes with simple raised star, heart and circle shapes on their faces, blank, no letters, no text, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-1f524"
 }
 ]
 }
