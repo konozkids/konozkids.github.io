@@ -9298,7 +9298,9 @@
 "src": [
 "ul-02"
 ],
-"prompt": "a mammal cow nursing her calf, a bird with feathers and a fish with gills in water, side by side, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a mammal cow nursing her calf, a bird with feathers and a fish with gills in water, side by side, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "lesson-ul-03",
@@ -9328,7 +9330,9 @@
 "src": [
 "ul-04"
 ],
-"prompt": "a friendly simplified 3D model of a child body showing heart, lungs, brain and stomach, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a friendly simplified 3D model of a child body showing heart, lungs, brain and stomach, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "lesson-ul-05",
@@ -9358,7 +9362,9 @@
 "src": [
 "ul-06"
 ],
-"prompt": "the sun with eight planets around it in their order, Saturn with rings, the moon near earth, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the sun with eight planets around it in their order, Saturn with rings, the moon near earth, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "lesson-ul-07",
@@ -9418,7 +9424,9 @@
 "src": [
 "ul-10"
 ],
-"prompt": "the life cycle of a butterfly in a circle: egg on a leaf, caterpillar, chrysalis and butterfly, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the life cycle of a butterfly in a circle: egg on a leaf, caterpillar, chrysalis and butterfly, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "lesson-ul-11",
@@ -9463,7 +9471,9 @@
 "src": [
 "ul-13"
 ],
-"prompt": "a friendly simplified 3D skeleton model next to lungs and a heart model, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a friendly simplified 3D skeleton model next to lungs and a heart model, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "lesson-ul-14",
@@ -9553,7 +9563,9 @@
 "src": [
 "wudu-2"
 ],
-"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, bringing water to his mouth with his cupped right hand to rinse his mouth, at a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, bringing water to his mouth with his cupped right hand to rinse his mouth, at a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-wudu-3",
@@ -9568,7 +9580,9 @@
 "src": [
 "wudu-3"
 ],
-"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, holding a little water in his cupped right palm near his nose to sniff it gently, at a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, holding a little water in his cupped right palm near his nose to sniff it gently, at a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-wudu-4",
@@ -9688,7 +9702,9 @@
 "src": [
 "salah-1"
 ],
-"prompt": "Khaled, an Arab boy about 8 years old, olive skin, short black hair, wearing a clean white thobe and a white knitted prayer cap on a green prayer rug raising both open hands with palms facing forward to the level of his ears for takbir, front three-quarter view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Khaled, an Arab boy about 8 years old, olive skin, short black hair, wearing a clean white thobe and a white knitted prayer cap on a green prayer rug raising both open hands with palms facing forward to the level of his ears for takbir, front three-quarter view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-salah-2",
@@ -9853,7 +9869,9 @@
 "src": [
 "adhan-8"
 ],
-"prompt": "men and boys standing shoulder to shoulder in straight rows inside a bright mosque seen from behind, ready for prayer, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "men and boys standing shoulder to shoulder in straight rows inside a bright mosque seen from behind, ready for prayer, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-adhan-9",
@@ -9868,7 +9886,9 @@
 "src": [
 "adhan-9"
 ],
-"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers sitting by a window listening to the adhan with a gentle smile, the mosque minaret visible outside, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers sitting by a window listening to the adhan with a gentle smile, the mosque minaret visible outside, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-water-0",
@@ -9898,7 +9918,9 @@
 "src": [
 "water-1"
 ],
-"prompt": "a bright sun shining warmly on a calm blue sea with gentle heat shimmer, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a bright sun shining warmly on a calm blue sea with gentle heat shimmer, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-water-2",
@@ -9913,7 +9935,9 @@
 "src": [
 "water-2"
 ],
-"prompt": "soft wisps of water vapor rising from the warm sea surface toward the sky under the sun, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "soft wisps of water vapor rising from the warm sea surface toward the sky under the sun, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-water-3",
@@ -9928,7 +9952,9 @@
 "src": [
 "water-3"
 ],
-"prompt": "vapor cooling high in the sky and gathering into fluffy white clouds above mountains, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "vapor cooling high in the sky and gathering into fluffy white clouds above mountains, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-water-4",
@@ -9973,7 +9999,9 @@
 "src": [
 "solar-0"
 ],
-"prompt": "the solar system: the sun at the side and eight planets in correct order on curved orbits, Saturn with rings, stylized, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the solar system: the sun at the side and eight planets in correct order on curved orbits, Saturn with rings, stylized, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-solar-1",
@@ -10093,7 +10121,9 @@
 "src": [
 "solar-8"
 ],
-"prompt": "the moon orbiting the earth with a dotted orbit path, the sun far away, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the moon orbiting the earth with a dotted orbit path, the sun far away, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-plant-roots",
@@ -10273,7 +10303,9 @@
 "src": [
 "teeth-2"
 ],
-"prompt": "Salma, a small Arab girl about 6 years old, light brown skin, curly black hair in two puffs, long-sleeve green dress over leggings, yellow shoes brushing her front teeth with small circles, smiling, bathroom mirror, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Salma, a small Arab girl about 6 years old, light brown skin, curly black hair in two puffs, long-sleeve green dress over leggings, yellow shoes brushing her front teeth with small circles, smiling, bathroom mirror, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-teeth-3",
@@ -10363,7 +10395,9 @@
 "src": [
 "street-1"
 ],
-"prompt": "a zebra crossing with white stripes on a road and a pedestrian sign, cars waiting, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a zebra crossing with white stripes on a road and a pedestrian sign, cars waiting, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "vx-street-2",
@@ -10543,7 +10577,9 @@
 "src": [
 "qs-02:0"
 ],
-"prompt": "a small wooden bridge broken over a forest stream after heavy rain, puddles, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "a small wooden bridge broken over a forest stream after heavy rain, puddles, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-02-2",
@@ -10738,7 +10774,9 @@
 "src": [
 "qs-05:0"
 ],
-"prompt": "Samer, an Arab boy about 8 with short brown hair and a yellow t-shirt, looking at a beautiful blue bicycle in a shop window, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Samer, an Arab boy about 8 with short brown hair and a yellow t-shirt, looking at a beautiful blue bicycle in a shop window, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-05-2",
@@ -10753,7 +10791,9 @@
 "src": [
 "qs-05:1"
 ],
-"prompt": "Samer putting a coin into a clay money box while his mother in hijab smiles beside him, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Samer putting a coin into a clay money box while his mother in hijab smiles beside him, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-05-3",
@@ -10828,7 +10868,9 @@
 "src": [
 "qs-06:5-6"
 ],
-"prompt": "the sea split into two towering walls of water with a dry path in the middle at sunrise, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the sea split into two towering walls of water with a dry path in the middle at sunrise, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-06-4",
@@ -10843,7 +10885,9 @@
 "src": [
 "qs-06:7-8"
 ],
-"prompt": "the sea waters closing back together calmly under a bright sky, peaceful, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the sea waters closing back together calmly under a bright sky, peaceful, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-07-1",
@@ -10858,7 +10902,9 @@
 "src": [
 "qs-07:0"
 ],
-"prompt": "the Kaaba in the valley of Mecca long ago, surrounded by desert mountains, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "the Kaaba in the valley of Mecca long ago, surrounded by desert mountains, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-07-2",
@@ -10888,7 +10934,9 @@
 "src": [
 "qs-07:3-5"
 ],
-"prompt": "flocks of small birds filling the sky carrying small stones of hard clay in their beaks and feet over the desert, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "flocks of small birds filling the sky carrying small stones of hard clay in their beaks and feet over the desert, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 30/12: غير مطابقة"
 },
 {
 "id": "story-qs-07-4",
@@ -12075,6 +12123,390 @@
 "📿"
 ],
 "prompt": "a single string of prayer beads (misbaha) with a tassel, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+},
+{
+"id": "lesson-ul-02-b",
+"group": "lessons",
+"title": "ul-02",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-02"
+],
+"prompt": "three animals side by side on a simple stage: a mother cow with her calf, a colorful bird with feathers on a branch, and an orange fish with fins swimming inside a clear round glass water tank, educational, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ul-02"
+},
+{
+"id": "lesson-ul-04-b",
+"group": "lessons",
+"title": "ul-04",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-04"
+],
+"prompt": "a friendly cartoon child shown as a soft translucent glass-like body outline, with four separate clearly visible organs inside: a pink brain in the head, two pink lungs in the chest, a red heart between the lungs, and a pink stomach below, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ul-04"
+},
+{
+"id": "lesson-ul-06-b",
+"group": "lessons",
+"title": "ul-06",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-06"
+],
+"prompt": "the solar system from the side: the big glowing sun at the left edge and exactly eight planets in a straight row to the right, small grey Mercury, cream Venus, blue and green Earth, red Mars, big striped Jupiter, Saturn the only planet with rings, pale cyan Uranus, deep blue Neptune, each planet only once, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ul-06"
+},
+{
+"id": "lesson-ul-10-b",
+"group": "lessons",
+"title": "ul-10",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-10"
+],
+"prompt": "the life cycle of a butterfly as four separate stages in a circle with arrows: tiny white eggs on a green leaf, one green caterpillar, one brown hanging chrysalis cocoon on a twig, one colorful butterfly, each stage shown only once, educational, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ul-10"
+},
+{
+"id": "lesson-ul-13-b",
+"group": "lessons",
+"title": "ul-13",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"ul-13"
+],
+"prompt": "a friendly simplified white cartoon skeleton model standing on the left, next to a pink pair of lungs and a red heart model on the right, educational, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "lesson-ul-13"
+},
+{
+"id": "vx-wudu-2-b",
+"group": "vx",
+"title": "الوضوء: المضمضة",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"wudu-2"
+],
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, no cup and no glass, scooping water with his bare cupped right hand and bringing the water from his palm to his mouth to rinse his mouth, water running from the tap of a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-wudu-2"
+},
+{
+"id": "vx-wudu-3-b",
+"group": "vx",
+"title": "الوضوء: الاستنشاق",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"wudu-3"
+],
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, sleeves rolled up above the elbows, no cup and no glass, a little water held in his bare cupped right palm raised close to his nose, at a clean sink, side view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-wudu-3"
+},
+{
+"id": "vx-salah-1-b",
+"group": "vx",
+"title": "الصلاة: تكبيرة الإحرام",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"salah-1"
+],
+"prompt": "Khaled, an Arab boy about 8 years old, olive skin, short black hair, wearing a clean white thobe and a white knitted prayer cap, standing upright on his feet on a green prayer rug, full body, raising both open hands with palms facing forward to the level of his ears for the opening takbir, front three-quarter view, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-salah-1"
+},
+{
+"id": "vx-adhan-8-b",
+"group": "vx",
+"title": "الإقامة",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"adhan-8"
+],
+"prompt": "inside a bright mosque prayer hall seen from behind: men and boys standing in two long straight parallel rows, all facing the same direction toward the front wall with the mihrab niche, shoulder to shoulder, feet aligned, hands at their sides, ready for prayer, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-adhan-8"
+},
+{
+"id": "vx-adhan-9-b",
+"group": "vx",
+"title": "ترديد الأذان",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة شرعية",
+"src": [
+"adhan-9"
+],
+"prompt": "Maryam, an Arab girl about 11 years old, warm brown skin, coral pink hijab, long-sleeve turquoise top, long navy skirt, white sneakers, sitting calmly by an open window with her hands resting on her lap, nothing in her hands, listening quietly with a gentle smile, the mosque minaret visible outside the window, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-adhan-9"
+},
+{
+"id": "vx-water-1-b",
+"group": "vx",
+"title": "دورة الماء: حرارة الشمس",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"water-1"
+],
+"prompt": "a calm wide blue sea under a bright warm sun in a clear sky, gentle sparkling light on the water, simple landscape, no characters, no faces, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-water-1"
+},
+{
+"id": "vx-water-2-b",
+"group": "vx",
+"title": "دورة الماء: التبخر",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"water-2"
+],
+"prompt": "thin soft white wisps of water vapor rising gently from a calm blue sea surface up toward the sky under a bright sun, simple landscape, no characters, no faces, no objects on the water, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-water-2"
+},
+{
+"id": "vx-water-3-b",
+"group": "vx",
+"title": "دورة الماء: التكاثف",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"water-3"
+],
+"prompt": "high in a cool blue sky, thin white vapor gathering into big fluffy white clouds floating above green mountains, calm weather, no smoke, no volcano, no characters, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-water-3"
+},
+{
+"id": "vx-solar-0-b",
+"group": "vx",
+"title": "المجموعة الشمسية",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"solar-0"
+],
+"prompt": "the solar system from the side: the big glowing sun at the left edge and exactly eight planets in a row on thin curved orbit lines, small grey Mercury, cream Venus, blue and green Earth, red Mars, big striped Jupiter, Saturn the only planet with rings, pale cyan Uranus, deep blue Neptune, each planet only once, no text, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-solar-0"
+},
+{
+"id": "vx-solar-8-b",
+"group": "vx",
+"title": "القمر حول الأرض",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "مراجعة علمية",
+"src": [
+"solar-8"
+],
+"prompt": "the blue and green Earth in space with a small grey cratered Moon beside it, a white dotted circular orbit path around the Earth passing through the Moon, a small sun far away in the corner, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-solar-8"
+},
+{
+"id": "vx-teeth-2-b",
+"group": "vx",
+"title": "الأسنان الأمامية",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "",
+"src": [
+"teeth-2"
+],
+"prompt": "Salma, a small Arab girl about 6 years old, light brown skin, curly black hair in two puffs, long-sleeve green dress over leggings, yellow shoes, holding a pink toothbrush with white bristles in her right hand and brushing her front teeth, smiling, standing at a bathroom sink with a mirror, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-teeth-2"
+},
+{
+"id": "vx-street-1-b",
+"group": "vx",
+"title": "ممر المشاة",
+"cut": false,
+"w": 768,
+"h": 768,
+"seed": 143,
+"out": 768,
+"review": "",
+"src": [
+"street-1"
+],
+"prompt": "a road pedestrian crossing painted with wide white stripes on dark asphalt, a blue pedestrian crossing sign on a pole beside it, small colorful cars stopped waiting before the stripes, no animals, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "vx-street-1"
+},
+{
+"id": "story-qs-02-1-b",
+"group": "stories",
+"title": "qs-02 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-02:0"
+],
+"prompt": "a small wooden footbridge over a forest stream clearly broken in the middle after heavy rain, its planks snapped and fallen into the water, a wide gap between the two halves, puddles, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-02-1"
+},
+{
+"id": "story-qs-05-1-b",
+"group": "stories",
+"title": "qs-05 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-05:0"
+],
+"prompt": "Samer, an Arab boy about 8 years old with short brown hair, bare head with no headwear, yellow t-shirt, blue jeans, standing outside a shop and looking happily at a shiny blue bicycle behind the shop window glass, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-05-1"
+},
+{
+"id": "story-qs-05-2-b",
+"group": "stories",
+"title": "qs-05 ص1",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"qs-05:1"
+],
+"prompt": "Samer, an Arab boy about 8 years old with short brown hair, bare head with no headwear, yellow t-shirt, blue jeans, at home putting a coin into a small clay money box on a table, while his mother in a blue hijab smiles beside him, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-05-2"
+},
+{
+"id": "story-qs-06-3-b",
+"group": "stories",
+"title": "qs-06 ص5-6",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "مراجعة شرعية",
+"src": [
+"qs-06:5-6"
+],
+"prompt": "the sea parted into two tall smooth walls of clear blue-green water on the left and right, with a long dry sandy path straight through the middle to the far shore, at sunrise, wide view, no people, no characters, no faces, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-06-3"
+},
+{
+"id": "story-qs-06-4-b",
+"group": "stories",
+"title": "qs-06 ص7-8",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "مراجعة شرعية",
+"src": [
+"qs-06:7-8"
+],
+"prompt": "a calm wide sea with gentle small waves under a bright clear sky, the waters joined together again, peaceful empty seascape, no people, no characters, no faces, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-06-4"
+},
+{
+"id": "story-qs-07-1-b",
+"group": "stories",
+"title": "qs-07 ص0",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "مراجعة شرعية",
+"src": [
+"qs-07:0"
+],
+"prompt": "the Kaaba as a solid closed cube covered in black cloth with a golden band, standing alone in a sandy valley of Mecca long ago, surrounded by brown desert mountains, no people, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-07-1"
+},
+{
+"id": "story-qs-07-3-b",
+"group": "stories",
+"title": "qs-07 ص3-5",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "مراجعة شرعية",
+"src": [
+"qs-07:3-5"
+],
+"prompt": "flocks of small dark birds flying high in the sky over the desert, each bird holding a tiny brown pebble in its beak and in its feet, wide view of the sky, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-07-3"
 }
 ]
 }
