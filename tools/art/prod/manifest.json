@@ -261,7 +261,9 @@
 "src": [
 "⛏️"
 ],
-"prompt": "a single pickaxe with a wooden handle and a curved pointed metal head with a point on both sides, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single pickaxe with a wooden handle and a curved pointed metal head with a point on both sides, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-tea",
@@ -291,7 +293,9 @@
 "src": [
 "⌨️"
 ],
-"prompt": "a single computer keyboard with many square grey keys in rows and a long space bar, seen from above at an angle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single computer keyboard with many square grey keys in rows and a long space bar, seen from above at an angle, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-hook",
@@ -441,7 +445,9 @@
 "src": [
 "🦴"
 ],
-"prompt": "a single clean white bone with two rounded knobs at each end, lying flat, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single clean white bone with two rounded knobs at each end, lying flat, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-radio",
@@ -486,7 +492,9 @@
 "src": [
 "🏭"
 ],
-"prompt": "a single factory building with a saw-tooth roof and two tall chimneys releasing white smoke, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a single factory building with a saw-tooth roof and two tall chimneys releasing white smoke, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-cyclone",
@@ -591,7 +599,9 @@
 "src": [
 "🌄"
 ],
-"prompt": "a calm dawn landscape before sunrise: dark blue sky fading to a thin band of pale white light along the horizon above low hills, a few fading stars, the sun is NOT visible, no sun disc, no rays, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "a calm dawn landscape before sunrise: dark blue sky fading to a thin band of pale white light along the horizon above low hills, a few fading stars, the sun is NOT visible, no sun disc, no rays, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "obj-sujud",
@@ -621,7 +631,9 @@
 "src": [
 "🙇"
 ],
-"prompt": "side view of an Arab boy about 8 years old in a clean white thobe praying on a green prayer rug in the ruku position: upper body bent forward at the hips with his back flat and level like a table, head in line with the back, both palms resting on his knees, legs straight, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow"
+"prompt": "side view of an Arab boy about 8 years old in a clean white thobe praying on a green prayer rug in the ruku position: upper body bent forward at the hips with his back flat and level like a table, head in line with the back, both palms resting on his knees, legs straight, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "g2-bird",
@@ -11688,7 +11700,9 @@
 "src": [
 "br-01:f"
 ],
-"prompt": "children reading books together in a small library built in the oasis among palm trees, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "children reading books together in a small library built in the oasis among palm trees, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-br-02-b",
@@ -11748,7 +11762,9 @@
 "src": [
 "br-03:b"
 ],
-"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers standing beside the new boy kindly in the school yard, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark"
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers standing beside the new boy kindly in the school yard, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"reject": true,
+"reject_note": "مراجعة بصرية 31/12: غير مطابقة"
 },
 {
 "id": "story-br-03-e",
@@ -12795,6 +12811,134 @@
 ],
 "prompt": "an Arab boy about 9 wearing a white ghutra headscarf and a teal t-shirt and his friend, an Arab girl in a lilac hijab and a purple long dress, kneeling and digging in the sand under a palm tree and finding an open wooden chest full of old books, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-br-01-d"
+},
+{
+"id": "obj-pickaxe-b",
+"group": "objects",
+"title": "⛏️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"⛏️"
+],
+"prompt": "a single pickaxe tool: a long wooden handle with a long thin curved grey metal head on top, the head pointed and sharp on BOTH ends like a crescent, no hammer face, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-pickaxe"
+},
+{
+"id": "obj-keyboard-b",
+"group": "objects",
+"title": "⌨️",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"⌨️"
+],
+"prompt": "a single computer keyboard seen from above at an angle, many small square grey keys in neat rows and a long space bar, blank keys with no letters and no symbols, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-keyboard"
+},
+{
+"id": "obj-bone-b",
+"group": "objects",
+"title": "🦴",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"🦴"
+],
+"prompt": "only one single clean white bone lying flat horizontally, a straight shaft with two rounded knobs at each end, nothing crossed, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-bone"
+},
+{
+"id": "obj-factory-b",
+"group": "objects",
+"title": "🏭",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"🏭"
+],
+"prompt": "a single industrial factory building with a grey saw-tooth zigzag roof, large windows, a loading door and two tall red-and-white chimneys releasing white smoke, not a house, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-factory"
+},
+{
+"id": "obj-fajr-b",
+"group": "objects",
+"title": "🌄",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "",
+"src": [
+"🌄"
+],
+"prompt": "a calm dawn landscape before sunrise: deep blue sky with a few fading stars fading down to a thin soft band of pale white light along a flat horizon above dark low hills, no sun, no sun disc, no glow circle, no rays, for a children educational app, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, bright natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-fajr"
+},
+{
+"id": "obj-ruku-b",
+"group": "people",
+"title": "🙇",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 124,
+"out": 512,
+"review": "هيئة الجلوس",
+"src": [
+"🙇"
+],
+"prompt": "side view of an Arab boy about 8 years old in a clean white thobe STANDING on his feet on a green prayer rug in the ruku bowing position: both legs straight and vertical, feet on the rug, upper body bent forward 90 degrees at the hips with his back flat and horizontal like a table, both palms resting on his knees, head in line with the back, not kneeling, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-ruku"
+},
+{
+"id": "story-br-01-f-b",
+"group": "stories",
+"title": "br-01 f",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"br-01:f"
+],
+"prompt": "an Arab boy about 9 wearing a white ghutra headscarf and a teal t-shirt, and his friend, an Arab girl in a lilac hijab and a purple long dress, sitting together and reading books happily in a small cozy library built of clay among palm trees in the oasis, with the little child they helped sitting beside them, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-br-01-f"
+},
+{
+"id": "story-br-03-b-b",
+"group": "stories",
+"title": "br-03 b",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 143,
+"out": 960,
+"review": "",
+"src": [
+"br-03:b"
+],
+"prompt": "Zaid, an Arab boy about 9 years old, warm olive skin, short curly dark brown hair, bare head with no headwear, big friendly brown eyes, teal t-shirt, navy long trousers, white sneakers, standing kindly beside the new boy, an Arab boy about 9 with straight black hair, bare head, wearing a red t-shirt and grey trousers in the school yard, Zaid smiling and offering friendship, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-br-03-b"
 }
 ]
 }
