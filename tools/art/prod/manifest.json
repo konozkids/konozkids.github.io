@@ -13360,7 +13360,9 @@
 "qs-12:4-5"
 ],
 "prompt": "Rahaf, an Arab girl about 7 with two big curly brown pigtails tied with pink ribbons on the sides of her uncovered head, no headscarf, wearing a pink dress, standing next to a white baby crib and singing softly to a tiny newborn baby boy in a light blue onesie lying in the crib, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-12-4"
+"replaces": "story-qs-12-4",
+"reject": true,
+"reject_note": "مراجعة بصرية 1/1: غطاء رأس رغم الوصف"
 },
 {
 "id": "story-qs-12-5-d",
@@ -13376,7 +13378,9 @@
 "qs-12:7"
 ],
 "prompt": "Rahaf, an Arab girl about 7 with two big curly brown pigtails tied with pink ribbons on the sides of her uncovered head, no headscarf, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
-"replaces": "story-qs-12-5"
+"replaces": "story-qs-12-5",
+"reject": true,
+"reject_note": "مراجعة بصرية 1/1: غطاء رأس رغم الوصف"
 },
 {
 "id": "obj-fajr-svg",
@@ -13411,6 +13415,38 @@
 "prompt": "رسم SVG يدوي دقيق بعد فشل التوليد ثلاث مرات",
 "replaces": "story-qs-15-3",
 "svg": "tools/art/svg/story-qs-15-3.svg"
+},
+{
+"id": "story-qs-12-4-e",
+"group": "stories",
+"title": "qs-12 ص4-5",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 1070,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:4-5"
+],
+"prompt": "a 7-year-old girl named Rahaf with big bouncy curly brown hair tied in two puffy pigtails with small pink ribbons, the top of her head is bare hair only, no hat, no cap, no hood, no scarf, wearing a pink dress, standing next to a white baby crib and singing softly to a tiny newborn baby boy in a light blue onesie lying in the crib, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-4"
+},
+{
+"id": "story-qs-12-5-e",
+"group": "stories",
+"title": "qs-12 ص7",
+"cut": false,
+"w": 896,
+"h": 640,
+"seed": 1070,
+"out": 960,
+"review": "",
+"src": [
+"qs-12:7"
+],
+"prompt": "a 7-year-old girl named Rahaf with big bouncy curly brown hair tied in two puffy pigtails with small pink ribbons, the top of her head is bare hair only, no hat, no cap, no hood, no scarf, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
+"replaces": "story-qs-12-5"
 }
 ]
 }
