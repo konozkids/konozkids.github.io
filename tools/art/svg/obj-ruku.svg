@@ -25,7 +25,7 @@
 
   <!-- سجادة الصلاة -->
   <g filter="url(#soft)">
-    <path d="M60 428 L452 428 L478 474 L34 474 Z" fill="url(#rug)"/>
+    <path d="M34 474 L478 474 L478 484 L34 484 Z" fill="#6fb784"/><path d="M60 428 L452 428 L478 474 L34 474 Z" fill="url(#rug)"/>
     <path d="M56 440 L458 440" stroke="#6fb784" stroke-width="3" fill="none"/>
     <path d="M46 462 L466 462" stroke="#6fb784" stroke-width="3" fill="none"/>
     <rect x="22" y="452" width="24" height="26" rx="12" fill="#e9d7a8"/>
@@ -39,11 +39,11 @@
 
     <!-- الساقان: الثوب يغطيهما، مستقيمتان عموديًا -->
     <path d="M262 250 L338 250 Q342 330 336 420 Q300 428 266 420 Q258 330 262 250 Z" fill="url(#thobeLeg)"/>
-    <path d="M300 300 Q303 360 300 418" stroke="#d2d6db" stroke-width="3" fill="none"/>
+    <path d="M320 256 Q342 330 336 420 Q320 426 306 424 Q318 340 308 256 Z" fill="#cfd4da" opacity="0.6"/><path d="M300 300 Q303 360 300 418" stroke="#d2d6db" stroke-width="3" fill="none"/>
 
     <!-- الجذع: أفقي مستوٍ مثل الطاولة -->
     <path d="M150 222 Q148 206 166 204 L320 204 Q350 206 348 240 Q346 262 330 270 L170 272 Q150 270 150 252 Z" fill="url(#thobe)"/>
-    <path d="M178 266 Q250 274 326 264" stroke="#d6dade" stroke-width="3" fill="none"/>
+    <path d="M170 250 Q250 262 340 250 Q344 262 330 270 L170 272 Q152 268 152 252 Z" fill="#d5dae0" opacity="0.7"/><path d="M178 266 Q250 274 326 264" stroke="#d6dade" stroke-width="3" fill="none"/>
 
     <!-- الذراع: من الكتف إلى الركبة -->
     <path d="M180 226 Q196 214 212 226 L294 326 Q300 340 288 348 Q276 354 268 342 L186 250 Q174 238 180 226 Z" fill="#f4f5f7"/>
@@ -52,16 +52,16 @@
     <path d="M286 336 L304 342 M282 344 L300 350" stroke="#d08f66" stroke-width="2" stroke-linecap="round"/>
 
     <!-- الرأس في امتداد الظهر، الوجه إلى الأسفل قليلًا -->
-    <ellipse cx="126" cy="236" rx="40" ry="38" fill="url(#skin)"/>
+    <ellipse cx="118" cy="240" rx="50" ry="48" fill="url(#skin)"/><path d="M84 262 Q100 290 136 286" stroke="#2b2522" stroke-width="0" fill="none"/>
     <!-- الغترة البيضاء والعقال -->
-    <path d="M84 226 Q86 186 128 186 Q166 188 172 222 L176 270 Q160 262 156 244 Q148 224 128 224 Q104 224 96 244 Q90 252 82 248 Z" fill="url(#ghutra)"/>
-    <path d="M90 214 Q128 196 168 214" stroke="#3a3f47" stroke-width="9" fill="none" stroke-linecap="round"/>
-    <path d="M92 226 Q128 208 166 226" stroke="#3a3f47" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M66 228 Q68 176 122 174 Q172 176 180 222 L186 282 Q166 272 160 250 Q150 224 124 224 Q96 224 86 248 Q78 258 66 252 Z" fill="url(#ghutra)"/><path d="M78 236 Q84 218 104 214" stroke="#2f2a28" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M74 208 Q122 186 174 210" stroke="#2c3038" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M76 222 Q122 200 172 224" stroke="#2c3038" stroke-width="9" fill="none" stroke-linecap="round"/>
     <!-- ملامح هادئة: عين مغمضة وخد -->
-    <path d="M104 252 Q110 257 116 252" stroke="#5a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <ellipse cx="110" cy="264" rx="7" ry="4" fill="#f2a39a" opacity="0.7"/>
-    <path d="M92 262 Q90 268 94 270" stroke="#c98a62" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M92 258 Q99 264 106 258" stroke="#5a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="100" cy="272" rx="9" ry="5" fill="#f2a39a" opacity="0.7"/>
+    <path d="M72 268 Q69 276 74 279" stroke="#c98a62" stroke-width="3" fill="none" stroke-linecap="round"/>
     <!-- الأذن -->
-    <ellipse cx="140" cy="244" rx="7" ry="9" fill="#e7aa82"/>
+    <ellipse cx="146" cy="250" rx="8" ry="11" fill="#e7aa82"/>
   </g>
 </svg>

@@ -13,6 +13,8 @@ for aid in IDS.split(','):
     base = [SD, '--diffusion-model', os.path.join(M, 'z.gguf'), '--llm', os.path.join(M, 'llm.gguf'), '--vae', os.path.join(M, 'ae.safetensors'),
             '-p', a['prompt'], '--cfg-scale', '1.0', '--sampling-method', 'euler', '--steps', '8', '-W', str(W), '-H', str(H),
             '-s', str(a['seed']), '-t', str(os.cpu_count() or 4), '-o', png] + os.environ.get('KZ_SD_EXTRA', '').split()   # Kaggle: إعدادات ذاكرة الكرت عند الحاجة
+    if a.get('init'):   # صورة أولية (رسم SVG دقيق الوضعية) تُحوَّل إلى الأسلوب ثلاثي الأبعاد مع بقاء الوضعية
+        base += ['-i', os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(MAN))))), a['init']), '--strength', str(a.get('strength', 0.55))]
     r = None
     if FA[0]:
         r = subprocess.run(base + ['--diffusion-fa'], capture_output=True, text=True)

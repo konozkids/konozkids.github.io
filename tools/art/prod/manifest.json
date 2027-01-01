@@ -13447,6 +13447,24 @@
 ],
 "prompt": "a 7-year-old girl named Rahaf with big bouncy curly brown hair tied in two puffy pigtails with small pink ribbons, the top of her head is bare hair only, no hat, no cap, no hood, no scarf, wearing a pink dress, sitting on a sofa in the evening reading a picture book aloud to a tiny newborn baby boy in a light blue onesie lying beside her on a soft blanket, storybook scene, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, vibrant clean colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark",
 "replaces": "story-qs-12-5"
+},
+{
+"id": "obj-ruku-i2i",
+"group": "people",
+"title": "🙇",
+"cut": true,
+"w": 768,
+"h": 768,
+"seed": 526,
+"out": 512,
+"review": "هيئة الجلوس",
+"src": [
+"🙇"
+],
+"prompt": "side view of an Arab boy about 8 years old wearing a clean white thobe and a white ghutra headscarf with a black agal, standing on a green prayer rug in the ruku bowing position: legs straight and vertical, back flat and horizontal, both palms on his knees, head in line with his back, eyes calm, soft 3D clay render, cute chibi proportions with a big head, smooth soft lighting, full body, high quality stylized 3D render like a modern animated feature film, soft rounded clay-like forms, smooth matte materials with subtle subsurface glow, soft global illumination, gentle rim light, clean vibrant saturated colors, friendly natural colors, crisp clean details, child-friendly, no text, no letters, no numbers, no writing, no watermark, single subject isolated and centered on a plain pure white background, entire object visible with margin, soft contact shadow",
+"replaces": "obj-ruku",
+"init": "tools/art/svg/init/obj-ruku.png",
+"strength": 0.55
 }
 ]
 }
