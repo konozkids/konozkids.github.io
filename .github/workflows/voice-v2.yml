@@ -38,7 +38,7 @@ jobs:
           /tmp/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           /tmp/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa
           /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper "av==19.1.0" librosa soundfile phonemizer
+          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper "av==18.1.1" librosa soundfile phonemizer
       - name: 'الجولات حتى 3 — توليد ثم تحقق، وإعادة التوليد فقط لما لم ينجح'
         run: |
           S=tools/tts/v2/samples50.json; P=tools/tts/v2/pipeline.py
