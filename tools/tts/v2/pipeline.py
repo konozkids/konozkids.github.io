@@ -25,6 +25,8 @@ LEX = TP.lexicon()
 SCHED = [(0.65, 11), (0.65, 22), (0.65, 33), (0.5, 44), (0.75, 55), (0.55, 66), (0.7, 77), (0.6, 88), (0.8, 99)]
 MIN_TRIES = {'letter_sound': 5, 'letter_name': 4, 'word': 4}
 # الحروف المفردة: تُولَّد داخل جملة قصيرة ثم يُقصّ الحرف وحده (النموذج يضيف حركات للحرف الوحيد)
+# 1/1: للنصوص القصيرة (≤3 كلمات) في الجولات الأخيرة: نصف المرشحين يُولَّد بعد جملة تمهيد ثم تُقص، لأن النموذج يخطئ حركات المقطع القصير المعزول
+SHORT_CARRIER = os.environ.get('KZ_SHORT_CARRIER', '')
 CARRIER = {'letter_sound': 'قُلْ مَعِي: ', 'letter_name': 'اسْمُهُ: ', 'word': 'الْكَلِمَةُ: '}
 def segs_of(y, sr):
     f = int(0.02 * sr); n = len(y) // f
@@ -99,9 +101,10 @@ if MODE == 'gen':
             c = {'cand': k, 'temp': temp, 'seed': seed}
             try:
                 with torch.inference_mode():
-                    o = TTS.inference(CARRIER.get(item['kind'], '') + prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
+                    car = CARRIER.get(item['kind'], '') or (SHORT_CARRIER if SHORT_CARRIER and k % 2 == 1 and len(item.get('say', '').split()) <= 3 else '')
+                    o = TTS.inference(car + prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
                 sf.write(raw, o['wav'], 24000)
-                if item['kind'] in CARRIER: crop_tail(raw)
+                if car: crop_tail(raw)
                 post(raw, wav); os.remove(raw)
             except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
             cs.append(c); print('gen', item['id'], 'c%d' % k, flush=True)
