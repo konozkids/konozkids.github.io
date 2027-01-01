@@ -299,7 +299,7 @@ for item in ITEMS:
         wav = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
         try: c.update(verify(wav, item, prep))
         except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
-        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], '|', (c.get('heard_diac') or '')[:50], '|', ','.join(k for k, v in (c.get('checks') or {}).items() if not v), flush=True)
+        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], '|', (c.get('heard_diac') or '')[:50], '|', ','.join(k for k, v in (c.get('checks') or {}).items() if not v), (c.get('error') or c.get('diac_err') or '')[:200], flush=True)
     save()
     if not FINAL: continue
     ok = [c for c in cs if c.get('pass')]
