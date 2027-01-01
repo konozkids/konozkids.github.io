@@ -6,6 +6,10 @@
 """
 import json, os, subprocess, sys, time, zipfile, threading, urllib.request
 
+# 1/1: بيئة دفتر Kaggle تضبط MPLBACKEND على واجهة Jupyter (matplotlib_inline) وتضيف مساراتها؛ البيئتان الفرعيتان (Python 3.11) لا تعرفانها فيفشل gen.
+os.environ['MPLBACKEND'] = 'Agg'
+for _v in ('PYTHONPATH', 'PYTHONSTARTUP', 'PYTHONHOME', 'PYTHONUSERBASE'): os.environ.pop(_v, None)
+
 KZ, WORK, ZIP = '/tmp/kgl/kz', '/tmp/kgl/vwork', '/kaggle/working/konoz-voice.zip'
 KEEP = '/kaggle/working/vk'          # المشفّر فقط
 

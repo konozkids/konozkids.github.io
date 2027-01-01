@@ -5,6 +5,8 @@
   python pipeline.py gen    <samples.json> <shard> <nshards> <out_dir>   (بيئة Fasih)
   python pipeline.py verify <samples.json> <shard> <nshards> <out_dir> [final]   (بيئة المدققين)
 تتكرر الجولتان حتى 3 مرات؛ كل جولة تضيف نسخًا جديدة فقط للنصوص التي لم تنجح."""
+import os as _os
+if _os.environ.get('MPLBACKEND','').startswith('module://'): _os.environ['MPLBACKEND'] = 'Agg'   # دفاتر Jupyter/Kaggle
 import json, os, re, subprocess, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
