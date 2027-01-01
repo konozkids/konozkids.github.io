@@ -36,6 +36,16 @@ for py in ('/tmp/kgl/vg/bin/python', '/tmp/kgl/vv/bin/python'):
     print(py, '→', x.stdout.strip(), flush=True)
 sh(f'cd {KZ} && python3 tools/tts/v2/corpus.py corp 40 all > /dev/null')
 CH = [c for c in open(f'{KZ}/tools/kaggle/voice_chunks.txt').read().split(',') if c]
+# 1/1: وضع «الباقي» — النصوص التي لم تُقبل بعد على GitHub فقط (tools/kaggle/residual.txt)، بالسرعة العادية وجملة التمهيد للقصير وبذور مختلفة عن GitHub
+RES = [k for k in (open(f'{KZ}/tools/kaggle/residual.txt').read().split() if os.path.exists(f'{KZ}/tools/kaggle/residual.txt') else []) if k]
+if RES:
+    import glob as _g
+    want = set(RES); items = [x for f in sorted(_g.glob(f'{KZ}/corp/c*.json')) for x in json.load(open(f, encoding='utf-8')) if x['id'] in want]
+    CH = []
+    for i in range(0, len(items), 20):
+        c = 'k%03d' % (i // 20); json.dump(items[i:i + 20], open(f'{KZ}/corp/{c}.json', 'w', encoding='utf-8'), ensure_ascii=False); CH.append(c)
+    os.environ.update(KZ_SPEED='1.0', KZ_SHORT_CARRIER='قُلْ مَعِي: ', KZ_SEED_OFFSET='77000')
+    print('وضع الباقي:', len(items), 'نصًا في', len(CH), 'مقطعًا', flush=True)
 os.makedirs(KEEP, exist_ok=True); lock = threading.Lock()
 
 
@@ -72,7 +82,7 @@ taken, gd, gd_t = set(), set(), [0]
 
 def next_chunk():
     with lock:
-        if time.time() - gd_t[0] > 900: gd.clear(); gd.update(github_done()); gd_t[0] = time.time()
+        if not RES and time.time() - gd_t[0] > 900: gd.clear(); gd.update(github_done()); gd_t[0] = time.time()
         for c in CH:
             if c in taken or c in gd or os.path.exists(f'{KEEP}/vk-{c}/report-0.json'): continue
             taken.add(c); return c

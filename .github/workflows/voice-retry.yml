@@ -23,7 +23,7 @@ jobs:
           python3 tools/tts/v2/corpus.py corp 40 all
           R=$(cat tools/tts/v2/vr-round.txt 2>/dev/null | tr -dc 0-9); R=${R:-1}; echo "round=$R" >> $GITHUB_OUTPUT
           B=$(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=20" --jq '[.workflow_runs[]|select(.name=="voice-prod")]|length' 2>/dev/null || echo 1)
-          if [ "$B" = "0" ]; then echo "par=16" >> $GITHUB_OUTPUT; else echo "par=4" >> $GITHUB_OUTPUT; fi
+          if [ "$B" = "0" ]; then echo "par=20" >> $GITHUB_OUTPUT; else echo "par=4" >> $GITHUB_OUTPUT; fi   # 20 = حد الحساب المجاني
           mkdir -p rep
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|startswith("vp-") or startswith("vr"))|"\(.id) \(.name)"' > arts.txt
           while read id name; do
@@ -42,6 +42,7 @@ jobs:
           ch = [items[i:i + 30] for i in range(0, len(items), 30)]
           for k, c in enumerate(ch): json.dump(c, open('retry/r%03d.json' % k, 'w', encoding='utf-8'), ensure_ascii=False)
           print('approved', len(ok), 'rejected-not-yet-approved', len(todo), 'chunks', len(ch))
+          print('TODO_KEYS ' + ' '.join(sorted(todo)))
           open(os.environ['GITHUB_OUTPUT'], 'a').write('chunks=' + json.dumps(['r%03d' % k for k in range(len(ch))][:250]) + '\n')
           EOF
       - uses: actions/upload-artifact@v4
