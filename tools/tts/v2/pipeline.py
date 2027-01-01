@@ -248,6 +248,14 @@ def verify(wav, item, prep, trimmed=False):
             evA = [v[0] for v in TP.vowels([p[0] for p in TP.g2p(alt)])]; vA = lev(evA, hv) / max(1, len(evA))
             if dA + vA < r['d_cer'] + r['v_err']:
                 r['strict'] = {'d_cer': r['d_cer'], 'v_err': r['v_err']}; r['d_cer'], r['v_err'] = round(dA, 3), round(vA, 3); r['waqf_soft'] = True
+    # 1/1 (بموافقة سعيد: التمييز بين خطأ النطق وخطأ أداة التدقيق): النص يُمرَّر للنموذج بالوقف في آخره، لكن قراءة الحركة الأخيرة
+    # كاملة (الوصل) قراءة عربية صحيحة أيضًا، ومدقق الحركات كثيرًا ما يكتبها كاملة. فيُقارن بالصيغتين ويؤخذ الأقرب، والبوابة لم تتغير.
+    # لا يُطبَّق على الحروف المفردة.
+    if kind not in ('letter_sound', 'letter_name') and r.get('d_cer') is not None and item.get('say') and item['say'] != prep['expect_diac']:
+        full = item['say']; refF = full_chars(full); dF = lev(refF, full_chars(r.get('heard_diac') or '')) / max(1, len(refF))
+        evF = [v[0] for v in TP.vowels([p[0] for p in TP.g2p(full)])]; vF = lev(evF, hv) / max(1, len(evF))
+        if dF + vF < r['d_cer'] + r['v_err']:
+            r.setdefault('strict', {'d_cer': r['d_cer'], 'v_err': r['v_err']}); r['d_cer'], r['v_err'] = round(dF, 3), round(vF, 3); r['full_end'] = True
     ec = [CLS.get(p, '?') for p in prep['expect_ph'] if p[0] not in 'aiu']
     r['c_err'] = round(lev(ec, ph_cons(toks)) / max(1, len(ec)), 3)
     # 4) فحوص صوتية: المدة، كلام زائد بعد صمت طويل، صمت داخلي طويل، تقطيع
@@ -299,7 +307,7 @@ for item in ITEMS:
         wav = os.path.join(OUT, f"{item['id']}.c{c['cand']}.wav")
         try: c.update(verify(wav, item, prep))
         except Exception as e: c.update({'pass': False, 'score': -1, 'error': repr(e)[:300]})
-        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:50], '|', (c.get('heard_diac') or '')[:50], '|', ','.join(k for k, v in (c.get('checks') or {}).items() if not v), (c.get('error') or c.get('diac_err') or '')[:200], flush=True)
+        print(item['id'], 'c%d' % c['cand'], 'PASS' if c.get('pass') else 'fail', c.get('w_cer'), c.get('d_cer'), c.get('v_err'), c.get('heard', '')[:90], '|', (c.get('heard_diac') or '')[:120], '|', ','.join(k for k, v in (c.get('checks') or {}).items() if not v), (c.get('error') or c.get('diac_err') or '')[:200], flush=True)
     save()
     if not FINAL: continue
     ok = [c for c in cs if c.get('pass')]
