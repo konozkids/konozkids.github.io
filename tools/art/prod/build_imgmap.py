@@ -56,6 +56,17 @@ for sid, m in story.items():
         prev = [k for k in ks if k <= i]
         if prev: filled[i] = m[prev[-1]]
     story[sid] = filled
+# ملفات متطابقة المحتوى (نفس الرسم لرمزين) تُوحَّد على ملف واحد، فلا تُحمَّل الصورة مرتين
+import hashlib
+_canon = {}
+def _c(v):
+    if isinstance(v, dict): return {k: _c(x) for k, x in v.items()}
+    if isinstance(v, list): return [_c(x) for x in v]
+    if isinstance(v, str) and v.endswith('.webp') and os.path.exists(os.path.join(SRC, v)):
+        h = hashlib.md5(open(os.path.join(SRC, v), 'rb').read()).hexdigest()
+        return _canon.setdefault(h, v)
+    return v
+emo, vx, story, art, review = _c(emo), _c(vx), _c(story), _c(art), _c(review)
 js = ('/* مولّد آليًا: tools/art/prod/build_imgmap.py — صور كنوز ثلاثية الأبعاد (Z-Image-Turbo، Apache-2.0). */\n'
       'K.IMG3=' + json.dumps(emo, ensure_ascii=False) + ';\nK.VX3=' + json.dumps(vx, ensure_ascii=False) + ';\nK.STORY3=' + json.dumps(story, ensure_ascii=False) + ';\nK.ART3=' + json.dumps(art, ensure_ascii=False) + ';\nK.ART3_REVIEW=' + json.dumps(review, ensure_ascii=False) + ';\n')
 open(os.path.join(SRC, 'js', 'img3d.js'), 'w', encoding='utf-8').write(js)

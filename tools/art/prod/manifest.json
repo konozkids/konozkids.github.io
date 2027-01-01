@@ -13227,7 +13227,9 @@
 ],
 "prompt": "رسم SVG يدوي دقيق (tools/art/svg/obj-ruku.svg) بعد فشل التوليد مرتين",
 "replaces": "obj-ruku",
-"svg": "tools/art/svg/obj-ruku.svg"
+"svg": "tools/art/svg/obj-ruku.svg",
+"reject": true,
+"reject_note": "حلّ محله obj-ruku-i2i (الرسم الدقيق محوّلًا إلى الأسلوب ثلاثي الأبعاد)"
 },
 {
 "id": "obj-mirror-svg",

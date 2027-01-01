@@ -26,7 +26,14 @@ fs.cpSync(path.join(src, 'audio'), path.join(out, 'audio'), { recursive: true, f
   return true; } });
 if (OGG_ONLY) { const ip = path.join(out, 'index.html'); fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace('<head>', "<head><script>window.KONOZ_AUDIO='ogg'</script>")); }
 if (fs.existsSync(path.join(src, 'fonts'))) fs.cpSync(path.join(src, 'fonts'), path.join(out, 'fonts'), { recursive: true });
-if (fs.existsSync(path.join(src, 'img'))) fs.cpSync(path.join(src, 'img'), path.join(out, 'img'), { recursive: true });
+if (fs.existsSync(path.join(src, 'img'))) {
+  // صور 3D: تُنسخ فقط الصور المستعملة فعلًا في خريطة الصور (لا مرفوض ولا مكرر ولا يتيم)
+  const used = new Set((fs.readFileSync(path.join(src, 'js/img3d.js'), 'utf8').match(/img\/3d\/[^"]+\.webp/g) || []));
+  fs.cpSync(path.join(src, 'img'), path.join(out, 'img'), { recursive: true, filter: (f) => {
+    const r = path.relative(src, f).split(path.sep).join('/');
+    return !(r.startsWith('img/3d/') && r.endsWith('.webp')) || used.has(r);
+  } });
+}
 if (PREVIEW) { const sw = path.join(out, 'sw.js'); fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace(/konoz-v/g, 'konoz-preview-v')); const mf = path.join(out, 'manifest.webmanifest'); if (fs.existsSync(mf)) { const m = JSON.parse(fs.readFileSync(mf, 'utf8')); m.name = (m.name || 'كنوز') + ' (معاينة)'; m.short_name = 'كنوز تجريبي'; m.id = 'konoz-preview'; fs.writeFileSync(mf, JSON.stringify(m)); } }
 // 0.7.1: --web-preview: معاينة ويب على المسار /preview/ في نفس النطاق دون أي أثر على النسخة العامة:
 //  - الصفحة app.html (عامل خدمة النسخة العامة يتجاهل صفحات ‎.html‎ غير index.html فلا يخزّنها مكان صفحته)
