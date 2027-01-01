@@ -1,0 +1,35 @@
+name: voice-residual
+# يحسب قائمة مفاتيح النصوص التي لم يُقبل لها تسجيل بعد (من تقارير المخرجات النصية فقط) ويكتبها في tools/kaggle/residual.txt
+# ليعمل عليها دفتر Kaggle بالتوازي مع GitHub. لا صوت ولا مفاتيح — أسماء نصوص فقط.
+on:
+  push:
+    branches: [claude/dev]
+    paths: ['tools/kaggle/residual-req.txt']
+permissions: { contents: write, actions: read }
+concurrency: { group: voice-residual, cancel-in-progress: true }
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          mkdir -p rep
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|startswith("vp-") or startswith("vr"))|"\(.id) \(.name)"' > arts.txt
+          while read id name; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > a.zip 2>/dev/null || continue
+            mkdir -p "rep/$name" && unzip -qo a.zip 'report-*.json' -d "rep/$name" 2>/dev/null || true
+          done < arts.txt
+          python3 - <<'EOF'
+          import json, glob
+          ok, bad = set(), set()
+          for f in glob.glob('rep/*/report-*.json'):
+              for r in json.load(open(f, encoding='utf-8')):
+                  (ok if r['status'] == 'approved_auto' else bad).add(r['id'])
+          todo = sorted(bad - ok)
+          open('tools/kaggle/residual.txt', 'w').write('\n'.join(todo) + '\n')
+          print('approved', len(ok), 'residual', len(todo))
+          EOF
+          git config user.name konoz-bot; git config user.email konoz-bot@users.noreply.github.com
+          git add tools/kaggle/residual.txt && git commit -qm "Kaggle: قائمة النصوص الباقية $(wc -l < tools/kaggle/residual.txt) [skip ci]" && git pull -q --rebase && git push -q || echo "لا تغيير"
