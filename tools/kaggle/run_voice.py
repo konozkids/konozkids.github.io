@@ -18,6 +18,85 @@ def sh(c):
     print('$', c[:160], flush=True); subprocess.run(c, shell=True, check=True)
 
 
+# ── رفع تلقائي اختياري إلى المستودع الخاص konoz-voice-vault (المشفّر فقط). إن تعذّر يبقى konoz-voice.zip في Output كما هو.
+VAULT, VDIR, vlock = 'konozkids/konoz-voice-vault', '/tmp/kgl/vault', threading.Lock()
+def _vtoken():
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret('KONOZ_VAULT_TOKEN')
+    except Exception: return ''
+VTOK = _vtoken(); VSESS = 'kaggle-b' if os.environ.get('KZ_REVERSE') == '1' else 'kaggle-a'
+def _vgit(*a):
+    import base64
+    h = 'AUTHORIZATION: basic ' + base64.b64encode(f'x-access-token:{VTOK}'.encode()).decode()
+    return subprocess.run(['git', '-c', f'http.extraheader={h}', *a], cwd=VDIR if a[0] != 'clone' else None,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode   # لا يُطبع المفتاح أبدًا
+def vault_push(c):
+    global VTOK
+    if not VTOK: return
+    import shutil
+    with vlock:
+        try:
+            if not os.path.isdir(VDIR + '/.git'):
+                if _vgit('clone', '--depth', '1', f'https://github.com/{VAULT}.git', VDIR): print('تعذّر الوصول للمستودع الخاص — أبقي التنزيل اليدوي', flush=True); VTOK = ''; return
+                _vgit('config', 'user.name', 'konoz-kaggle'); _vgit('config', 'user.email', 'kaggle@konoz.invalid'); _vgit('checkout', '-q', '-B', 'main')
+            dst = f'{VDIR}/{VSESS}/vk-{c}'; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+            for f in os.listdir(f'{KEEP}/vk-{c}'):
+                if not f.lower().endswith(('.wav', '.mp3', '.flac', '.ogg')): shutil.copy2(f'{KEEP}/vk-{c}/{f}', dst)   # لا صوت غير مشفّر
+            _status_files(); _vgit('add', '-A'); _vgit('commit', '-qm', f'{VSESS} {c}')
+            for _ in range(4):
+                if _vgit('push', '-q', 'origin', 'HEAD:main') == 0: print(f'رُفع {c} إلى المستودع الخاص', flush=True); return
+                _vgit('pull', '-q', '--rebase', 'origin', 'main')
+            print(f'تعذّر رفع {c} — موجود في Output', flush=True)
+        except Exception as e: print('خطأ رفع (غير مؤثر):', type(e).__name__, flush=True)
+
+# ── تقارير التقدم إلى المستودع نفسه: {VSESS}/status.json و log-tail.txt كل 10 دقائق وعند كل مقطع وعند الانتهاء أو الفشل (نصوص فقط، بلا مفاتيح)
+import collections, atexit, datetime
+LOG = collections.deque(maxlen=300); T0 = time.time(); PHASE = ['تثبيت']
+class _Tee:
+    def __init__(s, o): s.o = o
+    def write(s, x):
+        s.o.write(x)
+        for ln in x.splitlines():
+            if ln.strip(): LOG.append(datetime.datetime.utcnow().strftime('%H:%M:%S ') + ln[:300])
+        return len(x)
+    def flush(s): s.o.flush()
+    def __getattr__(s, k): return getattr(s.o, k)
+sys.stdout, sys.stderr = _Tee(sys.stdout), _Tee(sys.stderr)
+print('الرفع التلقائي:', 'مفعّل' if VTOK else 'غير مفعّل (التنزيل اليدوي من Output)', flush=True)
+def _status_files():
+    g = globals(); t = g.get('tot', [0, 0, 0]); h = (time.time() - T0) / 3600
+    st = {'session': VSESS, 'phase': PHASE[0], 'updated_utc': datetime.datetime.utcnow().isoformat(timespec='seconds') + 'Z',
+          'started_utc': datetime.datetime.utcfromtimestamp(T0).isoformat(timespec='seconds') + 'Z', 'elapsed_h': round(h, 2),
+          'session_limit_left_h': round(max(0, 12 - h), 2), 'gpu': g.get('caps', ''), 'chunks_total': len(g.get('CH', [])),
+          'chunks_done': t[0], 'approved': t[1], 'rejected': t[2], 'approved_per_h': round(t[1] / h, 1) if h > 0.05 else 0,
+          'errors': list(g.get('errs', [])), 'quota_note': 'الحصة الأسبوعية لا تُقرأ من داخل الجلسة؛ كل ساعة تشغيل تُخصم منها'}
+    d = f'{VDIR}/{VSESS}'; os.makedirs(d, exist_ok=True)
+    json.dump(st, open(f'{d}/status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(f'{d}/log-tail.txt', 'w', encoding='utf-8').write('\n'.join(LOG))
+def status_push(msg='status'):
+    global VTOK
+    if not VTOK: return
+    with vlock:
+        try:
+            if not os.path.isdir(VDIR + '/.git'):
+                if _vgit('clone', '--depth', '1', f'https://github.com/{VAULT}.git', VDIR): VTOK = ''; return
+                _vgit('config', 'user.name', 'konoz-kaggle'); _vgit('config', 'user.email', 'kaggle@konoz.invalid'); _vgit('checkout', '-q', '-B', 'main')
+            _status_files(); _vgit('add', '-A'); _vgit('commit', '-qm', f'{VSESS} {msg}')
+            for _ in range(4):
+                if _vgit('push', '-q', 'origin', 'HEAD:main') == 0: return
+                _vgit('pull', '-q', '--rebase', 'origin', 'main')
+        except Exception: pass
+def _beat():
+    while True: time.sleep(600); status_push('نبض')
+threading.Thread(target=_beat, daemon=True).start()
+def _final():
+    if PHASE[0] != 'انتهى': PHASE[0] = 'توقف/فشل'
+    status_push(PHASE[0])
+atexit.register(_final)
+status_push('بدء')
+
+
 if not os.path.isdir(KZ): sh(f'git clone -q --depth 1 -b claude/dev https://github.com/konozkids/konozkids.github.io {KZ}')
 caps = subprocess.run(['nvidia-smi', '--query-gpu=name,compute_cap', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip()
 if not caps: raise SystemExit('✋ لا يوجد كرت شاشة: اختاري Accelerator = GPU T4 x2')
@@ -82,40 +161,6 @@ def pack():
     os.replace(ZIP + '.tmp', ZIP)
 
 
-# ── رفع تلقائي اختياري إلى المستودع الخاص konoz-voice-vault (المشفّر فقط). إن تعذّر يبقى konoz-voice.zip في Output كما هو.
-VAULT, VDIR, vlock = 'konozkids/konoz-voice-vault', '/tmp/kgl/vault', threading.Lock()
-def _vtoken():
-    try:
-        from kaggle_secrets import UserSecretsClient
-        return UserSecretsClient().get_secret('KONOZ_VAULT_TOKEN')
-    except Exception: return ''
-VTOK = _vtoken(); VSESS = 'kaggle-b' if os.environ.get('KZ_REVERSE') == '1' else 'kaggle-a'
-print('الرفع التلقائي:', 'مفعّل' if VTOK else 'غير مفعّل (التنزيل اليدوي من Output)', flush=True)
-def _vgit(*a):
-    import base64
-    h = 'AUTHORIZATION: basic ' + base64.b64encode(f'x-access-token:{VTOK}'.encode()).decode()
-    return subprocess.run(['git', '-c', f'http.extraheader={h}', *a], cwd=VDIR if a[0] != 'clone' else None,
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode   # لا يُطبع المفتاح أبدًا
-def vault_push(c):
-    global VTOK
-    if not VTOK: return
-    import shutil
-    with vlock:
-        try:
-            if not os.path.isdir(VDIR + '/.git'):
-                if _vgit('clone', '--depth', '1', f'https://github.com/{VAULT}.git', VDIR): print('تعذّر الوصول للمستودع الخاص — أبقي التنزيل اليدوي', flush=True); VTOK = ''; return
-                _vgit('config', 'user.name', 'konoz-kaggle'); _vgit('config', 'user.email', 'kaggle@konoz.invalid'); _vgit('checkout', '-q', '-B', 'main')
-            dst = f'{VDIR}/{VSESS}/vk-{c}'; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
-            for f in os.listdir(f'{KEEP}/vk-{c}'):
-                if not f.lower().endswith(('.wav', '.mp3', '.flac', '.ogg')): shutil.copy2(f'{KEEP}/vk-{c}/{f}', dst)   # لا صوت غير مشفّر
-            _vgit('add', '-A'); _vgit('commit', '-qm', f'{VSESS} {c}')
-            for _ in range(4):
-                if _vgit('push', '-q', 'origin', 'HEAD:main') == 0: print(f'رُفع {c} إلى المستودع الخاص', flush=True); return
-                _vgit('pull', '-q', '--rebase', 'origin', 'main')
-            print(f'تعذّر رفع {c} — موجود في Output', flush=True)
-        except Exception as e: print('خطأ رفع (غير مؤثر):', type(e).__name__, flush=True)
-
-
 taken, gd, gd_t = set(), set(), [0]
 
 
@@ -169,7 +214,9 @@ def smoke():
     print(f'✓ الاختبار التمهيدي نجح: نصّان في {round(time.time() - t0)} ثانية (يشمل تحميل النماذج)', flush=True)
     subprocess.run(['rm', '-rf', '/tmp/kgl/smoke'])
 
+PHASE[0] = 'اختبار تمهيدي'; status_push('اختبار')
 smoke()
+PHASE[0] = 'إنتاج'; status_push('إنتاج')
 
 
 def worker(gpu):
@@ -191,5 +238,5 @@ def worker(gpu):
 
 ths = [threading.Thread(target=worker, args=(g,)) for g in (0, 1)]
 [t.start() for t in ths]; [t.join() for t in ths]
-pack(); print('انتهى', tot, 'أخطاء:', errs)
+pack(); print('انتهى', tot, 'أخطاء:', errs); PHASE[0] = 'انتهى'
 if tot[0] == 0: raise SystemExit('✋ فشل: لم يكتمل أي مقطع')
