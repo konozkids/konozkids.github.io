@@ -46,6 +46,7 @@ if RES:
         c = 'k%03d' % (i // 20); json.dump(items[i:i + 20], open(f'{KZ}/corp/{c}.json', 'w', encoding='utf-8'), ensure_ascii=False); CH.append(c)
     os.environ.update(KZ_SPEED='1.0', KZ_SHORT_CARRIER='قُلْ مَعِي: ', KZ_SEED_OFFSET='77000')
     print('وضع الباقي:', len(items), 'نصًا في', len(CH), 'مقطعًا', flush=True)
+    if os.environ.get('KZ_REVERSE') == '1': CH = CH[::-1]; print('الجلسة الثانية: من آخر القائمة', flush=True)   # جلستان متوازيتان تلتقيان في المنتصف
 os.makedirs(KEEP, exist_ok=True); lock = threading.Lock()
 
 
