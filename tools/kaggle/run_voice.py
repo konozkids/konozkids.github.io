@@ -29,7 +29,7 @@ if not os.path.exists('/tmp/kgl/vg/bin/python'):
 if not os.path.exists('/tmp/kgl/vv/bin/python'):
     sh(f'{UV} venv -q --python 3.11 /tmp/kgl/vv && '
        f'{UV} pip install -q --python /tmp/kgl/vv/bin/python torch --index-url https://download.pytorch.org/whl/cu124 && '
-       f'{UV} pip install -q --python /tmp/kgl/vv/bin/python "transformers<5" faster-whisper librosa soundfile phonemizer "nvidia-cudnn-cu12==9.*" nvidia-cublas-cu12')
+       f'{UV} pip install -q --python /tmp/kgl/vv/bin/python "transformers<5" faster-whisper "av==19.1.0" librosa soundfile phonemizer "nvidia-cudnn-cu12==9.*" nvidia-cublas-cu12')
 for py in ('/tmp/kgl/vg/bin/python', '/tmp/kgl/vv/bin/python'):
     x = subprocess.run([py, '-c', 'import torch; assert torch.cuda.is_available(), "no cuda"; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0), torch.cuda.device_count())'], capture_output=True, text=True)
     if x.returncode: raise SystemExit(f'✋ {py}: torch لا يرى كرت الشاشة: ' + (x.stderr or '')[-400:])
