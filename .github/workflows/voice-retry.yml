@@ -70,7 +70,7 @@ jobs:
           /tmp/vg/bin/pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           /tmp/vg/bin/pip install -q "coqui-tts==0.27.5" "transformers<5" huggingface_hub soundfile six librosa
           /tmp/vv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper librosa soundfile phonemizer
+          /tmp/vv/bin/pip install -q "transformers<5" faster-whisper "av==19.1.0" librosa soundfile phonemizer   # av 19.2.0 (1/1/2027) كسر التحقق كله في الجولة 7
           /tmp/vv/bin/pip freeze | grep -i -E "^(torch|transformers|faster|ctranslate|librosa|numpy|phonemizer)" ; /tmp/vg/bin/pip freeze | grep -i -E "^(torch|coqui|transformers|numpy)"
       - name: 'إعادة المحاولة ببذور جديدة — حتى 3 جولات توليد وتحقق'
         env: { KZ_ALL: '1', KZ_SEED_OFFSET: '${{ needs.plan.outputs.round }}000', KZ_FIRST: '1', KZ_EARLY: '0.85' }
