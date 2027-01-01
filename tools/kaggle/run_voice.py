@@ -78,6 +78,40 @@ def pack():
     os.replace(ZIP + '.tmp', ZIP)
 
 
+# ── رفع تلقائي اختياري إلى المستودع الخاص konoz-voice-vault (المشفّر فقط). إن تعذّر يبقى konoz-voice.zip في Output كما هو.
+VAULT, VDIR, vlock = 'konozkids/konoz-voice-vault', '/tmp/kgl/vault', threading.Lock()
+def _vtoken():
+    try:
+        from kaggle_secrets import UserSecretsClient
+        return UserSecretsClient().get_secret('KONOZ_VAULT_TOKEN')
+    except Exception: return ''
+VTOK = _vtoken(); VSESS = 'kaggle-b' if os.environ.get('KZ_REVERSE') == '1' else 'kaggle-a'
+print('الرفع التلقائي:', 'مفعّل' if VTOK else 'غير مفعّل (التنزيل اليدوي من Output)', flush=True)
+def _vgit(*a):
+    import base64
+    h = 'AUTHORIZATION: basic ' + base64.b64encode(f'x-access-token:{VTOK}'.encode()).decode()
+    return subprocess.run(['git', '-c', f'http.extraheader={h}', *a], cwd=VDIR if a[0] != 'clone' else None,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode   # لا يُطبع المفتاح أبدًا
+def vault_push(c):
+    global VTOK
+    if not VTOK: return
+    import shutil
+    with vlock:
+        try:
+            if not os.path.isdir(VDIR + '/.git'):
+                if _vgit('clone', '--depth', '1', f'https://github.com/{VAULT}.git', VDIR): print('تعذّر الوصول للمستودع الخاص — أبقي التنزيل اليدوي', flush=True); VTOK = ''; return
+                _vgit('config', 'user.name', 'konoz-kaggle'); _vgit('config', 'user.email', 'kaggle@konoz.invalid'); _vgit('checkout', '-q', '-B', 'main')
+            dst = f'{VDIR}/{VSESS}/vk-{c}'; shutil.rmtree(dst, ignore_errors=True); os.makedirs(dst)
+            for f in os.listdir(f'{KEEP}/vk-{c}'):
+                if not f.lower().endswith(('.wav', '.mp3', '.flac', '.ogg')): shutil.copy2(f'{KEEP}/vk-{c}/{f}', dst)   # لا صوت غير مشفّر
+            _vgit('add', '-A'); _vgit('commit', '-qm', f'{VSESS} {c}')
+            for _ in range(4):
+                if _vgit('push', '-q', 'origin', 'HEAD:main') == 0: print(f'رُفع {c} إلى المستودع الخاص', flush=True); return
+                _vgit('pull', '-q', '--rebase', 'origin', 'main')
+            print(f'تعذّر رفع {c} — موجود في Output', flush=True)
+        except Exception as e: print('خطأ رفع (غير مؤثر):', type(e).__name__, flush=True)
+
+
 taken, gd, gd_t = set(), set(), [0]
 
 
@@ -147,7 +181,7 @@ def worker(gpu):
             if len(errs) >= 3 and tot[0] == 0: return           # الخطأ يتكرر: نتوقف ونُبلغ بدل إهدار الحصة
             continue
         with lock: tot[0] += 1; tot[1] += a; tot[2] += b
-        pack()
+        pack(); vault_push(c)
         print(f'GPU{gpu} {c}: مقبول {a} مرفوض {b} — {round((time.time() - t0) / 60, 1)} د — المجموع {tot[0]} مقطعًا ({tot[1]}/{tot[2]})', flush=True)
 
 
