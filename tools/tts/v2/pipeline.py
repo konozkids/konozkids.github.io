@@ -134,6 +134,13 @@ def base_words(t):
     t = TP.strip(t); t = re.sub('[إأآٱ]', 'ا', t).replace('ى', 'ي').replace('ة', 'ه').replace('ـ', '')
     return re.sub(r'[^\u0621-\u064A ]+', ' ', t).split()
 WASL = [set()]
+STRICT_CATS = {'quran', 'deen', 'deen2', 'tafsir', 'lugha'}
+try: _SUR = {re.sub('[\u064B-\u0652]', '', n) for n in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'surah_names.json'), encoding='utf-8'))}
+except Exception: _SUR = None
+def is_surah(t):
+    if _SUR is None: return True          # القائمة غير متاحة = لا تساهل
+    t = re.sub('[\u064B-\u0652]', '', t).strip(); t = re.sub('^سورة ', '', t)
+    return t in _SUR or any(w in _SUR for w in t.split())
 def wvariants(ref, i, tanw=()):
     w = ref[i]; nxt = ref[i + 1] if i + 1 < len(ref) else ''
     v = {w, w.replace('ه', 'ت')}
@@ -164,7 +171,10 @@ def word_misses(ref, hyp, tanw=()):
         elif D[i][j] == D[i - 1][j] + 1: miss.add(i - 1); i -= 1
         else: j -= 1
     miss |= set(range(i)); return miss, max(0, m - n)
-def full_chars(t): return re.sub(r'[^\u0621-\u0652 ]+', '', t.replace('\u0670', '')).replace(' ', '')
+# 2/1: ترتيب الشدة والحركة يختلف بين النص («يَّ» = ي+فتحة+شدة) ومدقق التشكيل («يَّ» = ي+شدة+فتحة)، وهما الحرف نفسه،
+# فكانت كل كلمة مشددة تُحسب خطأ مرتين. التطبيع القياسي NFC يوحّد الترتيب قبل المقارنة (إصلاح للمدقق فقط، لا تساهل).
+import unicodedata as _ud
+def full_chars(t): return re.sub(r'[^\u0621-\u0652 ]+', '', _ud.normalize('NFC', t).replace('\u0670', '')).replace(' ', '')
 VMAP = {'a': 'a', 'ɑ': 'a', 'æ': 'a', 'ɐ': 'a', 'ʌ': 'a', 'ə': 'a', 'ɛ': 'a', 'i': 'i', 'ɪ': 'i', 'e': 'i', 'u': 'u', 'ʊ': 'u', 'o': 'u', 'ɔ': 'u'}
 def ph_vowels(tokens):
     out = []
@@ -295,6 +305,15 @@ def verify(wav, item, prep, trimmed=False):
         n_ref, n_hyp = len(re.findall(HK, prep['expect_diac'])), len(re.findall(HK, hd))
         if not checks['harakat'] and len(rw) <= 3 and n_ref and n_hyp < n_ref / 3 and r['w_cer'] == 0 and not r.get('missed_words') and r['extra_words'] == 0 and v <= 0.25:
             checks['harakat'] = True; r['diac_inconclusive'] = True
+        # 2/1 (بموافقة سعيد، بشروطه): العبارات القصيرة (≤3 كلمات) خارج الدين والقرآن وأسماء السور ودروس اللغة.
+        # نموذج الأصوات (wav2vec2) ضعيف في المقاطع القصيرة جدًا؛ فإذا كتب مدقق التشكيل النص بحركاته كلها مطابقًا تمامًا
+        # (مع الحركة الأخيرة الصحيحة أو الوقف)، وسمع Whisper الكلمات بلا أي خطأ ولا كلمة مشكوك فيها، يُقبل ما دام v ≤ 0.5.
+        # أي حركة أو شدة مختلفة في أي موضع = رفض كما كان.
+        if not checks['harakat'] and len(rw) <= 3 and item.get('cat') not in STRICT_CATS and not is_surah(item.get('shown', '')) \
+                and r['w_cer'] == 0 and not r.get('missed_words') and not r.get('suspect_words') and r['extra_words'] == 0 and v <= 0.5:
+            a, b = full_chars(item['say']), full_chars(hd)
+            if b and b in (a, full_chars(prep['expect_diac']), re.sub('[\u064B-\u0652]+$', '', a)):
+                checks['harakat'] = True; r['diac_exact_short'] = True
         checks['gap'] = r['max_gap'] <= 0.9
     checks['duration'] = r['dur_ok']; checks['tail'] = not r['tail']; checks['clip'] = r['peak'] < 0.99
     r['checks'] = checks; r['pass'] = all(checks.values())
