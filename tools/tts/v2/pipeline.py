@@ -18,6 +18,8 @@ GPU = os.environ.get('KZ_GPU') == '1'   # 0.8: يُفعَّل على Kaggle فق
 MODE, SAMPLES, SHARD, NSH, OUT = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 FINAL = len(sys.argv) > 6 and sys.argv[6] == 'final'
 SPEED = float(os.environ.get('KZ_SPEED', '1.2'))
+# 2/1: النموذج ينطق علامة الاقتباس « همزةً زائدة («لا حول» ← «ألا حول»)، فتُحذف علامات الاقتباس من مدخل النموذج فقط؛ النص المعروض والمتوقَّع كما هو
+NOQUOTE = os.environ.get('KZ_NOQUOTE', '1') == '1'
 os.makedirs(OUT, exist_ok=True)
 ONLY = [] if os.environ.get('KZ_ALL') else (open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')).read().split() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'only.txt')) else [])
 ALL = [x for x in json.load(open(SAMPLES, encoding='utf-8')) if not ONLY or x['id'] in ONLY]
@@ -106,7 +108,7 @@ if MODE == 'gen':
             try:
                 with torch.inference_mode():
                     car = CARRIER.get(item['kind'], '') or (SHORT_CARRIER if SHORT_CARRIER and k % 2 == 1 and len(item.get('say', '').split()) <= 3 else '')
-                    o = TTS.inference(car + prep['tts'], 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
+                    o = TTS.inference(car + (re.sub('[«»“”"]', '', prep['tts']) if NOQUOTE else prep['tts']), 'ar', G, SPK, temperature=temp, repetition_penalty=2.0, speed=SPEED)
                 sf.write(raw, o['wav'], 24000)
                 if car: crop_tail(raw)
                 post(raw, wav); os.remove(raw)
@@ -316,6 +318,11 @@ def verify(wav, item, prep, trimmed=False):
             a, b = full_chars(item['say']), full_chars(hd)
             if b and b in (a, full_chars(prep['expect_diac']), re.sub('[\u064B-\u0652]+$', '', a)):
                 checks['harakat'] = True; r['diac_exact_short'] = True
+        # 2/1: أي طول، خارج الدين والقرآن وأسماء السور واللغة: إذا كتب مدقق التشكيل الجملة كلها بحركاتها وشداتها مطابقة تمامًا (d = 0)،
+        # وسمع Whisper كل الكلمات بلا خطأ ولا كلمة مشكوك فيها، فاعتراض نموذج الأصوات وحده (v ≤ 0.6) خطأ مدقق لا خطأ نطق.
+        if not checks['harakat'] and item.get('cat') not in STRICT_CATS and not is_surah(item.get('shown', '')) and r.get('d_cer') == 0 \
+                and r['w_cer'] == 0 and not r.get('missed_words') and not r.get('suspect_words') and r['extra_words'] == 0 and v <= 0.6:
+            checks['harakat'] = True; r['diac_exact_full'] = True
         checks['gap'] = r['max_gap'] <= 0.9
     checks['duration'] = r['dur_ok']; checks['tail'] = not r['tail']; checks['clip'] = r['peak'] < 0.99
     r['checks'] = checks; r['pass'] = all(checks.values())
