@@ -22,12 +22,12 @@ jobs:
             mkdir -p "rep/$name" && unzip -qo a.zip 'report-*.json' -d "rep/$name" 2>/dev/null || true
           done < arts.txt
           python3 - <<'EOF'
-          import json, glob
+          import json, glob, os
           ok, bad = set(), set()
           for f in glob.glob('rep/*/report-*.json'):
               for r in json.load(open(f, encoding='utf-8')):
                   (ok if r['status'] == 'approved_auto' else bad).add(r['id'])
-          todo = sorted(bad - ok)
+          todo = sorted(bad - ok - (set(open('tools/tts/v2/ext_ok.txt').read().split()) if os.path.exists('tools/tts/v2/ext_ok.txt') else set()))
           open('tools/kaggle/residual.txt', 'w').write('\n'.join(todo) + '\n')
           print('approved', len(ok), 'residual', len(todo))
           EOF
